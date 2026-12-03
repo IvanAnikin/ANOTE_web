@@ -4,7 +4,6 @@ import { Timer } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { TypewriterText } from "@/components/animations/TypewriterText";
 import { CountUp } from "@/components/animations/CountUp";
-import { TypeIn } from "@/components/animations/TypeIn";
 import { Accordion } from "@/components/ui/Accordion";
 import { PillLink } from "@/components/ui/Pill";
 import { cn } from "@/lib/utils";
@@ -33,7 +32,7 @@ export function ReportShowcase({ dict }: { dict: Dictionary }) {
   return (
     <section id="report-showcase" className="pb-28 pt-8 sm:pb-36">
       <div className="mx-auto max-w-[1180px] px-5 sm:px-6">
-        <TypeIn as="h2" lines={[t.heading]} className="display mx-auto max-w-4xl text-center text-[clamp(2.4rem,6vw,4.6rem)] text-ink" />
+        <h2 className="display mx-auto max-w-4xl text-center text-[clamp(2.4rem,6vw,4.6rem)] text-ink">{t.heading}</h2>
 
         <div className="mt-16 grid items-start gap-5 lg:grid-cols-[1fr_auto_1.15fr] lg:gap-0">
           {/* Conversation */}

@@ -16,9 +16,9 @@ const badgeIcons = [Globe2, Smartphone, AudioLines];
 // The arc: live demo in the middle, real app screens fanned around it.
 const arc = [
   {
-    src: "/screenshots/IMG_0305.webp",
-    top: "#0e131b",
-    alt: 1,
+    src: "/screenshots/IMG_0304.webp",
+    top: "#263646",
+    alt: 2,
     cls: "hidden lg:block w-[232px] top-[150px] -translate-x-[calc(50%+560px)] -rotate-[13deg]",
     delay: 0.32,
   },
@@ -30,16 +30,16 @@ const arc = [
     delay: 0.2,
   },
   {
-    src: "/screenshots/IMG_0299.webp",
-    top: "#ffffff",
-    alt: 3,
+    src: "/screenshots/IMG_0305.webp",
+    top: "#0e131b",
+    alt: 1,
     cls: "w-[190px] sm:w-[244px] top-[64px] sm:top-[46px] -translate-x-[calc(50%-170px)] sm:-translate-x-[calc(50%-292px)] rotate-[7deg]",
     delay: 0.24,
   },
   {
-    src: "/screenshots/IMG_0304.webp",
-    top: "#263646",
-    alt: 2,
+    src: "/screenshots/IMG_0299.webp",
+    top: "#ffffff",
+    alt: 3,
     cls: "hidden lg:block w-[232px] top-[150px] -translate-x-[calc(50%-560px)] rotate-[13deg]",
     delay: 0.36,
   },
@@ -86,6 +86,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
           <PillLink
             href={`/${lang}/demo`}
             size="lg"
+            className="w-full max-w-[320px] sm:w-auto"
             onClick={() => trackEvent("cta_click", { location: "hero" })}
           >
             {t.ctaPrimary}
@@ -94,6 +95,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
             tone="light"
             size="lg"
             icon={<Play className="size-4 fill-current" />}
+            className="w-full max-w-[320px] sm:w-auto"
             onClick={() => document.getElementById("demo-video")?.scrollIntoView({ behavior: "smooth" })}
           >
             {t.ctaSecondary}
@@ -120,7 +122,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
             key={p.src}
             {...rise(p.delay)}
             className={cn(
-              "absolute left-1/2 [mask-image:linear-gradient(to_bottom,#000_55%,transparent_92%)]",
+              "absolute left-1/2",
               p.cls,
             )}
           >

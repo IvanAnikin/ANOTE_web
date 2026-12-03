@@ -3,7 +3,6 @@
 import { Check, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { TypeIn } from "@/components/animations/TypeIn";
 import { PillLink } from "@/components/ui/Pill";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
@@ -54,9 +53,9 @@ export function Pricing({ dict }: { dict: Dictionary }) {
             className="absolute -left-32 -top-32 -z-10 size-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(53,194,212,0.3),transparent)]"
           />
           <div className="flex flex-col p-8 sm:p-12">
-            <p className="text-[15px] font-semibold text-white/60">{t.cardLabel}</p>
-            <p className="display mt-6 text-[clamp(3rem,6vw,4.6rem)]">{t.price}</p>
-            <p className="mt-3 text-lg text-white/70">{t.perUnit}</p>
+            <h2 className="display text-[clamp(3rem,6vw,4.6rem)]">{t.cardLabel}</h2>
+            <p className="mt-6 text-xl font-semibold text-white">{t.price}</p>
+            <p className="mt-1 text-lg text-white/70">{t.perUnit}</p>
             <div className="mt-auto pt-12">
               <PillLink
                 href={kontaktHref}
@@ -83,7 +82,7 @@ export function Pricing({ dict }: { dict: Dictionary }) {
 
         {/* Comparison */}
         <div className="mx-auto mt-28 max-w-5xl">
-          <TypeIn as="h2" lines={[t.comparisonHeading]} className="display-tight text-center text-[clamp(2rem,4.4vw,3.4rem)] text-ink" />
+          <h2 className="display-tight text-center text-[clamp(2rem,4.4vw,3.4rem)] text-ink">{t.comparisonHeading}</h2>
 
           {/* Phones: one card per row */}
           <dl className="mt-12 space-y-3 sm:hidden">

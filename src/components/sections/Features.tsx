@@ -1,7 +1,6 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { TypeIn } from "@/components/animations/TypeIn";
 import { TranscriptionModes } from "@/components/sections/TranscriptionModes";
 import { TemplateMarquee } from "@/components/sections/TemplateMarquee";
 import { TimeCalculator } from "@/components/sections/TimeCalculator";
@@ -15,11 +14,7 @@ export function Features({ dict }: { dict: Dictionary }) {
   return (
     <section id="features" className="relative overflow-hidden pb-28 sm:pb-36">
       <div className="mx-auto max-w-[1180px] px-5 sm:px-6">
-        <TypeIn
-          as="h2"
-          lines={[t.heading]}
-          className="display mx-auto max-w-4xl text-center text-[clamp(2.6rem,6.4vw,5rem)] text-ink"
-        />
+        <h2 className="display mx-auto max-w-4xl text-center text-[clamp(2.6rem,6.4vw,5rem)] text-ink">{t.heading}</h2>
         <div className="mt-20 sm:mt-28">
           <TranscriptionModes dict={dict} />
         </div>

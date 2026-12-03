@@ -135,6 +135,16 @@ function ReportChips({ dict }: { dict: Dictionary }) {
 
 const visuals = [RecordingChips, TranscriptChips, ReportChips];
 
+/** Stacked layout: a spine down the middle, visible in the gaps between cards and chips. */
+function spinePath(w: number, h: number) {
+  const c = (w / 2).toFixed(1);
+  return [
+    `M ${c} -6`,
+    `C ${(w * 0.3).toFixed(1)} ${(h * 0.16).toFixed(1)}, ${(w * 0.7).toFixed(1)} ${(h * 0.34).toFixed(1)}, ${c} ${(h * 0.5).toFixed(1)}`,
+    `C ${(w * 0.3).toFixed(1)} ${(h * 0.66).toFixed(1)}, ${(w * 0.7).toFixed(1)} ${(h * 0.84).toFixed(1)}, ${c} ${(h + 6).toFixed(1)}`,
+  ].join(" ");
+}
+
 /** The ribbon's route in pixels: down from the heading, weaving past each step's chips. */
 function ribbonPath(w: number, h: number) {
   const x = (v: number) => ((v / 100) * w).toFixed(1);
@@ -156,6 +166,8 @@ export function HowItWorks({ dict }: { dict: Dictionary }) {
   const drawn = useSpring(scrollYProgress, { stiffness: 140, damping: 32, mass: 0.4 });
   const visible = useTransform(drawn, [0, 0.015], [0, 1]);
   const [size, setSize] = useState({ w: 0, h: 0 });
+  // Two columns from lg (rows ≥ ~976px wide): the ribbon weaves; stacked: it runs down the middle.
+  const wide = size.w >= 960;
 
   useEffect(() => {
     const el = rowsRef.current;
@@ -172,7 +184,7 @@ export function HowItWorks({ dict }: { dict: Dictionary }) {
     <section id="how-it-works" className="relative py-28 sm:py-36">
       <div className="mx-auto max-w-[1180px] px-5 sm:px-6">
         <div className="mx-auto max-w-3xl text-center">
-          <TypeIn as="h2" lines={[t.heading]} className="display text-[clamp(2.6rem,6.4vw,5rem)] text-ink" />
+          <h2 className="display text-[clamp(2.6rem,6.4vw,5rem)] text-ink">{t.heading}</h2>
           <p className="mt-5 text-lg text-text-secondary sm:text-xl">{t.subheading}</p>
         </div>
 
@@ -181,7 +193,7 @@ export function HowItWorks({ dict }: { dict: Dictionary }) {
           {size.w > 0 && (
             <svg
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 hidden overflow-visible lg:block"
+              className="pointer-events-none absolute inset-0 overflow-visible"
               width={size.w}
               height={size.h}
               viewBox={`0 0 ${size.w} ${size.h}`}
@@ -196,9 +208,9 @@ export function HowItWorks({ dict }: { dict: Dictionary }) {
                 </linearGradient>
               </defs>
               <motion.path
-                d={ribbonPath(size.w, size.h)}
+                d={wide ? ribbonPath(size.w, size.h) : spinePath(size.w, size.h)}
                 stroke="url(#ribbon-grad)"
-                strokeWidth={24}
+                strokeWidth={wide ? 24 : 14}
                 strokeLinecap="round"
                 style={{ pathLength: reduce ? 1 : drawn, opacity: reduce ? 1 : visible }}
               />
@@ -212,21 +224,18 @@ export function HowItWorks({ dict }: { dict: Dictionary }) {
               return (
                 <li key={step.number} className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
                   <div className={cn("relative z-10", cardRight ? "lg:order-2" : "lg:order-1")}>
-                    <article className="relative overflow-hidden rounded-[32px] bg-ink p-8 text-white shadow-[var(--shadow-xl)] sm:p-11 lg:min-h-[340px]">
+                    <article className="relative flex flex-col overflow-hidden rounded-[32px] bg-ink p-8 text-white shadow-[var(--shadow-xl)] sm:p-11 lg:min-h-[340px]">
                       <div
                         aria-hidden="true"
                         className="absolute -right-24 -top-24 size-72 rounded-full bg-[radial-gradient(closest-side,rgba(53,194,212,0.28),transparent)]"
                       />
-                      <p className="tabular relative text-sm font-medium text-white/55">
-                        {i + 1} / {t.steps.length}
-                      </p>
                       <TypeIn
                         as="h3"
                         lines={[step.title]}
                         ghost="rgba(255,255,255,0.14)"
-                        className="display relative mt-14 text-[clamp(2.4rem,4.4vw,3.6rem)] text-white"
+                        className="display relative text-[clamp(2.4rem,4.4vw,3.6rem)] text-white"
                       />
-                      <p className="relative mt-5 max-w-[30rem] text-[17px] leading-relaxed text-white/70">
+                      <p className="relative mt-auto max-w-[30rem] pt-12 text-[17px] leading-relaxed text-white/70">
                         {step.description}
                       </p>
                     </article>

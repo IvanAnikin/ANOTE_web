@@ -51,6 +51,8 @@
 /* ── Base ─────────────────────────────────────────────────────────────── */
 
 html {
+  /* Scroll-linked animations measure offsets against the root; it must be positioned. */
+  position: relative;
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
   -webkit-text-size-adjust: 100%;
@@ -60,7 +62,6 @@ body {
   background: var(--color-background);
   color: var(--color-text-primary);
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-feature-settings: "ss01" on;
   text-rendering: optimizeLegibility;
 }
 
@@ -303,7 +304,7 @@ textarea {
   height: 8px;
   border-radius: 999px;
   background:
-    linear-gradient(100deg, #089999, #35c2d4 60%, #8e9bff) 0 0 / var(--pct, 50%) 100% no-repeat,
+    linear-gradient(#089999, #089999) 0 0 / var(--pct, 50%) 100% no-repeat,
     #e8eeee;
 }
 
@@ -316,7 +317,7 @@ textarea {
 .range::-moz-range-progress {
   height: 8px;
   border-radius: 999px;
-  background: linear-gradient(100deg, #089999, #35c2d4 60%, #8e9bff);
+  background: #089999;
 }
 
 .range::-webkit-slider-thumb {

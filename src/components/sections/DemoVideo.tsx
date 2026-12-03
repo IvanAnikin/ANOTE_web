@@ -2,7 +2,6 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { TypeIn } from "@/components/animations/TypeIn";
 import { PillLink } from "@/components/ui/Pill";
 import type { Dictionary } from "@/lib/dictionary-types";
 import { trackEvent } from "@/lib/analytics";
@@ -100,12 +99,7 @@ export function DemoVideo({ dict }: { dict: Dictionary }) {
           aria-hidden="true"
           className="absolute left-1/2 top-[55%] -z-10 h-[70%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(53,194,212,0.22),rgba(142,155,255,0.12)_55%,transparent)] blur-2xl"
         />
-        <TypeIn
-          as="h2"
-          lines={[t.heading]}
-          ghost="rgba(255,255,255,0.14)"
-          className="display mx-auto max-w-4xl text-center text-[clamp(2.4rem,6vw,4.8rem)] text-white"
-        />
+        <h2 className="display mx-auto max-w-4xl text-center text-[clamp(2.4rem,6vw,4.8rem)] text-white">{t.heading}</h2>
 
         <div className="mt-14 sm:mt-20">
           <DemoClip lang={lang} label={t.videoLabel} />

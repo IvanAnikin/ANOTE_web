@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { ArrowUpRight, Sparkles } from "lucide-react";
-import { TypeIn } from "@/components/animations/TypeIn";
 import { cn } from "@/lib/utils";
 import type { Dictionary } from "@/lib/dictionary-types";
 
@@ -31,7 +30,7 @@ export function VisitTypes({ dict }: { dict: Dictionary }) {
     <section id="visit-types" className="pb-28 sm:pb-36">
       <div className="mx-auto max-w-[1180px] px-5 sm:px-6">
         <div className="mx-auto max-w-3xl text-center">
-          <TypeIn as="h2" lines={[t.heading]} className="display text-[clamp(2.4rem,6vw,4.6rem)] text-ink" />
+          <h2 className="display text-[clamp(2.4rem,6vw,4.6rem)] text-ink">{t.heading}</h2>
           <p className="mt-5 text-lg text-text-secondary sm:text-xl">{t.subheading}</p>
         </div>
 

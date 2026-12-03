@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { TypeIn } from "@/components/animations/TypeIn";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Dictionary } from "@/lib/dictionary-types";
 import type { Locale } from "@/lib/i18n";
@@ -31,12 +30,12 @@ export function TemplateMarquee({ dict, lang }: { dict: Dictionary; lang: Locale
           key={`${hidden ? "b" : "a"}-${vt.name}`}
           aria-hidden={hidden || undefined}
           className={cn(
-            "flex w-[280px] shrink-0 flex-col justify-between rounded-[28px] p-6 sm:w-[310px] sm:p-7",
+            "flex w-[280px] shrink-0 flex-col rounded-[28px] p-6 sm:w-[310px] sm:p-7",
             cardTones[i % cardTones.length],
           )}
         >
           <p className="display-tight text-[26px]">{vt.name}</p>
-          <ul className="mt-10 flex flex-wrap gap-1.5">
+          <ul className="mt-6 flex flex-wrap gap-1.5">
             {vt.sections.map((s) => (
               <li
                 key={s}
@@ -75,20 +74,23 @@ export function TemplateMarquee({ dict, lang }: { dict: Dictionary; lang: Locale
       <div className="mx-auto max-w-[1180px] px-5 sm:px-6">
         <div className="grid items-end gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
           <div>
-            <span className="inline-flex rounded-full border border-border bg-white px-3.5 py-1.5 text-[13px] font-semibold text-text-secondary">
-              {item.badge}
-            </span>
-            <TypeIn as="h3" lines={[item.title]} className="display-tight mt-6 text-[clamp(2.2rem,4.4vw,3.5rem)] text-ink" />
+            <h3 className="display-tight text-[clamp(2.2rem,4.4vw,3.5rem)] text-ink">{item.title}</h3>
           </div>
           <div>
             <p className="text-[17px] leading-relaxed text-text-secondary">{item.body}</p>
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <span className="inline-flex items-center gap-2 rounded-full bg-ink px-3.5 py-1.5 text-[13px] font-semibold text-white">
+              <Sparkles className="size-3.5" aria-hidden="true" />
+              {item.badge}
+            </span>
             <Link
               href={reportTypesHref}
-              className="group mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-ink"
+              className="group inline-flex items-center gap-2 text-[15px] font-semibold text-ink"
             >
               {dict.nav.reportTypes}
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
             </Link>
+            </div>
           </div>
         </div>
       </div>

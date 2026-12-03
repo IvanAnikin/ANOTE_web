@@ -2,7 +2,6 @@
 
 import { useId, useState, type CSSProperties } from "react";
 import { ArrowRight, Copy, Mail, Square } from "lucide-react";
-import { TypeIn } from "@/components/animations/TypeIn";
 import { PillLink } from "@/components/ui/Pill";
 import { trackEvent } from "@/lib/analytics";
 import type { Dictionary } from "@/lib/dictionary-types";
@@ -68,7 +67,7 @@ export function TimeCalculator({ dict, lang }: { dict: Dictionary; lang: Locale 
   return (
     <div className="mx-auto max-w-[1180px] px-5 sm:px-6">
       <div className="mx-auto max-w-3xl text-center">
-        <TypeIn as="h3" lines={[item.title]} className="display-tight text-[clamp(2.2rem,5vw,4rem)] text-ink" />
+        <h3 className="display-tight text-[clamp(2.2rem,5vw,4rem)] text-ink">{item.title}</h3>
         <p className="mx-auto mt-6 max-w-[36rem] text-[17px] leading-relaxed text-text-secondary">{item.body}</p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
           <span className={`${step} bg-[#3a9688] text-white`}>

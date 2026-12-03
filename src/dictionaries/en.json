@@ -304,6 +304,7 @@
     "heading": "Try ANOTE",
     "subtitle": "Record a conversation or upload an audio file — ANOTE will transcribe it and create a structured medical report.",
     "phoneDemoHint": "Try the app right here",
+    "sampleLabel": "Sample",
 
     "recordButton": "Record",
     "stopButton": "Stop",
