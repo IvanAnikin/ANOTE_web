@@ -38,27 +38,36 @@ export function Phone({
   );
 }
 
-/** A real app screenshot set in the phone, below a status-bar band. */
+/**
+ * A real app screenshot set in the phone, below a status-bar band. `base` is
+ * the path without suffix; pre-sized, sharpened variants (-280/-520/-760.webp)
+ * let the browser pick one close to the device pixels instead of shrinking a
+ * large bitmap inside a rotated frame, which is what blurs small UI text.
+ */
 export function PhoneScreenshot({
-  src,
+  base,
   alt,
   topColor,
+  sizes,
   className,
   priority,
 }: {
-  src: string;
+  base: string;
   alt: string;
   topColor: string;
+  sizes: string;
   className?: string;
   priority?: boolean;
 }) {
   return (
     <Phone className={className} topColor={topColor}>
       <img
-        src={src}
+        src={`${base}-520.webp`}
+        srcSet={`${base}-280.webp 280w, ${base}-520.webp 520w, ${base}-760.webp 760w`}
+        sizes={sizes}
         alt={alt}
-        width={640}
-        height={1328}
+        width={520}
+        height={1079}
         loading={priority ? "eager" : "lazy"}
         decoding="async"
         className="absolute inset-x-0 bottom-0 top-[6.5%] h-[93.5%] w-full object-cover object-top"

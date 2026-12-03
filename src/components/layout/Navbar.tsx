@@ -113,13 +113,14 @@ export function Navbar({
         </ul>
 
         <div className="flex items-center gap-1.5">
-          <Link
+          {/* Switching language swaps <html lang>, analytics context and JSON-LD: a full page load, not a client transition. */}
+          <a
             href={localePrefix}
             hrefLang={otherLocale}
             className="hidden h-11 items-center rounded-full px-3.5 text-[13px] font-semibold tracking-[0.06em] text-text-secondary transition-colors hover:bg-ink/[0.04] hover:text-ink sm:inline-flex"
           >
             {otherLocale.toUpperCase()}
-          </Link>
+          </a>
           <span className="hidden sm:block">
             <PillLink href={demoHref} onClick={() => trackEvent("cta_click", { location: "navbar" })}>
               {t.tryDemo}
@@ -192,7 +193,7 @@ export function Navbar({
           >
             {t.tryDemo}
           </PillLink>
-          <PillLink href={localePrefix} hrefLang={otherLocale} tone="light" size="lg" className="w-full">
+          <PillLink native href={localePrefix} hrefLang={otherLocale} tone="light" size="lg" className="w-full">
             {otherLocale === "en" ? "English" : "Čeština"}
           </PillLink>
         </div>
