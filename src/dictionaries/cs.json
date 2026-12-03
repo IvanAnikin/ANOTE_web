@@ -48,7 +48,12 @@
         "title": "Generujte zprávu",
         "description": "AI vytvoří strukturovanou lékařskou zprávu s 13 sekcemi dle českých standardů. Hotovo za sekundy."
       }
-    ]
+    ],
+    "chips": {
+      "recording": "Nahrávání",
+      "transcript": "Živý přepis",
+      "report": "Lékařská zpráva"
+    }
   },
   "features": {
     "heading": "Funkce, která změní vaši praxi",
@@ -56,17 +61,17 @@
       {
         "title": "Dva režimy přepisu",
         "body": "Lokální přepis (Whisper) probíhá přímo na telefonu — nahrávka neopouští zařízení a funguje bez internetu. Cloudový přepis (gpt-4o-transcribe) je rychlejší a přesnější, nahrávka je odeslána ke zpracování. Výsledky zpráv jsou vždy generovány online.",
-        "badge": "🔒 Lokální · ☁️ Cloud"
+        "badge": "Lokální · Cloud"
       },
       {
         "title": "Správná šablona pro každé vyšetření",
         "body": "Ambulantní vyšetření, kontrola, gastroskopie, kolonoskopie, ultrazvuk — každý typ vyšetření má vlastní strukturu zprávy. Nebo nechte AI typ rozpoznat automaticky.",
-        "badge": "🤖 Automatická detekce typu"
+        "badge": "Automatická detekce typu"
       },
       {
         "title": "Jedno klepnutí. Žádné přepisování.",
         "body": "Klepněte na nahrát, mluvte s pacientem, klepněte na stop. Zprávu zkopírujte do schránky nebo odešlete emailem — přímo do vašeho EHR systému.",
-        "badge": "📧 Email · 📋 Kopírovat do schránky"
+        "badge": "Email · Kopírovat do schránky"
       }
     ],
     "workflow": {
@@ -74,7 +79,33 @@
       "stop": "Stop",
       "sendEmail": "Odeslat e-mailem",
       "copy": "Kopírovat"
+    },
+    "modes": {
+      "switchLabel": "Režim přepisu",
+      "local": "Lokálně",
+      "cloud": "Cloud",
+      "phone": "Telefon",
+      "audio": "audio",
+      "text": "text",
+      "localTranscribe": "Whisper v telefonu",
+      "cloudTranscribe": "gpt-4o-transcribe",
+      "reportNode": "Zpráva · Azure West Europe",
+      "localNote": "Audio zůstává v telefonu. Přepis funguje i bez internetu.",
+      "cloudNote": "Nahrávka je odeslána ke zpracování a poté smazána.",
+      "reportNote": "Zprávy jsou vždy generovány online."
     }
+  },
+  "calculator": {
+    "heading": "Kolik času teď strávíte psaním zpráv?",
+    "patients": "Pacientů za den",
+    "minutes": "Minut psaní na jednu zprávu",
+    "days": "Ordinačních dnů v měsíci",
+    "resultLabel": "Měsíčně strávíte psaním zpráv",
+    "hours": "h",
+    "perYear": "ročně",
+    "anote": "ANOTE připraví návrh zprávy většinou za 5–15 sekund. Vy ho jen zkontrolujete.",
+    "note": "Výpočet z vašich čísel, ne slib.",
+    "cta": "Vyzkoušet demo"
   },
   "demoVideo": {
     "heading": "Podívejte se, jak ANOTE funguje",

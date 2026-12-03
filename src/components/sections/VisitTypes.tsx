@@ -1,25 +1,10 @@
 "use client";
 
-import { FadeInOnScroll } from "@/components/animations/FadeInOnScroll";
-import { StaggerChildren } from "@/components/animations/StaggerChildren";
 import Link from "next/link";
-import { Card } from "@/components/ui/Card";
-import { motion, type Variants } from "framer-motion";
+import { ArrowUpRight, Sparkles } from "lucide-react";
+import { TypeIn } from "@/components/animations/TypeIn";
+import { cn } from "@/lib/utils";
 import type { Dictionary } from "@/lib/dictionary-types";
-
-const itemVariant: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: [0.33, 1, 0.68, 1] as [number, number, number, number],
-    },
-  },
-};
-
-const visitTypeIcons = ["🏥", "🔄", "🔬", "🔬", "📡", "🤖"];
 
 // Czech visit-type names → Czech-only specialty pages (/obory/*). English
 // names do not match, so the English site renders no links.
@@ -31,57 +16,74 @@ const specialtyLinks: Record<string, string> = {
   Ultrazvuk: "/obory/sonografie",
 };
 
+const tones = [
+  "bg-white border border-border text-ink",
+  "bg-[#e3f6f3] text-ink",
+  "bg-white border border-border text-ink",
+  "bg-[#e9ebff] text-ink",
+  "bg-white border border-border text-ink",
+  "bg-ink text-white",
+];
+
 export function VisitTypes({ dict }: { dict: Dictionary }) {
   const t = dict.visitTypes;
   return (
-    <section id="visit-types" className="py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <FadeInOnScroll>
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-text-primary">
-              {t.heading}
-            </h2>
-            <p className="mt-4 text-lg text-text-secondary">
-              {t.subheading}
-            </p>
-          </div>
-        </FadeInOnScroll>
+    <section id="visit-types" className="pb-28 sm:pb-36">
+      <div className="mx-auto max-w-[1180px] px-5 sm:px-6">
+        <div className="mx-auto max-w-3xl text-center">
+          <TypeIn as="h2" lines={[t.heading]} className="display text-[clamp(2.4rem,6vw,4.6rem)] text-ink" />
+          <p className="mt-5 text-lg text-text-secondary sm:text-xl">{t.subheading}</p>
+        </div>
 
-        <StaggerChildren className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide lg:grid lg:grid-cols-3 xl:grid-cols-6 lg:overflow-visible">
-          {t.types.map((vt, i) => (
-            <motion.div
-              key={vt.name}
-              variants={itemVariant}
-              className="snap-center shrink-0 w-56 lg:w-auto"
-            >
-              <Card className="h-full">
-                <div className="text-3xl mb-3">{visitTypeIcons[i]}</div>
-                <h3 className="text-base font-bold text-text-primary mb-3">
-                  {vt.name}
-                </h3>
-                <ul className="space-y-1.5">
+        <ul className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {t.types.map((vt, i) => {
+            const dark = i === t.types.length - 1;
+            const href = specialtyLinks[vt.name];
+            return (
+              <li
+                key={vt.name}
+                className={cn(
+                  "group relative flex min-h-[260px] flex-col rounded-[28px] p-7 transition-[transform,box-shadow] duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:shadow-[var(--shadow-lg)]",
+                  tones[i % tones.length],
+                )}
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <h3 className="display-tight text-[28px]">{vt.name}</h3>
+                  {dark && (
+                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-spectrum text-ink">
+                      <Sparkles className="size-4" aria-hidden="true" />
+                    </span>
+                  )}
+                </div>
+                <ul className="mt-auto flex flex-wrap gap-1.5 pt-10">
                   {vt.sections.map((s, j) => (
                     <li
                       key={j}
-                      className="text-sm text-text-secondary flex items-start gap-2"
+                      className={cn(
+                        "rounded-full px-3 py-1 text-[13px] font-medium",
+                        dark ? "bg-white/10 text-white/80" : "bg-ink/[0.05] text-text-secondary",
+                      )}
                     >
-                      <span className="text-primary mt-0.5 text-xs">•</span>
                       {s}
                     </li>
                   ))}
                 </ul>
-                {specialtyLinks[vt.name] && (
+                {href && (
                   <Link
-                    href={specialtyLinks[vt.name]}
-                    className="mt-4 inline-block text-sm font-semibold text-primary hover:underline"
+                    href={href}
+                    className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink after:absolute after:inset-0 after:rounded-[28px]"
                   >
-                    Více o oboru →
+                    Více o oboru
+                    <ArrowUpRight
+                      className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
                   </Link>
                 )}
-              </Card>
-            </motion.div>
-          ))}
-        </StaggerChildren>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

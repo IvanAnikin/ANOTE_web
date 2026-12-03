@@ -3,9 +3,9 @@
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/Button";
+import { Logo } from "@/components/ui/Logo";
+import { PillLink } from "@/components/ui/Pill";
 import { trackEvent } from "@/lib/analytics";
 import type { Dictionary } from "@/lib/dictionary-types";
 import type { Locale } from "@/lib/i18n";
@@ -41,7 +41,6 @@ export function Navbar({
     // Czech-only section, no English counterpart.
     ...(lang === "cs" ? [{ label: "Obory", href: "/obory" }] : []),
     { label: t.pricing, href: pricingHref },
-    { label: t.demo, href: demoHref },
     { label: t.faq, href: faqHref },
     { label: t.contact, href: kontaktHref },
   ];
@@ -50,10 +49,14 @@ export function Navbar({
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, [pathname]);
+
+  useEffect(() => {
+    setMobileOpen(false);
   }, [pathname]);
 
   // lock body scroll when mobile menu is open
@@ -67,137 +70,132 @@ export function Navbar({
   const otherLocale = lang === "cs" ? "en" : "cs";
   const localePrefix = otherLocale === "cs" ? "/" : "/en";
 
+  const isActive = (href: string) =>
+    !href.includes("#") && (pathname === href || pathname.startsWith(`${href}/`));
+
   return (
-    <header
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        mobileOpen
-          ? "bg-surface/95 backdrop-blur-xl shadow-[var(--shadow-sm)]"
-          : scrolled
-          ? "bg-white/80 backdrop-blur-lg shadow-[var(--shadow-sm)]"
-          : "bg-transparent",
-      )}
-    >
-      <nav className="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-4">
-        {/* Logo */}
-        <Link href={lang === "cs" ? "/" : "/en"} className="text-2xl font-extrabold text-text-primary tracking-tight">
-          AN<span className="text-primary">O</span>TE
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+      <nav
+        aria-label="Hlavní navigace"
+        className={cn(
+          "relative mx-auto flex h-[60px] max-w-[1180px] items-center justify-between rounded-full border pl-5 pr-2 transition-[background-color,border-color,box-shadow] duration-500",
+          scrolled || mobileOpen
+            ? "border-white/70 bg-white/75 shadow-[0_18px_40px_-24px_rgba(10,18,20,0.35)] backdrop-blur-xl"
+            : "border-white/60 bg-white/55 backdrop-blur-md",
+        )}
+      >
+        <Link href={lang === "cs" ? "/" : "/en"} aria-label="ANOTE" className="rounded-full">
+          <Logo />
         </Link>
 
-        {/* Desktop nav links */}
-        <ul className="hidden md:flex items-center gap-4 lg:gap-8">
+        <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 lg:flex">
           {navLinks.map((link) => {
-            const isAnchor = link.href.startsWith("#");
-            if (isAnchor) {
-              return (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="relative whitespace-nowrap text-sm font-medium text-text-secondary hover:text-text-primary transition-colors group"
-                  >
-                    {link.label}
-                    <span className="absolute -bottom-1 left-0 h-0.5 w-0 bg-primary transition-all duration-300 group-hover:w-full" />
-                  </a>
-                </li>
-              );
-            }
+            const cls = cn(
+              "rounded-full px-3.5 py-2 text-[14.5px] font-medium transition-colors whitespace-nowrap",
+              isActive(link.href)
+                ? "bg-ink/[0.06] text-ink"
+                : "text-text-secondary hover:bg-ink/[0.04] hover:text-ink",
+            );
             return (
               <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="relative whitespace-nowrap text-sm font-medium text-text-secondary hover:text-text-primary transition-colors group"
-                >
-                  {link.label}
-                  <span className="absolute -bottom-1 left-0 h-0.5 w-0 bg-primary transition-all duration-300 group-hover:w-full" />
-                </Link>
+                {link.href.startsWith("#") ? (
+                  <a href={link.href} className={cls}>
+                    {link.label}
+                  </a>
+                ) : (
+                  <Link href={link.href} className={cls} aria-current={isActive(link.href) ? "page" : undefined}>
+                    {link.label}
+                  </Link>
+                )}
               </li>
             );
           })}
         </ul>
 
-        {/* Desktop CTA + Language toggle */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="flex items-center gap-1.5">
           <Link
             href={localePrefix}
-            className="text-xs font-semibold px-2.5 py-1 rounded-full border border-border text-text-secondary hover:text-text-primary hover:border-primary/40 transition-colors"
+            hrefLang={otherLocale}
+            className="hidden h-11 items-center rounded-full px-3.5 text-[13px] font-semibold tracking-[0.06em] text-text-secondary transition-colors hover:bg-ink/[0.04] hover:text-ink sm:inline-flex"
           >
             {otherLocale.toUpperCase()}
           </Link>
-          <Link href={demoHref}>
-            <Button
-              size="default"
-              className="whitespace-nowrap"
-              onClick={() => trackEvent("cta_click", { location: "navbar" })}
-            >
+          <span className="hidden sm:block">
+            <PillLink href={demoHref} onClick={() => trackEvent("cta_click", { location: "navbar" })}>
               {t.tryDemo}
-            </Button>
-          </Link>
+            </PillLink>
+          </span>
+          <button
+            type="button"
+            className="grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-ink/[0.05] lg:hidden cursor-pointer"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
+            aria-label={mobileOpen ? t.closeMenu : t.openMenu}
+          >
+            <span className="relative block h-3 w-5" aria-hidden="true">
+              <span
+                className={cn(
+                  "absolute left-0 h-[2px] w-5 rounded-full bg-current transition-all duration-300",
+                  mobileOpen ? "top-[5px] rotate-45" : "top-0",
+                )}
+              />
+              <span
+                className={cn(
+                  "absolute left-0 h-[2px] w-5 rounded-full bg-current transition-all duration-300",
+                  mobileOpen ? "top-[5px] -rotate-45" : "top-[10px]",
+                )}
+              />
+            </span>
+          </button>
         </div>
-
-        {/* Mobile hamburger */}
-        <button
-          className="md:hidden text-text-primary cursor-pointer"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label={mobileOpen ? t.closeMenu : t.openMenu}
-        >
-          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
       </nav>
 
-      {/* Mobile drawer */}
+      {/* Mobile sheet */}
       <div
-        className={cn(
-          "md:hidden fixed left-0 right-0 top-[72px] bottom-0 h-[calc(100dvh-72px)] bg-surface/95 backdrop-blur-xl transition-transform duration-300 z-40 shadow-[var(--shadow-md)]",
-          mobileOpen ? "translate-x-0" : "translate-x-full",
-        )}
+        id="mobile-menu"
+        hidden={!mobileOpen}
+        className="lg:hidden fixed inset-x-3 top-[84px] bottom-3 overflow-y-auto rounded-[28px] border border-white/70 bg-white/90 p-6 shadow-[var(--shadow-xl)] backdrop-blur-xl animate-fade-in"
       >
-        <ul className="flex flex-col items-center gap-6 pt-12">
-          {navLinks.map((link) => {
-            const isAnchor = link.href.startsWith("#");
-            if (isAnchor) {
-              return (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="text-lg font-semibold text-text-primary"
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              );
-            }
-            return (
-              <li key={link.href}>
+        <ul className="flex flex-col">
+          {[...navLinks, { label: t.demo, href: demoHref }].map((link) => (
+            <li key={link.href} className="border-b border-border/70 last:border-0">
+              {link.href.startsWith("#") ? (
+                <a
+                  href={link.href}
+                  className="display-tight block py-4 text-[28px] text-ink"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {link.label}
+                </a>
+              ) : (
                 <Link
                   href={link.href}
-                  className="text-lg font-semibold text-text-primary"
+                  className="display-tight block py-4 text-[28px] text-ink"
                   onClick={() => setMobileOpen(false)}
                 >
                   {link.label}
                 </Link>
-              </li>
-            );
-          })}
-          <li>
-            <Link
-              href={localePrefix}
-              className="text-sm font-semibold px-3 py-1.5 rounded-full border border-border text-text-secondary"
-            >
-              {otherLocale.toUpperCase()}
-            </Link>
-          </li>
-          <li className="pt-4">
-            <Link href={demoHref} onClick={() => setMobileOpen(false)}>
-              <Button
-                size="lg"
-                onClick={() => trackEvent("cta_click", { location: "navbar" })}
-              >
-                {t.tryDemo}
-              </Button>
-            </Link>
-          </li>
+              )}
+            </li>
+          ))}
         </ul>
+        <div className="mt-8 flex flex-col gap-3">
+          <PillLink
+            href={demoHref}
+            size="lg"
+            className="w-full"
+            onClick={() => {
+              setMobileOpen(false);
+              trackEvent("cta_click", { location: "navbar" });
+            }}
+          >
+            {t.tryDemo}
+          </PillLink>
+          <PillLink href={localePrefix} hrefLang={otherLocale} tone="light" size="lg" className="w-full">
+            {otherLocale === "en" ? "English" : "Čeština"}
+          </PillLink>
+        </div>
       </div>
     </header>
   );

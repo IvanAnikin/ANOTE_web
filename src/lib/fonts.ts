@@ -1,8 +1,10 @@
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 
-export const jakarta = Plus_Jakarta_Sans({
+// One variable family for the whole site. The width axis lets display type run
+// semi-expanded (see `.display` in globals.css) while body text stays at 100.
+export const mona = Mona_Sans({
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700", "800"],
+  axes: ["wdth"],
   display: "swap",
-  variable: "--font-jakarta",
+  variable: "--font-mona",
 });

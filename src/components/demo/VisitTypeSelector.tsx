@@ -1,6 +1,8 @@
 "use client";
 
+import { useId } from "react";
 import type { VisitType } from "@/hooks/useDemoSession";
+import { cn } from "@/lib/utils";
 
 const VISIT_TYPE_KEYS: VisitType[] = [
   "default",
@@ -19,6 +21,7 @@ interface VisitTypeSelectorProps {
   disabled?: boolean;
 }
 
+/** Segmented pill control: one radio per visit type, the chosen one in ink. */
 export function VisitTypeSelector({
   value,
   onChange,
@@ -26,27 +29,40 @@ export function VisitTypeSelector({
   options,
   disabled,
 }: VisitTypeSelectorProps) {
+  // The demo renders twice (desktop + mobile), so each radio group needs its own name.
+  const name = useId();
+
   return (
-    <div>
-      <label
-        htmlFor="visit-type"
-        className="block text-sm font-medium text-text-secondary mb-1.5"
-      >
-        {label}
-      </label>
-      <select
-        id="visit-type"
-        value={value}
-        onChange={(e) => onChange(e.target.value as VisitType)}
-        disabled={disabled}
-        className="w-full rounded-xl border border-border bg-surface px-3 py-2 text-sm text-text-primary transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:opacity-50 disabled:cursor-not-allowed"
-      >
-        {VISIT_TYPE_KEYS.map((key) => (
-          <option key={key} value={key}>
-            {options[key] ?? key}
-          </option>
-        ))}
-      </select>
-    </div>
+    <fieldset disabled={disabled} className="min-w-0">
+      <legend className="mb-3 text-[14px] font-semibold text-ink">{label}</legend>
+      <div className="flex flex-wrap gap-2">
+        {VISIT_TYPE_KEYS.map((key) => {
+          const selected = value === key;
+          return (
+            <label
+              key={key}
+              className={cn(
+                "inline-flex min-h-10 cursor-pointer select-none items-center rounded-full px-4 py-2 text-[14px] font-semibold leading-tight transition-[background-color,color,opacity] duration-200",
+                "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary has-[:focus-visible]:ring-offset-2 has-[:disabled]:cursor-not-allowed",
+                selected
+                  ? "bg-ink text-white shadow-[0_10px_22px_-12px_rgba(10,18,20,0.7)]"
+                  : "bg-mist text-text-secondary",
+                !selected && (disabled ? "opacity-50" : "hover:bg-[#e6eded] hover:text-ink"),
+              )}
+            >
+              <input
+                type="radio"
+                name={name}
+                value={key}
+                checked={selected}
+                onChange={() => onChange(key)}
+                className="sr-only"
+              />
+              {options[key] ?? key}
+            </label>
+          );
+        })}
+      </div>
+    </fieldset>
   );
 }

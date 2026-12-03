@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import dynamic from "next/dynamic";
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import { getDictionary, hasLocale, locales, type Locale } from "@/lib/i18n";
 import { siteConfig } from "@/lib/constants";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { CtaBand } from "@/components/sections/CtaBand";
 
 const FAQ = dynamic(() =>
   import("@/components/sections/FAQ").then((m) => m.FAQ)
@@ -67,19 +67,12 @@ export default async function FAQPage({
       <FAQJsonLd dict={dict} lang={lang} />
       <PageHeader title={t.title.replace(" — ANOTE", "")} />
       <FAQ dict={dict} />
-      <section className="py-16 sm:py-20 bg-gradient-to-br from-primary to-primary-dark text-center">
-        <div className="mx-auto max-w-2xl px-6">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-4">
-            {lang === "cs" ? "Máte další otázky?" : "Have more questions?"}
-          </h2>
-          <Link
-            href={`${prefix}/${kontaktSlug}`}
-            className="inline-flex items-center justify-center rounded-xl bg-white px-8 py-3 text-base font-semibold text-primary shadow-lg hover:bg-white/90 transition-colors"
-          >
-            {dict.bottomCta.ctaOnlyButton}
-          </Link>
-        </div>
-      </section>
+      <CtaBand
+        heading={lang === "cs" ? "Máte další otázky?" : "Have more questions?"}
+        primary={{ href: `${prefix}/${kontaktSlug}`, label: dict.bottomCta.ctaOnlyButton }}
+        secondary={{ href: `${prefix}/demo`, label: dict.nav.tryDemo }}
+        location="faq_page"
+      />
     </main>
   );
 }

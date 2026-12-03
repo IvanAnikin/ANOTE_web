@@ -15,17 +15,17 @@ export function FieldWrapper({ label, error, children, className }: FieldWrapper
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
       {label && (
-        <label className="text-sm font-medium text-text-primary">{label}</label>
+        <label className="text-[14px] font-semibold text-ink">{label}</label>
       )}
       {children}
-      {error && <p className="text-sm text-error">{error}</p>}
+      {error && <p className="text-sm text-error" role="alert">{error}</p>}
     </div>
   );
 }
 
 /* ---------- base input styles ---------- */
 const inputBase =
-  "w-full rounded-xl border border-border bg-surface px-4 py-3 text-base text-text-primary placeholder:text-text-secondary/60 transition-colors focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary";
+  "w-full rounded-2xl border border-border bg-mist/60 px-4 py-3.5 text-base text-ink placeholder:text-text-tertiary transition-[border-color,background-color,box-shadow] duration-300 hover:border-ink/20 focus:outline-none focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/15";
 
 /* ---------- Input ---------- */
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -113,7 +113,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           <input
             ref={ref}
             type="checkbox"
-            className="mt-0.5 h-4 w-4 rounded border-border text-primary focus:ring-primary/30 cursor-pointer"
+            className="mt-0.5 size-[18px] shrink-0 rounded-md border-border accent-[#089999] cursor-pointer"
             {...props}
           />
           <span>{label}</span>

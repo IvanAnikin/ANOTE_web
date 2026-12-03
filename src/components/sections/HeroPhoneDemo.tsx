@@ -1,15 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { useCallback, useEffect, useRef } from "react";
+import { History, Mic, Plus, RotateCcw, Settings, Square } from "lucide-react";
 import { useDemoSession } from "@/hooks/useDemoSession";
-import { ParallaxFloat } from "@/components/animations/ParallaxFloat";
+import { Phone } from "@/components/ui/Phone";
 import { trackEvent } from "@/lib/analytics";
+import { cn } from "@/lib/utils";
 import type { Dictionary } from "@/lib/dictionary-types";
-
-interface HeroPhoneDemoProps {
-  dict: Dictionary;
-}
 
 function formatTime(seconds: number): string {
   const m = Math.floor(seconds / 60);
@@ -17,17 +14,16 @@ function formatTime(seconds: number): string {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
-export function HeroPhoneDemo({ dict }: HeroPhoneDemoProps) {
+/**
+ * The working demo, dressed as the real app's light theme: record on the
+ * phone, watch the live transcript, get the report. Same session hook and
+ * API routes as /demo.
+ */
+export function HeroPhoneDemo({ dict, className }: { dict: Dictionary; className?: string }) {
   const t = dict.demoPage;
   const session = useDemoSession();
-  const demoRef = useRef<HTMLDivElement>(null);
-  const hintRef = useRef<HTMLDivElement>(null);
-  const phoneRef = useRef<HTMLDivElement>(null);
-  const recordButtonRef = useRef<HTMLButtonElement>(null);
-  const arrowSvgRef = useRef<SVGSVGElement>(null);
   const transcriptRef = useRef<HTMLDivElement>(null);
   const reportRef = useRef<HTMLDivElement>(null);
-  const [arrow, setArrow] = useState<{ path: string; head: string } | null>(null);
 
   // Non-blocking backend pre-warm
   useEffect(() => {
@@ -36,124 +32,13 @@ export function HeroPhoneDemo({ dict }: HeroPhoneDemoProps) {
     return () => c.abort();
   }, []);
 
-  // Auto-scroll transcript to bottom as it grows
   useEffect(() => {
-    if (transcriptRef.current) {
-      transcriptRef.current.scrollTop = transcriptRef.current.scrollHeight;
-    }
+    if (transcriptRef.current) transcriptRef.current.scrollTop = transcriptRef.current.scrollHeight;
   }, [session.transcript]);
 
-  // Auto-scroll report to bottom as it streams in
   useEffect(() => {
-    if (reportRef.current) {
-      reportRef.current.scrollTop = reportRef.current.scrollHeight;
-    }
+    if (reportRef.current) reportRef.current.scrollTop = reportRef.current.scrollHeight;
   }, [session.report]);
-
-  useLayoutEffect(() => {
-    if (session.status !== "idle" || !session.isSupported) {
-      setArrow(null);
-      return;
-    }
-
-    const root = demoRef.current;
-    const hint = hintRef.current;
-    const phone = phoneRef.current;
-    const button = recordButtonRef.current;
-    const svg = arrowSvgRef.current;
-    if (!root || !hint || !phone || !button || !svg) return;
-
-    const updateArrow = () => {
-      const hintRect = hint.getBoundingClientRect();
-      const phoneRect = phone.getBoundingClientRect();
-      const buttonRect = button.getBoundingClientRect();
-      const isDesktop = window.matchMedia("(min-width: 1280px)").matches;
-      const start = isDesktop
-        ? { x: hintRect.right, y: hintRect.top + hintRect.height / 2 }
-        : { x: hintRect.left + hintRect.width / 2, y: hintRect.bottom };
-      const target = {
-        x: buttonRect.left + buttonRect.width / 2,
-        y: buttonRect.top + buttonRect.height / 2,
-      };
-      const approach = isDesktop
-        ? { x: target.x - 100, y: target.y - 80 }
-        : { x: phoneRect.right + 18, y: target.y - 60 };
-      const directionLength = Math.hypot(target.x - approach.x, target.y - approach.y);
-      const direction = {
-        x: (target.x - approach.x) / directionLength,
-        y: (target.y - approach.y) / directionLength,
-      };
-      const tip = {
-        x: target.x - direction.x * (buttonRect.width / 2 + 12),
-        y: target.y - direction.y * (buttonRect.height / 2 + 12),
-      };
-      const matrix = svg.getScreenCTM();
-      if (!matrix) return;
-      const toSvg = (point: { x: number; y: number }) =>
-        new DOMPoint(point.x, point.y).matrixTransform(matrix.inverse());
-      const p = (point: { x: number; y: number }) => {
-        const { x, y } = toSvg(point);
-        return `${x} ${y}`;
-      };
-      const arrowLength = Math.hypot(target.x - start.x, target.y - start.y);
-      const loopCenter = {
-        x: start.x + (target.x - start.x) / 3,
-        y: start.y + (target.y - start.y) / 3,
-      };
-      const loopRadius = Math.min(18, arrowLength * 0.035);
-      const loopStart = {
-        x: loopCenter.x + direction.y * loopRadius,
-        y: loopCenter.y - direction.x * loopRadius,
-      };
-      const loopSegments = Array.from({ length: 4 }, (_, index) => {
-        const from = -Math.PI / 2 + index * Math.PI / 2;
-        const to = from + Math.PI / 2;
-        const controlScale = (4 / 3) * Math.tan(Math.PI / 8);
-        const pointAt = (angle: number) => ({
-          x: loopCenter.x + loopRadius * (direction.x * Math.cos(angle) - direction.y * Math.sin(angle)),
-          y: loopCenter.y + loopRadius * (direction.y * Math.cos(angle) + direction.x * Math.sin(angle)),
-        });
-        const tangentAt = (angle: number) => ({
-          x: loopRadius * (-direction.x * Math.sin(angle) - direction.y * Math.cos(angle)),
-          y: loopRadius * (-direction.y * Math.sin(angle) + direction.x * Math.cos(angle)),
-        });
-        const fromPoint = pointAt(from);
-        const toPoint = pointAt(to);
-        const fromTangent = tangentAt(from);
-        const toTangent = tangentAt(to);
-        return `C ${p({ x: fromPoint.x + fromTangent.x * controlScale, y: fromPoint.y + fromTangent.y * controlScale })} ${p({ x: toPoint.x - toTangent.x * controlScale, y: toPoint.y - toTangent.y * controlScale })} ${p(toPoint)}`;
-      });
-      const path = `M ${p(start)} C ${p({ x: start.x + direction.x * arrowLength * 0.2, y: start.y + direction.y * arrowLength * 0.2 })} ${p({ x: loopStart.x - direction.x * 12, y: loopStart.y - direction.y * 12 })} ${p(loopStart)} ${loopSegments.join(" ")} C ${p({ x: loopStart.x + direction.x * arrowLength * 0.12, y: loopStart.y + direction.y * arrowLength * 0.12 })} ${p({ x: tip.x - direction.x * arrowLength * 0.2, y: tip.y - direction.y * arrowLength * 0.2 })} ${p(tip)}`;
-      const perpendicular = { x: -direction.y, y: direction.x };
-      const headLength = 12;
-      const headWidth = 6;
-      const headStart = {
-        x: tip.x - direction.x * headLength + perpendicular.x * headWidth,
-        y: tip.y - direction.y * headLength + perpendicular.y * headWidth,
-      };
-      const headEnd = {
-        x: tip.x - direction.x * headLength - perpendicular.x * headWidth,
-        y: tip.y - direction.y * headLength - perpendicular.y * headWidth,
-      };
-
-      setArrow({ path, head: `M ${p(headStart)} L ${p(tip)} L ${p(headEnd)}` });
-    };
-
-    updateArrow();
-    const resizeObserver = new ResizeObserver(updateArrow);
-    resizeObserver.observe(root);
-    resizeObserver.observe(hint);
-    resizeObserver.observe(phone);
-    resizeObserver.observe(button);
-    window.addEventListener("resize", updateArrow);
-    window.addEventListener("scroll", updateArrow, { passive: true });
-
-    return () => {
-      resizeObserver.disconnect();
-      window.removeEventListener("resize", updateArrow);
-      window.removeEventListener("scroll", updateArrow);
-    };
-  }, [session.isSupported, session.status]);
 
   // Analytics: report complete
   const prevReportRef = useRef("");
@@ -177,241 +62,208 @@ export function HeroPhoneDemo({ dict }: HeroPhoneDemoProps) {
   const isIdle = session.status === "idle";
   const isRecording = session.status === "recording";
   const isBusy =
-    session.status === "uploading" ||
-    session.status === "processing" ||
-    session.status === "generating";
+    session.status === "uploading" || session.status === "processing" || session.status === "generating";
   const isComplete = session.status === "complete";
   const isError = session.status === "error";
 
-  // ── Status bar content ──────────────────────────────────────────────────────
-
-  const statusLeft = isRecording
+  const statusLabel = isRecording
     ? formatTime(session.elapsedSeconds)
     : isBusy
-    ? "..."
-    : isComplete
-    ? "✓"
-    : "9:41";
+      ? t.processing
+      : isComplete
+        ? t.complete
+        : "9:41";
 
-  // ── Screen content ──────────────────────────────────────────────────────────
+  const lines = (widths: string[], tone = "bg-[#dfe7ea]") => (
+    <div className="space-y-2.5">
+      {widths.map((w, i) => (
+        <div key={i} className={cn("h-[7px] rounded-full", tone)} style={{ width: w }} />
+      ))}
+    </div>
+  );
 
-  function renderScreenContent() {
+  function screen() {
     if (isIdle) {
       return (
-        <div className="flex-1 space-y-2 overflow-hidden">
-          <div className="h-2 w-3/4 bg-white/10 rounded" />
-          <div className="h-2 w-full bg-white/10 rounded" />
-          <div className="h-2 w-5/6 bg-white/10 rounded" />
-          <div className="h-2 w-2/3 bg-primary/30 rounded" />
-          <div className="mt-4 h-2 w-full bg-white/10 rounded" />
-          <div className="h-2 w-4/5 bg-white/10 rounded" />
-          <div className="h-2 w-3/4 bg-primary/30 rounded" />
-          <div className="mt-4 h-2 w-full bg-white/10 rounded" />
-          <div className="h-2 w-2/3 bg-white/10 rounded" />
+        <div className="space-y-5 opacity-90">
+          <div className="h-[9px] w-[46%] rounded-full bg-[#cfdadd]" />
+          {lines(["92%", "78%", "86%"])}
+          {lines(["64%", "88%", "52%"], "bg-[#d6ebe8]")}
+          {lines(["84%", "70%"])}
         </div>
       );
     }
-
     if (isRecording) {
       return (
-        <div
-          ref={transcriptRef}
-          className="flex-1 overflow-y-auto scrollbar-none"
-          style={{ scrollbarWidth: "none" }}
-        >
+        <div ref={transcriptRef} className="no-scrollbar h-full overflow-y-auto">
           {session.transcript ? (
-            <p className="text-[9px] text-white/80 leading-relaxed whitespace-pre-wrap break-words">
+            <p className="whitespace-pre-wrap break-words text-[11px] leading-[1.55] text-[#1d2a2d]">
               {session.transcript}
             </p>
           ) : (
-            <div className="space-y-2 animate-pulse">
-              <div className="h-1.5 w-3/4 bg-white/20 rounded" />
-              <div className="h-1.5 w-full bg-white/20 rounded" />
-              <div className="h-1.5 w-1/2 bg-white/20 rounded" />
+            <div className="flex h-full flex-col items-center justify-center gap-3 text-center">
+              <div className="flex h-8 items-center gap-[3px]" aria-hidden="true">
+                {[0.5, 0.9, 0.6, 1, 0.7, 0.45, 0.85, 0.55].map((h, i) => (
+                  <span
+                    key={i}
+                    className="wave-bar w-[3px] rounded-full bg-primary"
+                    style={{ height: `${h * 100}%`, animationDelay: `${i * 90}ms` }}
+                  />
+                ))}
+              </div>
+              <span className="text-[11px] text-[#55666a]">{t.transcriptPlaceholder}</span>
             </div>
           )}
         </div>
       );
     }
-
     if (isBusy) {
       return (
-        <div className="flex-1 space-y-2 animate-pulse overflow-hidden">
-          <div className="h-1.5 w-3/4 bg-white/20 rounded" />
-          <div className="h-1.5 w-full bg-white/20 rounded" />
-          <div className="h-1.5 w-5/6 bg-white/20 rounded" />
-          <div className="h-1.5 w-2/3 bg-white/20 rounded" />
-          <div className="mt-3 h-1.5 w-full bg-white/20 rounded" />
-          <div className="h-1.5 w-4/5 bg-white/20 rounded" />
-          <div className="h-1.5 w-3/4 bg-white/15 rounded" />
+        <div className="space-y-5">
+          <div className="skeleton h-[9px] w-[46%]" />
+          <div className="space-y-2.5">
+            {["90%", "76%", "84%", "60%"].map((w, i) => (
+              <div key={i} className="skeleton h-[7px]" style={{ width: w }} />
+            ))}
+          </div>
+          <p className="text-[11px] text-[#55666a]">{session.status === "generating" ? t.generating : t.processing}</p>
         </div>
       );
     }
-
-    if (isComplete || isError) {
-      const content = isError
-        ? session.error ?? "Error"
-        : session.report;
-
-      return (
-        <div
-          ref={reportRef}
-          className="flex-1 overflow-y-auto scrollbar-none"
-          style={{ scrollbarWidth: "none" }}
-        >
-          {content ? (
-            <p
-              className={`text-[9px] leading-relaxed whitespace-pre-wrap break-words ${
-                isError ? "text-red-400/80" : "text-white/80"
-              }`}
-            >
-              {content}
-            </p>
-          ) : (
-            <div className="space-y-2 animate-pulse">
-              <div className="h-1.5 w-3/4 bg-white/20 rounded" />
-              <div className="h-1.5 w-full bg-white/20 rounded" />
-              <div className="h-1.5 w-1/2 bg-white/20 rounded" />
-            </div>
+    const content = isError ? (session.error ?? "Error") : session.report;
+    return (
+      <div ref={reportRef} className="no-scrollbar h-full overflow-y-auto">
+        <p
+          className={cn(
+            "whitespace-pre-wrap break-words text-[11px] leading-[1.55]",
+            isError ? "text-error" : "text-[#1d2a2d]",
           )}
-        </div>
-      );
-    }
-
-    return null;
+        >
+          {content}
+        </p>
+      </div>
+    );
   }
 
-  // ── Record button ────────────────────────────────────────────────────────────
-
-  function renderRecordButton() {
+  function recordButton() {
+    const base =
+      "relative grid size-[58px] place-items-center rounded-full transition-transform duration-300 active:scale-95 cursor-pointer";
     if (isIdle) {
       return (
         <button
+          type="button"
           onClick={session.isSupported ? handleStartRecording : undefined}
           disabled={!session.isSupported}
           aria-label={session.isSupported ? t.recordButton : t.unsupportedBrowser}
-          ref={recordButtonRef}
-          className={`w-14 h-14 rounded-full bg-primary flex items-center justify-center shadow-[var(--shadow-glow)] transition-transform ${
-            session.isSupported
-              ? "hover:scale-105 active:scale-95 cursor-pointer"
-              : "opacity-50 cursor-not-allowed"
-          }`}
+          className={cn(
+            base,
+            "bg-[#3a9688] shadow-[0_12px_28px_-10px_rgba(8,120,110,0.8)] hover:scale-105 disabled:cursor-not-allowed disabled:opacity-50",
+          )}
         >
-          <div className="w-5 h-5 rounded-full bg-white animate-pulse" />
+          <span aria-hidden="true" className="absolute inset-0 rounded-full bg-[#3a9688] opacity-30 motion-safe:animate-ping" />
+          <span className="relative size-[22px] rounded-full bg-white" />
         </button>
       );
     }
-
     if (isRecording) {
       return (
         <button
+          type="button"
           onClick={session.stopRecording}
           aria-label={t.stopButton}
-          className="w-14 h-14 rounded-full bg-red-600 flex items-center justify-center shadow-lg hover:bg-red-700 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+          className={cn(base, "bg-record shadow-[0_12px_28px_-10px_rgba(240,70,60,0.85)] hover:scale-105")}
         >
-          <div className="w-4 h-4 rounded-sm bg-white" />
+          <Square className="size-5 fill-white text-white" />
         </button>
       );
     }
-
     if (isBusy) {
       return (
-        <div className="w-14 h-14 rounded-full bg-primary/50 flex items-center justify-center" aria-label="Processing…">
-          <svg className="w-5 h-5 text-white animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
-          </svg>
+        <div className={cn(base, "bg-[#3a9688]/60 cursor-default")} role="status" aria-label={t.processing}>
+          <span className="size-5 animate-spin rounded-full border-2 border-white border-r-transparent" />
         </div>
       );
     }
-
-    // complete or error → new recording
     return (
       <button
+        type="button"
         onClick={session.reset}
         aria-label={t.newRecordingButton}
-        className="w-14 h-14 rounded-full bg-primary flex items-center justify-center shadow-[var(--shadow-glow)] hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+        className={cn(base, "bg-[#3a9688] shadow-[0_12px_28px_-10px_rgba(8,120,110,0.8)] hover:scale-105")}
       >
-        <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
-        </svg>
+        {isError ? <RotateCcw className="size-5 text-white" /> : <Mic className="size-5 text-white" />}
       </button>
     );
   }
 
   return (
-    <motion.div
-      ref={demoRef}
-      initial={{ opacity: 0, x: 60, rotateY: -8 }}
-      animate={{ opacity: 1, x: 0, rotateY: 0 }}
-      transition={{ duration: 0.8, delay: 0.4, ease: [0.33, 1, 0.68, 1] }}
-      className="relative flex flex-col items-center xl:flex-row xl:justify-end"
-    >
-      {isIdle && session.isSupported && (
-        <>
-          <div
-            ref={hintRef}
-            className="z-20 mb-8 whitespace-nowrap rounded-2xl border border-primary/20 bg-white/95 px-3 py-3 text-center text-xs font-bold text-primary shadow-lg sm:px-5 sm:text-sm xl:absolute xl:right-[364px] xl:top-[38%] xl:mb-0 xl:w-auto xl:-translate-y-1/2 xl:text-left"
-          >
-            {t.phoneDemoHint}
+    <Phone className={className} topColor="#ffffff">
+      <div className="flex h-full flex-col bg-[#f1f5f9]">
+        {/* status bar + app bar (white, like the app) */}
+        <div className="bg-white px-[7%] pb-3 pt-[5.5%]">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-[#0f172a]">
+            <span className={cn("tabular", isRecording && "text-record")}>
+              {isRecording && (
+                <span className="mr-1 inline-block size-1.5 rounded-full bg-record align-middle animate-pulse-dot" />
+              )}
+              {statusLabel}
+            </span>
+            <span className="flex items-center gap-1" aria-hidden="true">
+              <span className="h-[7px] w-[3px] rounded-[1px] bg-current" />
+              <span className="h-[9px] w-[3px] rounded-[1px] bg-current" />
+              <span className="h-[11px] w-[3px] rounded-[1px] bg-current" />
+              <span className="ml-1 h-[9px] w-[18px] rounded-[3px] border border-current p-[1px]">
+                <span className="block h-full w-3/4 rounded-[1px] bg-current" />
+              </span>
+            </span>
           </div>
-          <svg
-            ref={arrowSvgRef}
-            className="pointer-events-none absolute inset-0 z-10 h-full w-full overflow-visible text-primary"
-            viewBox="0 0 1000 1000"
-            preserveAspectRatio="none"
-            fill="none"
-            aria-hidden="true"
-          >
-            {arrow && (
-              <>
-                <path d={arrow.path} stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                <path d={arrow.head} stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-              </>
-            )}
-          </svg>
-        </>
-      )}
-      <ParallaxFloat speed={0.15}>
-        <div ref={phoneRef} className="relative w-[280px] sm:w-[320px] lg:w-[340px] mb-[-80px]">
-          {/* Phone frame */}
-          <div className="aspect-[9/19] rounded-[2.5rem] bg-gradient-to-b from-dark-bg to-dark-bg-lighter border-4 border-dark-bg shadow-xl overflow-hidden">
-            <div className="h-full flex flex-col p-4 pt-8">
-              {/* Status bar */}
-              <div className="flex justify-between text-white/40 text-xs mb-4">
-                <span className={isRecording ? "text-red-400 font-mono" : ""}>
-                  {statusLeft}
-                </span>
-                <span className="flex items-center gap-1">
-                  {isRecording && (
-                    <span className="relative flex h-2 w-2 mr-1">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500" />
-                    </span>
-                  )}
-                  ●●●
-                </span>
-              </div>
+          <div className="mt-4 flex items-center justify-between text-[#0f172a]">
+            <History className="size-[17px]" aria-hidden="true" />
+            <span className="wide text-[15px] font-medium tracking-[0.04em]">ANOTE</span>
+            <Settings className="size-[17px]" aria-hidden="true" />
+          </div>
+        </div>
 
-              {/* App header */}
-              <div className="text-center mb-4">
-                <span className="text-xl font-bold text-white">ANOTE</span>
-              </div>
+        {/* document card */}
+        <div className="mx-[4.5%] mt-3 min-h-0 flex-1 rounded-[18px] border border-[#e2e8f0] bg-white p-4">
+          <p className="mb-3 text-[11.5px] font-medium text-[#0f172a]">
+            {isRecording ? t.transcriptLabel : t.reportLabel}
+          </p>
+          <div className="h-[calc(100%-1.75rem)]">{screen()}</div>
+        </div>
 
-              {/* Screen content */}
-              {renderScreenContent()}
-
-              {/* Record / action button */}
-              <div className="flex justify-center py-4">
-                {renderRecordButton()}
+        {/* bottom controls */}
+        <div className="relative px-[6%] pb-[9%] pt-4">
+          {isIdle && session.isSupported ? (
+            <div className="mb-3 flex h-[26px] justify-center">
+              <div className="relative whitespace-nowrap rounded-full bg-ink px-3.5 py-1.5 text-[11px] font-semibold leading-none text-white shadow-[var(--shadow-md)]">
+                {t.phoneDemoHint}
+                <span
+                  aria-hidden="true"
+                  className="absolute left-1/2 top-full -mt-[5px] size-2.5 -translate-x-1/2 rotate-45 bg-ink"
+                />
               </div>
             </div>
-          </div>
+          ) : (
+            <div className="mb-3 flex h-[26px] items-center justify-between">
+              <span className="rounded-full border border-[#cbd5e1] px-3 py-1 text-[10.5px] font-medium text-[#3a9688]">
+                {t.transcriptLabel}
+              </span>
+              <span className="size-4 rounded-[4px] border-[1.5px] border-[#475569]" aria-hidden="true" />
+            </div>
+          )}
 
-          {/* Shadow underneath */}
-          <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-dark-bg/20 blur-2xl rounded-full" />
+          <div className="relative flex items-center justify-center">
+            {recordButton()}
+            <span
+              aria-hidden="true"
+              className="absolute left-[calc(50%+46px)] grid size-9 place-items-center rounded-full border border-[#dbe3ea] text-[#475569]"
+            >
+              <Plus className="size-4" />
+            </span>
+          </div>
         </div>
-      </ParallaxFloat>
-    </motion.div>
+      </div>
+    </Phone>
   );
 }

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SiteAnalytics } from "@/components/analytics/SiteAnalytics";
-import { jakarta } from "@/lib/fonts";
+import { mona } from "@/lib/fonts";
 import { CONSENT_DEFAULT_SCRIPT } from "@/lib/consent";
 import { siteConfig } from "@/lib/constants";
 import { routeLanguages, routeUrl } from "@/lib/seo";
@@ -109,12 +109,14 @@ export default async function LangLayout({
   if (!hasLocale(lang)) notFound();
 
   const dict = await getDictionary(lang as Locale);
-  const gtmId = process.env.NEXT_PUBLIC_GTM_ID || "GTM-5JCQPNZ9";
+  // NEXT_PUBLIC_GTM_ID=off builds without GTM (preview deployments must not report into production analytics).
+  const gtmEnv = process.env.NEXT_PUBLIC_GTM_ID;
+  const gtmId = gtmEnv === "off" ? "" : gtmEnv || "GTM-5JCQPNZ9";
 
   return (
     <html
       lang={lang}
-      className={`${jakarta.variable} h-full antialiased`}
+      className={`${mona.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

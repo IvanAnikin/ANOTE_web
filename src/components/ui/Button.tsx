@@ -14,16 +14,16 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-primary text-white hover:bg-primary-dark hover:shadow-[var(--shadow-glow)] hover:scale-[1.03] active:scale-[0.97]",
+    "bg-ink text-white shadow-[0_14px_30px_-14px_rgba(10,18,20,0.7)] hover:bg-ink-3 active:scale-[0.98]",
   secondary:
-    "border-2 border-primary text-primary hover:bg-primary/5 hover:scale-[1.03] active:scale-[0.97]",
+    "border border-border bg-white text-ink hover:border-ink/25 active:scale-[0.98]",
   ghost:
-    "text-text-secondary hover:text-text-primary hover:bg-black/5 active:scale-[0.97]",
+    "text-text-secondary hover:text-ink hover:bg-ink/[0.05] active:scale-[0.98]",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  default: "px-6 py-2.5 text-base",
-  lg: "px-8 py-3.5 text-lg",
+  default: "h-11 px-5 text-[15px]",
+  lg: "h-14 px-7 text-base",
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -35,7 +35,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         className={cn(
-          "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
+          "inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-[background-color,border-color,transform] duration-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
           variantStyles[variant],
           sizeStyles[size],
           className,

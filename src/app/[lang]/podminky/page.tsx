@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, type Locale } from "@/lib/i18n";
+import { PageHeader } from "@/components/layout/PageHeader";
 
 export async function generateMetadata({
   params,
@@ -26,19 +27,21 @@ export default async function PodminkyPage({
   const t = dict.podminky;
 
   return (
-    <main className="pt-32 pb-24 bg-background">
-      <article className="mx-auto max-w-3xl px-6 lg:px-8 prose prose-stone">
-        <h1>{t.heading}</h1>
-        <p className="text-text-secondary">{t.lastUpdated}</p>
+    <main>
+      <article>
+        <PageHeader title={t.heading} subtitle={t.lastUpdated} />
+        <div className="mx-auto max-w-[46rem] space-y-12 px-5 pb-24 sm:space-y-14 sm:px-6 sm:pb-32">
+          {t.sections.map((section, i) => (
+            <section key={i}>
+              <h2 className="display-tight text-[clamp(1.5rem,3vw,1.9rem)] text-ink">{section.heading}</h2>
+              <p className="mt-4 max-w-[68ch] text-[17px] leading-[1.75] text-text-secondary">{section.content}</p>
+            </section>
+          ))}
 
-        {t.sections.map((section, i) => (
-          <div key={i}>
-            <h2>{section.heading}</h2>
-            <p>{section.content}</p>
-          </div>
-        ))}
-
-        <p className="text-sm text-text-secondary mt-12">{t.note}</p>
+          <p className="rounded-[24px] border border-border bg-mist/70 px-5 py-4 text-[14px] leading-relaxed text-text-secondary sm:px-6 sm:py-5">
+            {t.note}
+          </p>
+        </div>
       </article>
     </main>
   );

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import type { Block, ContentPage } from "@/content/types";
 import type { Crumb } from "@/lib/jsonld";
 import { Breadcrumbs } from "./Breadcrumbs";
@@ -10,23 +11,31 @@ function formatDate(iso: string) {
   return `${d}. ${m}. ${y}`;
 }
 
+/* Read mode: one column, a comfortable measure, more air above a heading than below it. */
+const column = "mx-auto max-w-[50rem] px-5 sm:px-6";
+const prose = "max-w-[68ch] text-[17px] leading-[1.75] text-text-secondary";
+
 function BlockView({ block }: { block: Block }) {
   switch (block.type) {
     case "p":
-      return <p className="text-text-secondary leading-relaxed">{block.text}</p>;
+      return <p className={prose}>{block.text}</p>;
     case "ul":
       return (
-        <ul className="list-disc pl-6 space-y-2 text-text-secondary leading-relaxed marker:text-primary">
+        <ul className={`${prose} list-disc space-y-2.5 pl-6 marker:text-primary`}>
           {block.items.map((item) => (
-            <li key={item}>{item}</li>
+            <li key={item} className="pl-1.5">
+              {item}
+            </li>
           ))}
         </ul>
       );
     case "ol":
       return (
-        <ol className="list-decimal pl-6 space-y-2 text-text-secondary leading-relaxed marker:text-primary marker:font-semibold">
+        <ol className={`${prose} list-decimal space-y-2.5 pl-6 marker:font-semibold marker:text-primary-dark`}>
           {block.items.map((item) => (
-            <li key={item}>{item}</li>
+            <li key={item} className="pl-1.5">
+              {item}
+            </li>
           ))}
         </ol>
       );
@@ -34,14 +43,14 @@ function BlockView({ block }: { block: Block }) {
       return (
         <>
         {/* Phones: one card per row, header labels inline. */}
-        <dl className="sm:hidden space-y-3">
+        <dl className="space-y-3 sm:hidden">
           {block.rows.map((row) => (
-            <div key={row[0]} className="rounded-xl border border-border bg-surface p-4">
-              <dt className="font-semibold text-text-primary">{row[0]}</dt>
+            <div key={row[0]} className="rounded-[20px] border border-border bg-white p-5 shadow-[var(--shadow-sm)]">
+              <dt className="font-semibold text-ink">{row[0]}</dt>
               {row.slice(1).map((cell, i) => (
-                <dd key={i} className="mt-1 text-sm text-text-secondary leading-relaxed">
+                <dd key={i} className="mt-1.5 text-[15px] leading-relaxed text-text-secondary">
                   {block.head.length > 2 && i === 0 ? (
-                    <span className="font-medium text-text-primary">{cell}</span>
+                    <span className="font-medium text-ink">{cell}</span>
                   ) : (
                     cell
                   )}
@@ -50,12 +59,12 @@ function BlockView({ block }: { block: Block }) {
             </div>
           ))}
         </dl>
-        <div className="hidden sm:block overflow-x-auto rounded-xl border border-border">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-primary/5 text-text-primary">
+        <div className="hidden overflow-x-auto rounded-[24px] border border-border bg-white shadow-[var(--shadow-sm)] sm:block">
+          <table className="w-full text-left text-[15px]">
+            <thead className="bg-mist text-ink">
               <tr>
                 {block.head.map((h) => (
-                  <th key={h} scope="col" className="px-4 py-3 font-semibold">
+                  <th key={h} scope="col" className="px-5 py-3.5 text-[14px] font-semibold">
                     {h}
                   </th>
                 ))}
@@ -66,11 +75,11 @@ function BlockView({ block }: { block: Block }) {
                 <tr key={row[0]} className="border-t border-border align-top">
                   {row.map((cell, i) =>
                     i === 0 ? (
-                      <th key={i} scope="row" className="px-4 py-3 font-semibold text-text-primary whitespace-nowrap">
+                      <th key={i} scope="row" className="whitespace-nowrap px-5 py-4 font-semibold text-ink">
                         {cell}
                       </th>
                     ) : (
-                      <td key={i} className="px-4 py-3 text-text-secondary">
+                      <td key={i} className="px-5 py-4 leading-relaxed text-text-secondary">
                         {cell}
                       </td>
                     ),
@@ -97,15 +106,16 @@ export function ContentPageView({
   return (
     <main>
       <article>
-        <header className="pt-28 pb-10 bg-gradient-to-br from-background via-background to-primary/5">
-          <div className="mx-auto max-w-3xl px-6">
+        <header className="relative isolate overflow-hidden pb-12 pt-32 sm:pb-16 sm:pt-40">
+          <div className="aurora" aria-hidden="true" />
+          <div className={column}>
             <Breadcrumbs crumbs={crumbs} />
-            <h1 className="mt-6 text-3xl sm:text-4xl font-extrabold tracking-tight text-text-primary">
+            <h1 className="display mt-8 hyphens-auto text-[clamp(2.1rem,5.4vw,3.9rem)] text-ink">
               {page.title}
             </h1>
-            <p className="mt-5 text-lg text-text-secondary leading-relaxed">{page.perex}</p>
+            <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-text-secondary sm:text-xl">{page.perex}</p>
             {kind === "article" && (
-              <p className="mt-4 text-sm text-text-secondary">
+              <p className="tabular mt-6 text-[14px] text-text-secondary">
                 ANOTE · <time dateTime={page.published}>{formatDate(page.published)}</time>
                 {page.modified !== page.published && (
                   <>
@@ -118,24 +128,33 @@ export function ContentPageView({
           </div>
         </header>
 
-        <div className="mx-auto max-w-3xl px-6 py-12 space-y-12">
+        <div className={`${column} space-y-14 pb-16 pt-4 sm:space-y-16 sm:pb-20`}>
           {page.sections.map((section) => (
-            <section key={section.heading} className="space-y-4">
-              <h2 className="text-2xl font-bold text-text-primary">{section.heading}</h2>
-              {section.blocks.map((block, i) => (
-                <BlockView key={i} block={block} />
-              ))}
+            <section key={section.heading}>
+              <h2 className="display-tight max-w-[30ch] text-[clamp(1.6rem,3.2vw,2.15rem)] text-ink">
+                {section.heading}
+              </h2>
+              <div className="mt-5 space-y-5">
+                {section.blocks.map((block, i) => (
+                  <BlockView key={i} block={block} />
+                ))}
+              </div>
             </section>
           ))}
 
           {page.sources && page.sources.length > 0 && (
-            <section className="space-y-4 border-t border-border pt-10">
-              <h2 className="text-xl font-bold text-text-primary">Zdroje</h2>
-              <ol className="list-decimal pl-6 space-y-2 text-sm text-text-secondary leading-relaxed">
+            <section className="border-t border-border pt-12">
+              <h2 className="display-tight text-[1.5rem] text-ink">Zdroje</h2>
+              <ol className="mt-5 max-w-[68ch] list-decimal space-y-3 pl-6 text-[15px] leading-relaxed text-text-secondary marker:text-text-secondary">
                 {page.sources.map((src) => (
-                  <li key={src.url}>
+                  <li key={src.url} className="pl-1.5">
                     {src.label}{" "}
-                    <a href={src.url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline break-words">
+                    <a
+                      href={src.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="break-words font-medium text-primary-dark underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary-dark [overflow-wrap:anywhere]"
+                    >
                       {src.url.replace(/^https?:\/\//, "")}
                     </a>
                   </li>
@@ -145,13 +164,22 @@ export function ContentPageView({
           )}
 
           {page.related.length > 0 && (
-            <section className="space-y-4 border-t border-border pt-10">
-              <h2 className="text-xl font-bold text-text-primary">Související</h2>
-              <ul className="space-y-2">
+            <section className="border-t border-border pt-12">
+              <h2 className="display-tight text-[1.5rem] text-ink">Související</h2>
+              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
                 {page.related.map((r) => (
                   <li key={r.href}>
-                    <Link href={r.href} className="text-primary font-medium hover:underline">
-                      {r.label}
+                    <Link
+                      href={r.href}
+                      className="group flex h-full items-center justify-between gap-4 rounded-[20px] border border-border bg-white px-5 py-4 font-semibold leading-snug text-ink transition-[transform,box-shadow,border-color] duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-0.5 hover:border-ink/10 hover:shadow-[var(--shadow-md)]"
+                    >
+                      <span>{r.label}</span>
+                      <span
+                        aria-hidden="true"
+                        className="grid size-9 shrink-0 place-items-center rounded-full bg-mist text-ink transition-colors duration-300 group-hover:bg-ink group-hover:text-white"
+                      >
+                        <ArrowRight className="size-4 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:-rotate-45" />
+                      </span>
                     </Link>
                   </li>
                 ))}
