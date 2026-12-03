@@ -116,6 +116,7 @@ export default async function LangLayout({
   return (
     <html
       lang={lang}
+      data-scroll-behavior="smooth"
       className={`${mona.variable} h-full antialiased`}
       suppressHydrationWarning
     >

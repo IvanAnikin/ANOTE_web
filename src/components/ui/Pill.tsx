@@ -55,6 +55,8 @@ function pillClass(tone: PillTone, size: PillSize, knob: boolean, className?: st
 
 interface PillLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   href: string;
+  /** Render a plain <a> (full page load) instead of a client-side Link. */
+  native?: boolean;
   tone?: PillTone;
   size?: PillSize;
   knob?: boolean;
@@ -67,16 +69,26 @@ export function PillLink({
   size = "md",
   knob,
   icon,
+  native,
   className,
   children,
   ...props
 }: PillLinkProps) {
   const withKnob = knob ?? tone === "ink";
-  return (
-    <Link href={href} className={pillClass(tone, size, withKnob, className)} {...props}>
+  const inner = (
+    <>
       {icon}
       <span>{children}</span>
       {withKnob && <ArrowKnob size={size} />}
+    </>
+  );
+  return native ? (
+    <a href={href} className={pillClass(tone, size, withKnob, className)} {...props}>
+      {inner}
+    </a>
+  ) : (
+    <Link href={href} className={pillClass(tone, size, withKnob, className)} {...props}>
+      {inner}
     </Link>
   );
 }

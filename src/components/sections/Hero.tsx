@@ -16,30 +16,34 @@ const badgeIcons = [Globe2, Smartphone, AudioLines];
 // The arc: live demo in the middle, real app screens fanned around it.
 const arc = [
   {
-    src: "/screenshots/IMG_0304.webp",
+    base: "/screenshots/IMG_0304",
     top: "#263646",
     alt: 2,
+    sizes: "232px",
     cls: "hidden lg:block w-[232px] top-[150px] -translate-x-[calc(50%+560px)] -rotate-[13deg]",
     delay: 0.32,
   },
   {
-    src: "/screenshots/IMG_0306.webp",
+    base: "/screenshots/IMG_0306",
     top: "#1e293b",
     alt: 0,
+    sizes: "(min-width: 640px) 244px, 190px",
     cls: "w-[190px] sm:w-[244px] top-[64px] sm:top-[46px] -translate-x-[calc(50%+170px)] sm:-translate-x-[calc(50%+292px)] -rotate-[7deg]",
     delay: 0.2,
   },
   {
-    src: "/screenshots/IMG_0305.webp",
+    base: "/screenshots/IMG_0305",
     top: "#0e131b",
     alt: 1,
+    sizes: "(min-width: 640px) 244px, 190px",
     cls: "w-[190px] sm:w-[244px] top-[64px] sm:top-[46px] -translate-x-[calc(50%-170px)] sm:-translate-x-[calc(50%-292px)] rotate-[7deg]",
     delay: 0.24,
   },
   {
-    src: "/screenshots/IMG_0299.webp",
+    base: "/screenshots/IMG_0299",
     top: "#ffffff",
     alt: 3,
+    sizes: "232px",
     cls: "hidden lg:block w-[232px] top-[150px] -translate-x-[calc(50%-560px)] rotate-[13deg]",
     delay: 0.36,
   },
@@ -102,7 +106,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
           </PillButton>
         </div>
 
-        <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-[14px] text-text-secondary">
+        <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-[15px] text-text-secondary">
           {t.badges.map((label, i) => {
             const Icon = badgeIcons[i] ?? Globe2;
             return (
@@ -119,14 +123,14 @@ export function Hero({ dict }: { dict: Dictionary }) {
       <div className="relative mx-auto mt-14 h-[600px] max-w-[1440px] sm:mt-16 sm:h-[700px]">
         {arc.map((p) => (
           <motion.div
-            key={p.src}
+            key={p.base}
             {...rise(p.delay)}
             className={cn(
               "absolute left-1/2",
               p.cls,
             )}
           >
-            <PhoneScreenshot src={p.src} alt={dict.demoVideo.screenshots[p.alt]} topColor={p.top} />
+            <PhoneScreenshot base={p.base} sizes={p.sizes} alt={dict.demoVideo.screenshots[p.alt]} topColor={p.top} />
           </motion.div>
         ))}
         <motion.div {...rise(0.1)} className="absolute left-1/2 top-0 z-10 w-[262px] -translate-x-1/2 sm:w-[300px]">
