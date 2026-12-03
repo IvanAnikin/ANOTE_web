@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { CookieConsent } from "@/components/analytics/CookieConsent";
+import { SiteAnalytics } from "@/components/analytics/SiteAnalytics";
 import { jakarta } from "@/lib/fonts";
-import { GoogleTagManager } from "@next/third-parties/google";
 import { CONSENT_DEFAULT_SCRIPT } from "@/lib/consent";
 import { siteConfig } from "@/lib/constants";
 import { routeLanguages, routeUrl } from "@/lib/seo";
@@ -130,9 +129,9 @@ export default async function LangLayout({
       <Navbar lang={lang as Locale} dict={dict} />
       <div className="flex-1">{children}</div>
       <Footer lang={lang as Locale} dict={dict} />
-      <CookieConsent lang={lang as Locale} dict={dict} />
+      {/* GTM + cookie banner; skipped on tracker-free routes such as /zmena-hesla. */}
+      <SiteAnalytics gtmId={gtmId} lang={lang as Locale} dict={dict} />
       </body>
-      {gtmId ? <GoogleTagManager gtmId={gtmId} /> : null}
     </html>
   );
 }

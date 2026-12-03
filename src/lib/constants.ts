@@ -2,6 +2,11 @@ export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
   "https://anote.cz";
 
+/** Mobile app backend (FastAPI on Azure Container Apps). Also listed in the CSP connect-src. */
+export const anoteApiBase =
+  process.env.NEXT_PUBLIC_ANOTE_API_BASE?.replace(/\/$/, "") ||
+  "https://anote-api.politesmoke-02c93984.westeurope.azurecontainerapps.io";
+
 export const siteConfig = {
   name: "ANOTE",
   url: siteUrl,

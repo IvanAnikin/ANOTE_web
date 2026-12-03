@@ -399,5 +399,27 @@
     "privacyLink": "Více o cookies",
     "acceptAll": "Přijmout vše",
     "necessaryOnly": "Pouze nezbytné"
+  },
+  "passwordReset": {
+    "title": "Změna hesla — ANOTE",
+    "heading": "Změna hesla",
+    "intro": "Zadejte nové heslo k účtu v aplikaci ANOTE.",
+    "newPassword": "Nové heslo",
+    "confirmPassword": "Nové heslo znovu",
+    "rule": "alespoň 8 znaků",
+    "submit": "Uložit heslo",
+    "submitting": "Ukládám…",
+    "retry": "Zkusit znovu",
+    "errors": {
+      "tooShort": "Heslo musí mít alespoň 8 znaků.",
+      "mismatch": "Hesla se neshodují.",
+      "missingToken": "Odkaz není platný. V aplikaci ANOTE požádejte o nový odkaz přes Nastavení → Změnit heslo.",
+      "expiredToken": "Odkaz pro změnu hesla vypršel nebo už byl použit. V aplikaci požádejte o nový.",
+      "weakPassword": "Heslo musí mít alespoň 8 znaků a nesmí být shodné s e-mailem.",
+      "rateLimited": "Příliš mnoho pokusů, zkuste to za chvíli.",
+      "generic": "Heslo se nepodařilo změnit. Zkontrolujte připojení k internetu a zkuste to znovu."
+    },
+    "successHeading": "Hotovo",
+    "success": "Heslo bylo změněno. Vraťte se do aplikace ANOTE a přihlaste se novým heslem."
   }
 }
