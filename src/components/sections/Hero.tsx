@@ -1,93 +1,135 @@
 "use client";
 
-import { motion } from "framer-motion";
-import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 import { usePathname } from "next/navigation";
-import { Button } from "@/components/ui/Button";
-import { Badge } from "@/components/ui/Badge";
+import { AudioLines, Globe2, Play, Smartphone } from "lucide-react";
+import { PillButton, PillLink } from "@/components/ui/Pill";
+import { PhoneScreenshot } from "@/components/ui/Phone";
+import { TypeIn } from "@/components/animations/TypeIn";
 import { trackEvent } from "@/lib/analytics";
 import { HeroPhoneDemo } from "@/components/sections/HeroPhoneDemo";
+import { cn } from "@/lib/utils";
 import type { Dictionary } from "@/lib/dictionary-types";
 
-const fadeUp = (delay: number) => ({
-  initial: { opacity: 0, y: 30 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, delay, ease: [0.33, 1, 0.68, 1] as [number, number, number, number] },
-});
+const badgeIcons = [Globe2, Smartphone, AudioLines];
 
-const badgeIcons = ["🔒", "🇪🇺", "📱", "⚡"];
+// The arc: live demo in the middle, real app screens fanned around it.
+const arc = [
+  {
+    src: "/screenshots/IMG_0305.webp",
+    top: "#0e131b",
+    alt: 1,
+    cls: "hidden lg:block w-[232px] top-[150px] -translate-x-[calc(50%+560px)] -rotate-[13deg]",
+    delay: 0.32,
+  },
+  {
+    src: "/screenshots/IMG_0306.webp",
+    top: "#1e293b",
+    alt: 0,
+    cls: "w-[190px] sm:w-[244px] top-[64px] sm:top-[46px] -translate-x-[calc(50%+170px)] sm:-translate-x-[calc(50%+292px)] -rotate-[7deg]",
+    delay: 0.2,
+  },
+  {
+    src: "/screenshots/IMG_0299.webp",
+    top: "#ffffff",
+    alt: 3,
+    cls: "w-[190px] sm:w-[244px] top-[64px] sm:top-[46px] -translate-x-[calc(50%-170px)] sm:-translate-x-[calc(50%-292px)] rotate-[7deg]",
+    delay: 0.24,
+  },
+  {
+    src: "/screenshots/IMG_0304.webp",
+    top: "#263646",
+    alt: 2,
+    cls: "hidden lg:block w-[232px] top-[150px] -translate-x-[calc(50%-560px)] rotate-[13deg]",
+    delay: 0.36,
+  },
+];
 
 export function Hero({ dict }: { dict: Dictionary }) {
   const t = dict.hero;
   const pathname = usePathname();
   const firstSegment = pathname.split("/")[1];
-  const lang = (firstSegment === "cs" || firstSegment === "en") ? firstSegment : "cs";
+  const lang = firstSegment === "cs" || firstSegment === "en" ? firstSegment : "cs";
+  const reduce = useReducedMotion();
+
+  // Always declare initial/animate: the server renders the initial state, so
+  // dropping the props for reduced motion would leave the phones invisible.
+  const rise = (delay: number) => ({
+    initial: { y: 140, opacity: 0 },
+    animate: { y: 0, opacity: 1 },
+    transition: reduce
+      ? { duration: 0 }
+      : { duration: 1.3, delay, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] },
+  });
+
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen flex items-center overflow-hidden"
-    >
-      {/* Animated mesh gradient background */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-primary/5" />
-        <div className="absolute top-0 right-0 w-[60%] h-[60%] rounded-full bg-primary/[0.04] blur-[100px] animate-[pulse_8s_ease-in-out_infinite]" />
-        <div className="absolute bottom-0 left-0 w-[40%] h-[40%] rounded-full bg-secondary/[0.03] blur-[80px] animate-[pulse_10s_ease-in-out_infinite_2s]" />
+    <section id="hero" className="relative isolate overflow-hidden pt-32 sm:pt-40">
+      <div className="aurora" aria-hidden="true" />
+      <div className="aurora-center" aria-hidden="true" />
+
+      <div className="mx-auto max-w-6xl px-5 text-center sm:px-6">
+        {/* The h1 paints on first frame (only its colour animates), so it stays the LCP element. */}
+        <TypeIn
+          as="h1"
+          trigger="load"
+          lines={[t.headingLine1, { text: t.headingLine2, ink: "var(--color-primary)" }]}
+          className="display mx-auto text-[clamp(2.9rem,8.6vw,6rem)] text-ink"
+          speed={42}
+          delay={120}
+        />
+
+        <p className="mx-auto mt-7 max-w-[35rem] text-[17px] leading-relaxed text-text-secondary sm:text-xl">
+          {t.description}
+        </p>
+
+        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <PillLink
+            href={`/${lang}/demo`}
+            size="lg"
+            onClick={() => trackEvent("cta_click", { location: "hero" })}
+          >
+            {t.ctaPrimary}
+          </PillLink>
+          <PillButton
+            tone="light"
+            size="lg"
+            icon={<Play className="size-4 fill-current" />}
+            onClick={() => document.getElementById("demo-video")?.scrollIntoView({ behavior: "smooth" })}
+          >
+            {t.ctaSecondary}
+          </PillButton>
+        </div>
+
+        <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-[14px] text-text-secondary">
+          {t.badges.map((label, i) => {
+            const Icon = badgeIcons[i] ?? Globe2;
+            return (
+              <li key={label} className="inline-flex items-center gap-2">
+                <Icon className="size-4 text-primary" strokeWidth={2} aria-hidden="true" />
+                {label}
+              </li>
+            );
+          })}
+        </ul>
       </div>
 
-      <div className="mx-auto max-w-7xl px-6 lg:px-8 w-full py-20 lg:py-0">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left: Text content */}
-          <div className="max-w-xl">
-            {/* h1 and lead paragraph render visible on first paint (no fade-in):
-                they are the LCP element, and opacity:0 until hydration cost ~6 s of LCP on mobile. */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-text-primary leading-[1.1]">
-              {t.headingLine1}
-              <br />
-              <span className="text-primary">{t.headingLine2}</span>
-            </h1>
-
-            <p className="mt-6 text-lg sm:text-xl text-text-secondary leading-relaxed">
-              {t.description}
-            </p>
-
-            <motion.div
-              className="mt-8 flex flex-wrap gap-4"
-              {...fadeUp(0.3)}
-            >
-              <Link
-                href={`/${lang}/demo`}
-                onClick={() => trackEvent("cta_click", { location: "hero" })}
-                className="inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 bg-primary text-white hover:bg-primary-dark hover:shadow-[var(--shadow-glow)] hover:scale-[1.03] active:scale-[0.97] px-8 py-3.5 text-lg"
-              >
-                {t.ctaPrimary}
-              </Link>
-              <Button
-                variant="secondary"
-                size="lg"
-                onClick={() => document.getElementById("demo-video")?.scrollIntoView({ behavior: "smooth" })}
-              >
-                <svg className="w-5 h-5 mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <polygon points="5 3 19 12 5 21 5 3" />
-                </svg>
-                {t.ctaSecondary}
-              </Button>
-            </motion.div>
-
-            <motion.div
-              className="mt-8 flex flex-wrap gap-3"
-              {...fadeUp(0.5)}
-            >
-              {t.badges.map((label, i) => (
-                <Badge key={label} className="bg-white/80 text-text-secondary border border-border">
-                  <span>{badgeIcons[i]}</span> {label}
-                </Badge>
-              ))}
-            </motion.div>
-          </div>
-
-          {/* Right: Interactive phone demo */}
+      {/* Phone arc */}
+      <div className="relative mx-auto mt-14 h-[600px] max-w-[1440px] sm:mt-16 sm:h-[700px]">
+        {arc.map((p) => (
+          <motion.div
+            key={p.src}
+            {...rise(p.delay)}
+            className={cn(
+              "absolute left-1/2 [mask-image:linear-gradient(to_bottom,#000_55%,transparent_92%)]",
+              p.cls,
+            )}
+          >
+            <PhoneScreenshot src={p.src} alt={dict.demoVideo.screenshots[p.alt]} topColor={p.top} />
+          </motion.div>
+        ))}
+        <motion.div {...rise(0.1)} className="absolute left-1/2 top-0 z-10 w-[262px] -translate-x-1/2 sm:w-[300px]">
           <HeroPhoneDemo dict={dict} />
-        </div>
+        </motion.div>
       </div>
     </section>
   );

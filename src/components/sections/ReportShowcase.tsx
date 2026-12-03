@@ -1,149 +1,93 @@
 "use client";
 
-import { FadeInOnScroll } from "@/components/animations/FadeInOnScroll";
-import { TypewriterText } from "@/components/animations/TypewriterText";
-import { Accordion } from "@/components/ui/Accordion";
-import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
-import { CountUp } from "@/components/animations/CountUp";
-import Link from "next/link";
+import { Timer } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { TypewriterText } from "@/components/animations/TypewriterText";
+import { CountUp } from "@/components/animations/CountUp";
+import { TypeIn } from "@/components/animations/TypeIn";
+import { Accordion } from "@/components/ui/Accordion";
+import { PillLink } from "@/components/ui/Pill";
+import { cn } from "@/lib/utils";
 import type { Dictionary } from "@/lib/dictionary-types";
 
 export function ReportShowcase({ dict }: { dict: Dictionary }) {
   const t = dict.reportShowcase;
   const pathname = usePathname();
   const firstSegment = pathname.split("/")[1];
-  const lang = (firstSegment === "cs" || firstSegment === "en") ? firstSegment : "cs";
-  const speakerNames = t.speakers;
+  const lang = firstSegment === "cs" || firstSegment === "en" ? firstSegment : "cs";
   const accordionItems = t.reportSections.map((s, i) => ({
     id: String(i),
     title: s.title,
     content: s.content,
   }));
 
+  const timer = (
+    <span className="tabular inline-flex items-center gap-2 rounded-full bg-ink py-2 pl-2 pr-4 text-[14px] font-semibold text-white shadow-[var(--shadow-md)]">
+      <span className="grid size-7 place-items-center rounded-full bg-spectrum text-ink">
+        <Timer className="size-4" aria-hidden="true" />
+      </span>
+      <CountUp end={12} duration={1200} className="font-bold" /> {t.timer}
+    </span>
+  );
+
   return (
-    <section id="report-showcase" className="py-24 sm:py-32 bg-surface">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <FadeInOnScroll>
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-text-primary">
-              {t.heading}
-            </h2>
-          </div>
-        </FadeInOnScroll>
+    <section id="report-showcase" className="pb-28 pt-8 sm:pb-36">
+      <div className="mx-auto max-w-[1180px] px-5 sm:px-6">
+        <TypeIn as="h2" lines={[t.heading]} className="display mx-auto max-w-4xl text-center text-[clamp(2.4rem,6vw,4.6rem)] text-ink" />
 
-        <div className="grid lg:grid-cols-[1fr_auto_1fr] gap-6 lg:gap-0 items-start">
-          {/* Left panel */}
-          <FadeInOnScroll direction="left">
-            <div className="rounded-2xl border border-border bg-background p-6 lg:mr-4">
-              <h3 className="text-sm font-semibold text-text-secondary uppercase tracking-wide mb-4">
-                {t.transcriptLabel}
-              </h3>
-              <div className="space-y-4 text-sm leading-relaxed">
-                {t.dialogue.map((line, i) => {
-                  const name =
-                    line.speaker === "doctor"
-                      ? speakerNames.doctor
-                      : speakerNames.patient;
-                  return (
-                    <div key={i}>
-                      <span
-                        className={`font-semibold ${
-                          line.speaker === "doctor"
-                            ? "text-primary"
-                            : "text-secondary"
-                        }`}
-                      >
-                        {name}:
-                      </span>{" "}
-                      {i === 0 ? (
-                        <TypewriterText
-                          text={line.text}
-                          speed={25}
-                          className="text-text-primary"
-                        />
-                      ) : (
-                        <span className="text-text-primary">{line.text}</span>
+        <div className="mt-16 grid items-start gap-5 lg:grid-cols-[1fr_auto_1.15fr] lg:gap-0">
+          {/* Conversation */}
+          <div className="rounded-[32px] border border-border bg-white p-6 shadow-[var(--shadow-md)] sm:p-8 lg:mr-6">
+            <h3 className="text-[13px] font-semibold uppercase tracking-[0.12em] text-text-tertiary">{t.transcriptLabel}</h3>
+            <ol className="mt-6 space-y-4">
+              {t.dialogue.map((line, i) => {
+                const doctor = line.speaker === "doctor";
+                return (
+                  <li key={i} className={cn("flex", doctor ? "justify-start" : "justify-end")}>
+                    <div
+                      className={cn(
+                        "max-w-[88%] rounded-[20px] px-4 py-3 text-[15px] leading-relaxed",
+                        doctor ? "rounded-tl-md bg-mist text-ink" : "rounded-tr-md bg-ink text-white",
                       )}
+                    >
+                      <span
+                        className={cn(
+                          "mb-1 block text-[12px] font-semibold",
+                          doctor ? "text-primary-dark" : "text-[#aab3ff]",
+                        )}
+                      >
+                        {doctor ? t.speakers.doctor : t.speakers.patient}
+                      </span>
+                      {i === 0 ? <TypewriterText text={line.text} speed={25} /> : line.text}
                     </div>
-                  );
-                })}
-              </div>
-            </div>
-          </FadeInOnScroll>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
 
-          {/* Animated arrow */}
-          <FadeInOnScroll delay={0.3}>
-            <div className="hidden lg:flex flex-col items-center justify-center h-full py-12 px-4">
-              <svg
-                width="60"
-                height="24"
-                viewBox="0 0 60 24"
-                fill="none"
-                className="text-primary"
-              >
-                <path
-                  d="M0 12H50M50 12L42 4M50 12L42 20"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeDasharray="4 4"
-                />
-              </svg>
-              <Badge className="mt-4 bg-primary text-white whitespace-nowrap">
-                \u23f1\ufe0f <CountUp end={12} duration={1200} className="font-bold" />{" "}
-                {t.timer}
-              </Badge>
-            </div>
-            <div className="flex lg:hidden justify-center py-4">
-              <div className="flex flex-col items-center gap-2">
-                <svg
-                  width="24"
-                  height="40"
-                  viewBox="0 0 24 40"
-                  fill="none"
-                  className="text-primary"
-                >
-                  <path
-                    d="M12 0V30M12 30L4 22M12 30L20 22"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeDasharray="4 4"
-                  />
-                </svg>
-                <Badge className="bg-primary text-white whitespace-nowrap">
-                  \u23f1\ufe0f <CountUp end={12} duration={1200} className="font-bold" />{" "}
-                  {t.timer}
-                </Badge>
-              </div>
-            </div>
-          </FadeInOnScroll>
+          {/* Processing */}
+          <div className="flex flex-col items-center justify-center gap-3 py-2 lg:h-full lg:py-0">
+            <span aria-hidden="true" className="hidden h-24 w-[3px] rounded-full bg-gradient-to-b from-transparent via-aqua to-periwinkle lg:block" />
+            {timer}
+            <span className="text-[13px] font-medium text-text-tertiary">{t.arrowLabel}</span>
+            <span aria-hidden="true" className="hidden h-24 w-[3px] rounded-full bg-gradient-to-b from-periwinkle via-aqua to-transparent lg:block" />
+          </div>
 
-          {/* Right panel */}
-          <FadeInOnScroll direction="right" delay={0.2}>
-            <div className="rounded-2xl border border-border bg-background p-6 lg:ml-4">
-              <h3 className="text-sm font-semibold text-text-secondary uppercase tracking-wide mb-4">
-                {t.arrowLabel}
-              </h3>
-              <Accordion items={accordionItems} />
-            </div>
-          </FadeInOnScroll>
+          {/* Report */}
+          <div className="rounded-[32px] bg-ink p-3 shadow-[var(--shadow-xl)] lg:ml-6">
+            <p className="px-4 pb-3 pt-4 text-[13px] font-semibold uppercase tracking-[0.12em] text-white/50">
+              {dict.howItWorks.chips.report}
+            </p>
+            <Accordion items={accordionItems} />
+          </div>
         </div>
 
-        {/* CTA */}
-        <FadeInOnScroll>
-          <div className="text-center mt-14">
-            <Link href={`/${lang}/demo`}>
-              <Button size="lg">
-                {dict.demoVideo.cta}
-              </Button>
-            </Link>
-          </div>
-        </FadeInOnScroll>
+        <div className="mt-16 flex justify-center">
+          <PillLink href={`/${lang}/demo`} size="lg">
+            {dict.demoVideo.cta}
+          </PillLink>
+        </div>
       </div>
     </section>
   );

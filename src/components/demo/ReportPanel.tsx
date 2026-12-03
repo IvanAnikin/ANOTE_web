@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { Check, CheckCircle2, Copy, Download, FileText, Loader2 } from "lucide-react";
+import { PillButton } from "@/components/ui/Pill";
 
 interface ReportPanelProps {
   report: string;
@@ -48,62 +50,51 @@ export function ReportPanel({
   }, [report]);
 
   return (
-    <div className="flex flex-col h-full">
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-2">
-          <h3 className="text-sm font-semibold text-text-primary uppercase tracking-wide" id="report-heading">
+    <div className="relative isolate flex h-full flex-col overflow-hidden rounded-[28px] bg-ink text-white shadow-[var(--shadow-xl)]">
+      <div
+        aria-hidden="true"
+        className="absolute -right-28 -top-28 -z-10 size-80 rounded-full bg-[radial-gradient(closest-side,rgba(53,194,212,0.22),transparent)]"
+      />
+      <div className="flex min-h-[68px] flex-wrap items-center justify-between gap-x-3 gap-y-2 px-5 pb-1 pt-5 sm:px-6">
+        <div className="flex min-w-0 flex-wrap items-center gap-2.5">
+          <h3 className="display-tight text-[22px] text-white" id="report-heading">
             {dict.reportLabel}
           </h3>
           {visitType !== "default" && report && (
-            <span className="inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
+            <span className="inline-flex items-center rounded-full bg-white/10 px-2.5 py-1 text-[12px] font-semibold text-white/85">
               {visitTypeLabel}
             </span>
           )}
         </div>
         {isGenerating && (
-          <span className="inline-flex items-center gap-1.5 text-xs text-primary font-medium" role="status">
-            <svg
-              className="animate-spin h-3.5 w-3.5"
-              fill="none"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <circle
-                className="opacity-25"
-                cx="12"
-                cy="12"
-                r="10"
-                stroke="currentColor"
-                strokeWidth="4"
-              />
-              <path
-                className="opacity-75"
-                fill="currentColor"
-                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-              />
-            </svg>
+          <span
+            className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] px-3 py-1.5 text-[13px] font-semibold text-aqua"
+            role="status"
+          >
+            <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
             {dict.generating}
           </span>
         )}
         {isComplete && report && (
-          <span className="inline-flex items-center gap-1 text-xs text-green-600 font-medium" role="status">
-            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-            </svg>
+          <span
+            className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-3 py-1.5 text-[13px] font-semibold text-emerald-300"
+            role="status"
+          >
+            <CheckCircle2 className="size-3.5" aria-hidden="true" />
             {dict.complete}
           </span>
         )}
       </div>
 
       <div
-        className="flex-1 min-h-[200px] md:min-h-[300px] rounded-xl border border-border bg-white p-4 overflow-y-auto text-sm leading-relaxed text-text-primary"
+        className="min-h-[240px] flex-1 overflow-y-auto px-5 pb-6 pt-3 text-[15px] leading-relaxed text-white/80 sm:px-6 md:min-h-[320px]"
         role="region"
         aria-labelledby="report-heading"
         aria-live="polite"
         aria-atomic="false"
       >
         {report ? (
-          <div className="whitespace-pre-wrap animate-fade-in">
+          <div className="whitespace-pre-wrap break-words animate-fade-in">
             {report.split("\n").map((line, i) => {
               if (
                 line.trim() &&
@@ -112,7 +103,7 @@ export function ReportPanel({
                 line.length < 60
               ) {
                 return (
-                  <p key={i} className="font-bold text-text-primary mt-3 first:mt-0">
+                  <p key={i} className="mt-4 font-semibold text-white first:mt-0">
                     {line}
                   </p>
                 );
@@ -124,50 +115,51 @@ export function ReportPanel({
             })}
           </div>
         ) : isGenerating ? (
-          <div className="space-y-3" aria-hidden="true">
-            <div className="skeleton h-5 w-48" />
-            <div className="skeleton h-4 w-full" />
-            <div className="skeleton h-4 w-5/6" />
-            <div className="skeleton h-4 w-full" />
-            <div className="mt-4 skeleton h-5 w-40" />
-            <div className="skeleton h-4 w-full" />
-            <div className="skeleton h-4 w-3/4" />
+          <div className="space-y-3 pt-1" aria-hidden="true">
+            <div className="h-5 w-48 rounded-lg bg-white/[0.14] motion-safe:animate-pulse" />
+            <div className="h-4 w-full rounded-lg bg-white/[0.08] motion-safe:animate-pulse" />
+            <div className="h-4 w-5/6 rounded-lg bg-white/[0.08] motion-safe:animate-pulse" />
+            <div className="h-4 w-full rounded-lg bg-white/[0.08] motion-safe:animate-pulse" />
+            <div className="mt-4 h-5 w-40 rounded-lg bg-white/[0.14] motion-safe:animate-pulse" />
+            <div className="h-4 w-full rounded-lg bg-white/[0.08] motion-safe:animate-pulse" />
+            <div className="h-4 w-3/4 rounded-lg bg-white/[0.08] motion-safe:animate-pulse" />
           </div>
         ) : (
-          <p className="text-text-secondary italic">
-            {dict.reportPlaceholder}
-          </p>
+          <div className="flex h-full min-h-[200px] flex-col items-center justify-center gap-4 text-center md:min-h-[280px]">
+            <span className="grid size-12 place-items-center rounded-full bg-spectrum text-ink" aria-hidden="true">
+              <FileText className="size-5" />
+            </span>
+            <p className="max-w-[16rem] text-[15px] text-white/65">
+              {dict.reportPlaceholder}
+            </p>
+          </div>
         )}
       </div>
 
       {report && (
-        <div className="mt-3 flex justify-end gap-2">
-          <button
+        <div className="flex flex-wrap justify-end gap-2 border-t border-white/10 px-4 py-3 sm:px-5">
+          <PillButton
+            tone="white"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-text-secondary hover:text-text-primary hover:bg-black/5 transition-colors"
+            icon={
+              copied ? (
+                <Check className="size-4 text-success" aria-hidden="true" />
+              ) : (
+                <Copy className="size-4" aria-hidden="true" />
+              )
+            }
             aria-label={copied ? dict.copied : dict.copyButton}
           >
-            {copied ? (
-              <svg className="w-4 h-4 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-              </svg>
-            ) : (
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9.75a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
-              </svg>
-            )}
             {copied ? dict.copied : dict.copyButton}
-          </button>
-          <button
+          </PillButton>
+          <PillButton
+            tone="onDark"
             onClick={handleDownload}
-            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-text-secondary hover:text-text-primary hover:bg-black/5 transition-colors"
+            icon={<Download className="size-4" aria-hidden="true" />}
             aria-label={dict.downloadButton}
           >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
-            </svg>
             {dict.downloadButton}
-          </button>
+          </PillButton>
         </div>
       )}
     </div>

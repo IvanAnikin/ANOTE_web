@@ -48,7 +48,12 @@
         "title": "Generate Report",
         "description": "AI creates a structured medical report with 13 sections following Czech standards. Done in seconds."
       }
-    ]
+    ],
+    "chips": {
+      "recording": "Recording",
+      "transcript": "Live transcript",
+      "report": "Medical report"
+    }
   },
   "features": {
     "heading": "Features That Transform Your Practice",
@@ -56,17 +61,17 @@
       {
         "title": "Two Transcription Modes",
         "body": "Local transcription (Whisper) runs on the phone — audio never leaves the device and works offline. Cloud transcription (gpt-4o-transcribe) is faster and more accurate, audio is sent for processing. Report generation always requires an internet connection.",
-        "badge": "🔒 Local · ☁️ Cloud"
+        "badge": "Local · Cloud"
       },
       {
         "title": "Right Template for Every Examination",
         "body": "Outpatient exam, follow-up, gastroscopy, colonoscopy, ultrasound — each exam type has its own report structure. Or let AI detect the type automatically.",
-        "badge": "🤖 Automatic type detection"
+        "badge": "Automatic type detection"
       },
       {
         "title": "One Tap. No Retyping.",
         "body": "Tap record, talk to the patient, tap stop. Copy the report to clipboard or send via email — directly to your EHR system.",
-        "badge": "📧 Email · 📋 Copy to clipboard"
+        "badge": "Email · Copy to clipboard"
       }
     ],
     "workflow": {
@@ -74,7 +79,33 @@
       "stop": "Stop",
       "sendEmail": "Send via Email",
       "copy": "Copy"
+    },
+    "modes": {
+      "switchLabel": "Transcription mode",
+      "local": "On-device",
+      "cloud": "Cloud",
+      "phone": "Phone",
+      "audio": "audio",
+      "text": "text",
+      "localTranscribe": "Whisper on the phone",
+      "cloudTranscribe": "gpt-4o-transcribe",
+      "reportNode": "Report · Azure West Europe",
+      "localNote": "Audio stays on the phone. Transcription works offline.",
+      "cloudNote": "The recording is sent for processing and then deleted.",
+      "reportNote": "Reports are always generated online."
     }
+  },
+  "calculator": {
+    "heading": "How much time do reports take you now?",
+    "patients": "Patients per day",
+    "minutes": "Minutes writing each report",
+    "days": "Clinic days per month",
+    "resultLabel": "Each month you spend writing reports",
+    "hours": "h",
+    "perYear": "per year",
+    "anote": "ANOTE drafts the report in 5–15 seconds in most cases. You just review it.",
+    "note": "Calculated from your numbers, not a promise.",
+    "cta": "Try the demo"
   },
   "demoVideo": {
     "heading": "See How ANOTE Works",

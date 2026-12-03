@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import dynamic from "next/dynamic";
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import { getDictionary, hasLocale, locales, type Locale } from "@/lib/i18n";
 import { siteConfig } from "@/lib/constants";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { CtaBand } from "@/components/sections/CtaBand";
 
 const Privacy = dynamic(() =>
   import("@/components/sections/Privacy").then((m) => m.Privacy)
@@ -43,19 +43,11 @@ export default async function BezpecnostPage({
     <main>
       <PageHeader title={t.title.replace(" — ANOTE", "")} subtitle={t.subtitle} />
       <Privacy dict={dict} />
-      <section className="py-16 sm:py-20 bg-gradient-to-br from-primary to-primary-dark text-center">
-        <div className="mx-auto max-w-2xl px-6">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-6">
-            {dict.demoPage.ctaHeading}
-          </h2>
-          <Link
-            href={`${prefix}/${demoSlug}`}
-            className="inline-flex items-center justify-center rounded-xl bg-white px-8 py-3 text-base font-semibold text-primary shadow-lg hover:bg-white/90 transition-colors"
-          >
-            {dict.nav.demo}
-          </Link>
-        </div>
-      </section>
+      <CtaBand
+        heading={dict.demoPage.ctaHeading}
+        primary={{ href: `${prefix}/${demoSlug}`, label: dict.nav.tryDemo }}
+        location="security_page"
+      />
     </main>
   );
 }

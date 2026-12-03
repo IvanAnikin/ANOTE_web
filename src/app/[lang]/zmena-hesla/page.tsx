@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { KeyRound } from "lucide-react";
 import { getDictionary, hasLocale, type Locale } from "@/lib/i18n";
 import { PasswordResetForm } from "@/components/account/PasswordResetForm";
 
@@ -33,9 +34,16 @@ export default async function ZmenaHeslaPage({
   const t = dict.passwordReset;
 
   return (
-    <main className="pt-32 pb-24 bg-background">
-      <div className="mx-auto max-w-md px-6">
-        <h1 className="text-3xl font-extrabold text-text-primary mb-3">{t.heading}</h1>
+    <main className="relative isolate overflow-hidden px-4 pb-24 pt-32 sm:pb-32 sm:pt-40">
+      <div className="aurora" aria-hidden="true" />
+      <div className="mx-auto max-w-[30rem] rounded-[32px] border border-[#e8eeee] bg-white p-6 shadow-[var(--shadow-chip)] sm:p-10">
+        <span
+          aria-hidden="true"
+          className="mb-6 grid size-12 place-items-center rounded-full bg-ink text-white"
+        >
+          <KeyRound className="size-5" />
+        </span>
+        <h1 className="display-tight mb-3 text-[clamp(2rem,7vw,2.6rem)] text-ink">{t.heading}</h1>
         <PasswordResetForm t={t} />
       </div>
     </main>

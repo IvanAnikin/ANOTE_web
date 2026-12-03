@@ -1,9 +1,11 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import { Button } from "@/components/ui/Button";
+import { Mic, MicOff, RotateCcw, Square, Upload } from "lucide-react";
+import { PillButton } from "@/components/ui/Pill";
 import type { DemoStatus } from "@/hooks/useDemoSession";
 import { trackEvent } from "@/lib/analytics";
+import { cn } from "@/lib/utils";
 
 interface RecordingControlsProps {
   status: DemoStatus;
@@ -45,6 +47,17 @@ const ACCEPTED_MIME_TYPES = [
   "audio/webm",
   "audio/ogg",
 ];
+
+const WAVE = [0.45, 0.8, 0.55, 1, 0.65, 0.9, 0.4, 0.75, 0.95, 0.5, 0.7, 0.85, 0.45, 0.6];
+
+/* The record control: a big round button with its label underneath, like the app. */
+const recordButton =
+  "group mx-auto flex min-w-40 cursor-pointer flex-col items-center gap-3 rounded-[28px] px-4 py-1 disabled:cursor-not-allowed";
+const recordCircle =
+  "relative grid size-24 place-items-center rounded-full transition-transform duration-300 ease-[var(--ease-out-expo)]";
+const recordCircleLive = "group-hover:scale-105 group-active:scale-95";
+const tealCircle = "bg-[#3a9688] shadow-[0_16px_36px_-14px_rgba(8,120,110,0.85)]";
+const recordLabel = "text-[15px] font-semibold text-ink";
 
 export function RecordingControls({
   status,
@@ -113,56 +126,80 @@ export function RecordingControls({
     <div className="space-y-5">
       {/* Record / Stop button */}
       {isRecording ? (
-        <Button
-          variant="primary"
-          className="w-full bg-red-600 hover:bg-red-700"
+        <button
+          type="button"
+          className={recordButton}
           onClick={onStopRecording}
           aria-label={dict.stopButton}
         >
-          <span className="relative flex h-3 w-3" aria-hidden="true">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-white animate-pulse-dot" />
+          <span
+            className={cn(
+              recordCircle,
+              recordCircleLive,
+              "bg-record shadow-[0_16px_36px_-12px_rgba(240,70,60,0.85)]",
+            )}
+          >
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 rounded-full bg-record opacity-25 motion-safe:animate-ping"
+            />
+            <Square className="relative size-8 fill-white text-white" aria-hidden="true" />
           </span>
-          {dict.stopButton}
-        </Button>
+          <span className={recordLabel}>{dict.stopButton}</span>
+        </button>
       ) : isComplete || isError ? (
-        <Button variant="primary" className="w-full" onClick={onReset} aria-label={dict.newRecordingButton}>
-          {dict.newRecordingButton}
-        </Button>
+        <button type="button" className={recordButton} onClick={onReset} aria-label={dict.newRecordingButton}>
+          <span className={cn(recordCircle, recordCircleLive, tealCircle)}>
+            {isError ? (
+              <RotateCcw className="size-8 text-white" aria-hidden="true" />
+            ) : (
+              <Mic className="size-8 text-white" aria-hidden="true" />
+            )}
+          </span>
+          <span className={recordLabel}>{dict.newRecordingButton}</span>
+        </button>
       ) : (
-        <Button
-          variant="primary"
-          className="w-full"
+        <button
+          type="button"
+          className={cn(recordButton, !isSupported && "opacity-50")}
           onClick={onStartRecording}
           disabled={!isSupported || isBusy}
-          loading={isBusy}
           aria-label={dict.recordButton}
         >
-          <svg
-            className="w-5 h-5"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={2}
-            aria-hidden="true"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"
-            />
-          </svg>
-          {dict.recordButton}
-        </Button>
+          <span className={cn(recordCircle, tealCircle, isIdle && isSupported && recordCircleLive)}>
+            {isBusy ? (
+              <span
+                aria-hidden="true"
+                className="size-8 animate-spin rounded-full border-[3px] border-white border-r-transparent"
+              />
+            ) : (
+              <span aria-hidden="true" className="size-9 rounded-full bg-white" />
+            )}
+          </span>
+          <span className={recordLabel}>{dict.recordButton}</span>
+        </button>
       )}
 
       {/* Timer */}
       {isRecording && (
         <div className="text-center" role="timer" aria-live="polite" aria-atomic="true">
-          <p className="text-2xl font-mono font-bold text-text-primary" aria-label={`${dict.timerLabel}: ${formatTime(elapsedSeconds)}`}>
-            {formatTime(elapsedSeconds)} <span className="text-sm text-text-secondary font-normal">/ {MAX_DURATION_DISPLAY}</span>
+          <p
+            className="display tabular text-[44px] leading-none text-ink"
+            aria-label={`${dict.timerLabel}: ${formatTime(elapsedSeconds)}`}
+          >
+            {formatTime(elapsedSeconds)}{" "}
+            <span className="text-base font-medium tracking-normal text-text-secondary">/ {MAX_DURATION_DISPLAY}</span>
           </p>
-          <p className="text-xs text-text-secondary mt-1">{dict.maxDuration}</p>
+          <div className="mx-auto mt-4 flex h-8 max-w-[180px] items-center gap-[3px]" aria-hidden="true">
+            {WAVE.map((h, i) => (
+              <span
+                key={i}
+                className="wave-bar w-[4px] flex-1 rounded-full bg-gradient-to-t from-record to-[#ff8a7a]"
+                style={{ height: `${h * 100}%`, animationDelay: `${(i % 7) * 110}ms` }}
+              />
+            ))}
+          </div>
+          <p className="mt-3 text-[13px] text-text-secondary">{dict.maxDuration}</p>
         </div>
       )}
 
@@ -172,11 +209,11 @@ export function RecordingControls({
           onDrop={handleDrop}
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
-          className={`rounded-xl border-2 border-dashed p-4 transition-colors ${
-            isDragOver
-              ? "border-primary bg-primary/5"
-              : "border-border bg-transparent"
-          } ${isBusy ? "opacity-50 cursor-not-allowed" : ""}`}
+          className={cn(
+            "rounded-[24px] border-2 border-dashed p-4 text-center transition-[border-color,background-color] duration-300 sm:p-5",
+            isDragOver ? "border-primary bg-primary/[0.06]" : "border-ink/15 bg-mist/60",
+            isBusy && "cursor-not-allowed opacity-50",
+          )}
         >
           <input
             ref={fileInputRef}
@@ -187,34 +224,21 @@ export function RecordingControls({
             id="audio-upload"
             aria-label={dict.uploadButton}
           />
-          <Button
-            variant="secondary"
+          <PillButton
+            tone="light"
             className="w-full"
+            icon={<Upload className="size-[18px]" aria-hidden="true" />}
             onClick={() => fileInputRef.current?.click()}
             disabled={isBusy || isRecording}
             loading={status === "uploading"}
             aria-label={dict.uploadButton}
           >
-            <svg
-              className="w-5 h-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={2}
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"
-              />
-            </svg>
             {dict.uploadButton}
-          </Button>
-          <p className="text-xs text-text-secondary mt-2 text-center">
+          </PillButton>
+          <p className="mt-3 text-balance text-[13px] leading-snug text-text-secondary">
             {dict.dragDropHint}
           </p>
-          <p className="text-xs text-text-secondary mt-0.5 text-center">
+          <p className="tabular mt-1 text-balance text-[13px] leading-snug text-text-secondary">
             {dict.uploadHint}
           </p>
         </div>
@@ -222,9 +246,15 @@ export function RecordingControls({
 
       {/* Unsupported browser message */}
       {!isSupported && (
-        <div className="text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-3" role="alert">
-          <p className="font-medium mb-1">{dict.micPermissionTitle}</p>
-          <p>{dict.unsupportedBrowser}</p>
+        <div
+          className="flex gap-3 rounded-[20px] border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900"
+          role="alert"
+        >
+          <MicOff className="mt-0.5 size-[18px] shrink-0" aria-hidden="true" />
+          <div>
+            <p className="mb-1 font-semibold">{dict.micPermissionTitle}</p>
+            <p>{dict.unsupportedBrowser}</p>
+          </div>
         </div>
       )}
     </div>
