@@ -399,6 +399,14 @@ export function useDemoSession() {
         .filter((seg) => seg.size >= MIN_SEGMENT_BYTES);
       pendingSegmentsRef.current = [];
 
+      // Stopped before any audio was captured (e.g. during the permission
+      // prompt): nothing to transcribe, so go back to the start state.
+      if (toProcess.length === 0 && !fullTranscriptRef.current.trim()) {
+        pendingRef.current = false;
+        dispatch({ type: "RESET" });
+        return;
+      }
+
       dispatch({ type: "STOP_RECORDING" });
 
       const controller = new AbortController();

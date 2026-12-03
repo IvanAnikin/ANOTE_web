@@ -135,20 +135,40 @@ export function useMediaRecorder({
     stoppingRef.current = false;
 
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
+    // Stop pressed while the permission prompt was open: release the mic and
+    // hand the consumer an empty final segment instead of a recorder that
+    // never starts while its timer keeps running.
+    if (stoppingRef.current) {
+      stream.getTracks().forEach((t) => t.stop());
+      onStopRef.current?.(new Blob([], { type: "audio/webm" }));
+      return;
+    }
+
     streamRef.current = stream;
     setElapsedSeconds(0);
-    // Best-effort VAD init. Falls back silently to raw-upload behavior on
-    // any failure (CSP block, asset load failure, runtime error).
-    vadRef.current = await createSpeechVad(stream);
 
     const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
       ? "audio/webm;codecs=opus"
       : "audio/webm";
     mimeTypeRef.current = mimeType;
 
+    // Record from the first second. VAD is best-effort and its model and WASM
+    // come from a CDN, which can take seconds: awaiting it here lost the
+    // opening words and let a Stop pressed meanwhile vanish (the recorder
+    // then never started and the timer ran on). Until VAD is ready, segments
+    // upload unfiltered, the same fallback as when it fails to load.
     segmentRotationIndexRef.current = 0;
     startSegment();
     setIsRecording(true);
+
+    void createSpeechVad(stream).then((vad) => {
+      if (streamRef.current !== stream || stoppingRef.current) {
+        vad.destroy();
+        return;
+      }
+      vadRef.current = vad;
+    });
 
     // Elapsed timer
     elapsedTimerRef.current = setInterval(() => {
