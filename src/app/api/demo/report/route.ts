@@ -74,7 +74,11 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (wantsStream && response.body) {
+    // Only pass bytes through as SSE when the backend actually streams. A
+    // backend that ignores `?stream=1` answers with plain JSON; labelling that
+    // as an event stream left the client with no events and an empty report.
+    const upstreamIsStream = (response.headers.get("content-type") ?? "").includes("text/event-stream");
+    if (wantsStream && upstreamIsStream && response.body) {
       return new Response(response.body, {
         status: 200,
         headers: {
