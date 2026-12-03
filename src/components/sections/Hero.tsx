@@ -63,7 +63,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
   });
 
   return (
-    <section id="hero" className="relative isolate overflow-hidden pt-32 sm:pt-40">
+    <section id="hero" className="relative isolate overflow-hidden pb-24 pt-32 sm:pb-28 sm:pt-40">
       <div className="aurora" aria-hidden="true" />
       <div className="aurora-center" aria-hidden="true" />
 

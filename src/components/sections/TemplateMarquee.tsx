@@ -79,7 +79,7 @@ export function TemplateMarquee({ dict, lang }: { dict: Dictionary; lang: Locale
           <div>
             <p className="text-[17px] leading-relaxed text-text-secondary">{item.body}</p>
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <span className="inline-flex items-center gap-2 rounded-full bg-ink px-3.5 py-1.5 text-[13px] font-semibold text-white">
+            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-mist px-3 py-1 text-[13px] font-medium text-text-secondary">
               <Sparkles className="size-3.5" aria-hidden="true" />
               {item.badge}
             </span>
