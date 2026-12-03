@@ -7,6 +7,7 @@ import { z } from "zod";
 import { useState } from "react";
 import { Check, Mail, Phone } from "lucide-react";
 import { PillButton, PillLink } from "@/components/ui/Pill";
+import { TypeIn } from "@/components/animations/TypeIn";
 import { trackEvent } from "@/lib/analytics";
 import type { Dictionary } from "@/lib/dictionary-types";
 import type { Locale } from "@/lib/i18n";
@@ -38,7 +39,7 @@ function CompactCTA({ dict, lang }: { dict: Dictionary; lang?: Locale }) {
         className="absolute left-1/2 top-1/2 -z-10 h-[620px] w-[min(1300px,120vw)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(104,226,200,0.34),rgba(170,160,255,0.2)_45%,transparent_72%)] blur-3xl"
       />
       <div className="mx-auto max-w-5xl px-5 text-center sm:px-6">
-        <h2 className="display text-[clamp(2.6rem,6vw,4.8rem)] text-ink">{t.ctaOnlyHeading}</h2>
+        <TypeIn as="h2" lines={[t.ctaOnlyHeading]} className="display text-[clamp(2.6rem,6vw,4.8rem)] text-ink" />
         <p className="mx-auto mt-6 max-w-xl text-lg text-text-secondary sm:text-xl">{t.ctaOnlySubheading}</p>
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <PillLink

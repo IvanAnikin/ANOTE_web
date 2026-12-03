@@ -8,11 +8,12 @@ import { cn } from "@/lib/utils";
 import type { Dictionary } from "@/lib/dictionary-types";
 
 /** Floating white UI chip, tilted a touch, long soft shadow. */
-function Chip({ className, children }: { className?: string; children: React.ReactNode }) {
+function Chip({ className, tight, children }: { className?: string; tight?: boolean; children: React.ReactNode }) {
   return (
     <div
       className={cn(
-        "rounded-[20px] border border-[#e8eeee] bg-white p-4 shadow-[var(--shadow-chip)] sm:p-5",
+        "rounded-[20px] border border-[#e8eeee] bg-white shadow-[var(--shadow-chip)]",
+        tight ? "p-1.5" : "p-4 sm:p-5",
         className,
       )}
     >
@@ -46,8 +47,8 @@ function RecordingChips({ dict }: { dict: Dictionary }) {
           ))}
         </div>
       </Chip>
-      <Chip className="absolute -bottom-6 right-0 flex rotate-3 items-center gap-2 p-2.5 sm:-right-6 sm:p-2.5">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#3a9688] px-3 py-1.5 text-[12px] font-semibold text-white">
+      <Chip tight className="absolute -bottom-6 right-0 flex rotate-3 items-center gap-2 sm:-right-6">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2f7f73] px-3 py-1.5 text-[12px] font-semibold text-white">
           <span className="size-2 rounded-full bg-white" aria-hidden="true" />
           {wf.record}
         </span>
@@ -86,7 +87,7 @@ function TranscriptChips({ dict }: { dict: Dictionary }) {
           ))}
         </div>
       </Chip>
-      <Chip className="absolute -bottom-7 -left-2 -rotate-3 p-1.5 sm:-left-8">
+      <Chip tight className="absolute -bottom-7 -left-2 -rotate-3 sm:-left-8">
         <div className="flex gap-1 text-[12px] font-semibold">
           <span className="rounded-full bg-ink px-3 py-1.5 text-white">{m.local} · Whisper</span>
           <span className="rounded-full px-3 py-1.5 text-text-secondary">{m.cloud}</span>
@@ -119,7 +120,7 @@ function ReportChips({ dict }: { dict: Dictionary }) {
           })}
         </dl>
       </Chip>
-      <Chip className="absolute -bottom-6 right-0 flex rotate-2 gap-1.5 p-1.5 sm:-right-6">
+      <Chip tight className="absolute -bottom-6 right-0 flex rotate-2 gap-1.5 sm:-right-6">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-mist px-3 py-1.5 text-[12px] font-semibold text-ink">
           <Copy className="size-3.5" aria-hidden="true" />
           {wf.copy}
