@@ -115,7 +115,7 @@ export function Footer({
           </div>
 
           <nav aria-label={t.product}>
-            <h2 className="text-[13px] font-semibold uppercase tracking-[0.12em] text-white/40">{t.product}</h2>
+            <h2 className="text-[13px] font-semibold uppercase tracking-[0.12em] text-white/55">{t.product}</h2>
             <ul className="mt-5 flex flex-col gap-3">
               {productLinks.map((l) => (
                 <li key={l.href}>
@@ -128,7 +128,7 @@ export function Footer({
           </nav>
 
           <nav aria-label={t.support}>
-            <h2 className="text-[13px] font-semibold uppercase tracking-[0.12em] text-white/40">{t.support}</h2>
+            <h2 className="text-[13px] font-semibold uppercase tracking-[0.12em] text-white/55">{t.support}</h2>
             <ul className="mt-5 flex flex-col gap-3">
               {supportLinks.map((l) =>
                 l.href.startsWith("mailto:") || l.href.startsWith("tel:") ? (
@@ -155,7 +155,7 @@ export function Footer({
           </nav>
 
           <nav aria-label={t.legal}>
-            <h2 className="text-[13px] font-semibold uppercase tracking-[0.12em] text-white/40">{t.legal}</h2>
+            <h2 className="text-[13px] font-semibold uppercase tracking-[0.12em] text-white/55">{t.legal}</h2>
             <ul className="mt-5 flex flex-col gap-3">
               {legalLinks.map((l) => (
                 <li key={l.href}>

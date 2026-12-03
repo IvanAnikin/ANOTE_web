@@ -70,7 +70,7 @@ export function TimeCalculator({ dict, lang }: { dict: Dictionary; lang: Locale 
         <h3 className="display-tight text-[clamp(2.2rem,5vw,4rem)] text-ink">{item.title}</h3>
         <p className="mx-auto mt-6 max-w-[36rem] text-[17px] leading-relaxed text-text-secondary">{item.body}</p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
-          <span className={`${step} bg-[#3a9688] text-white`}>
+          <span className={`${step} bg-[#2f7f73] text-white`}>
             <span className="size-2.5 rounded-full bg-white" aria-hidden="true" />
             {wf.record}
           </span>
