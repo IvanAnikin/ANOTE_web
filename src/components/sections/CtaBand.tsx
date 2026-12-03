@@ -1,6 +1,5 @@
 "use client";
 
-import { TypeIn } from "@/components/animations/TypeIn";
 import { PillLink } from "@/components/ui/Pill";
 import { trackEvent } from "@/lib/analytics";
 
@@ -30,12 +29,7 @@ export function CtaBand({
           aria-hidden="true"
           className="absolute left-1/2 top-full -z-10 h-[520px] w-[min(1000px,120%)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(53,194,212,0.4),rgba(142,155,255,0.2)_55%,transparent)] blur-xl"
         />
-        <TypeIn
-          as="h2"
-          lines={[heading]}
-          ghost="rgba(255,255,255,0.14)"
-          className="display mx-auto max-w-4xl text-[clamp(2.4rem,5.6vw,4.5rem)] text-white"
-        />
+        <h2 className="display mx-auto max-w-4xl text-[clamp(2.4rem,5.6vw,4.5rem)] text-white">{heading}</h2>
         {text && <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-white/70">{text}</p>}
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <PillLink

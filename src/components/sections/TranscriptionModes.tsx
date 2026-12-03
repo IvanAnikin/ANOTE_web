@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import { AudioLines, FileText, Mic } from "lucide-react";
-import { TypeIn } from "@/components/animations/TypeIn";
 import { cn } from "@/lib/utils";
 import type { Dictionary } from "@/lib/dictionary-types";
 
@@ -14,7 +13,8 @@ type Mode = "local" | "cloud";
  * on-device keeps the transcriber inside the phone, cloud moves it out.
  * Every label is a fact from the privacy policy and FAQ.
  */
-export function TranscriptionModes({ dict }: { dict: Dictionary }) {
+export function TranscriptionModes({ dict, headingLevel = "h3" }: { dict: Dictionary; headingLevel?: "h2" | "h3" }) {
+  const Heading = headingLevel;
   const item = dict.features.items[0];
   const m = dict.features.modes;
   const [mode, setMode] = useState<Mode>("local");
@@ -44,12 +44,15 @@ export function TranscriptionModes({ dict }: { dict: Dictionary }) {
     </motion.div>
   );
 
+  // A segment of the ribbon: same gradient and round caps, redrawn whenever the mode flips.
   const Link = ({ label }: { label: string }) => (
-    <div className="flex h-12 items-center gap-3 pl-[22px]">
+    <div className="flex h-14 items-center gap-3 pl-[19px]">
       <motion.span
-        layout
-        transition={spring}
-        className={cn("h-full w-[5px] rounded-full bg-gradient-to-b", routeColor)}
+        key={mode}
+        initial={{ scaleY: reduce ? 1 : 0 }}
+        animate={{ scaleY: 1 }}
+        transition={reduce ? { duration: 0 } : { duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        className={cn("-my-1 h-[calc(100%+8px)] w-3 origin-top rounded-full bg-gradient-to-b", routeColor)}
       />
       <span className="rounded-full bg-mist px-2.5 py-1 text-[12px] font-semibold text-text-secondary">{label}</span>
     </div>
@@ -58,10 +61,7 @@ export function TranscriptionModes({ dict }: { dict: Dictionary }) {
   return (
     <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
       <div>
-        <span className="inline-flex rounded-full border border-border bg-white px-3.5 py-1.5 text-[13px] font-semibold text-text-secondary">
-          {item.badge}
-        </span>
-        <TypeIn as="h3" lines={[item.title]} className="display-tight mt-6 text-[clamp(2.2rem,4.4vw,3.5rem)] text-ink" />
+        <Heading className="display-tight text-[clamp(2.2rem,4.4vw,3.5rem)] text-ink">{item.title}</Heading>
         <p className="mt-6 max-w-[34rem] text-[17px] leading-relaxed text-text-secondary">{item.body}</p>
 
         <div

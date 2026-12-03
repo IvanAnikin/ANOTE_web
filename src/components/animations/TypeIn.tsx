@@ -57,7 +57,7 @@ export function TypeIn({
           io.disconnect();
         }
       },
-      { rootMargin: "0px 0px -18% 0px" },
+      { rootMargin: "0px 0px -4% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();

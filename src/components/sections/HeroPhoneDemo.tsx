@@ -84,12 +84,21 @@ export function HeroPhoneDemo({ dict, className }: { dict: Dictionary; className
 
   function screen() {
     if (isIdle) {
+      // A labelled sample report until the visitor records their own.
+      const sample = [0, 3, 4].map((i) => dict.reportShowcase.reportSections[i]).filter(Boolean);
       return (
-        <div className="space-y-5 opacity-90">
-          <div className="h-[9px] w-[46%] rounded-full bg-[#cfdadd]" />
-          {lines(["92%", "78%", "86%"])}
-          {lines(["64%", "88%", "52%"], "bg-[#d6ebe8]")}
-          {lines(["84%", "70%"])}
+        <div className="h-full overflow-hidden [mask-image:linear-gradient(to_bottom,#000_70%,transparent)]">
+          <span className="inline-flex rounded-full bg-[#e8f4f2] px-2 py-0.5 text-[10px] font-semibold text-[#2f7f73]">
+            {t.sampleLabel}
+          </span>
+          <div className="mt-2.5 space-y-2.5 text-[10.5px] leading-[1.5] text-[#1d2a2d]">
+            {sample.map((s) => (
+              <p key={s.title}>
+                <span className="block font-semibold">{s.title}</span>
+                {s.content}
+              </p>
+            ))}
+          </div>
         </div>
       );
     }

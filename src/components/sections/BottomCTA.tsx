@@ -6,7 +6,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState } from "react";
 import { Check, Mail, Phone } from "lucide-react";
-import { TypeIn } from "@/components/animations/TypeIn";
 import { PillButton, PillLink } from "@/components/ui/Pill";
 import { trackEvent } from "@/lib/analytics";
 import type { Dictionary } from "@/lib/dictionary-types";
@@ -36,20 +35,21 @@ function CompactCTA({ dict, lang }: { dict: Dictionary; lang?: Locale }) {
     <section className="relative isolate overflow-hidden pb-32 pt-10 sm:pb-40">
       <div
         aria-hidden="true"
-        className="absolute left-1/2 top-1/2 -z-10 h-[520px] w-[min(1200px,110vw)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(104,226,200,0.35),rgba(170,160,255,0.22)_55%,transparent)] blur-2xl"
+        className="absolute left-1/2 top-1/2 -z-10 h-[620px] w-[min(1300px,120vw)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(104,226,200,0.34),rgba(170,160,255,0.2)_45%,transparent_72%)] blur-3xl"
       />
       <div className="mx-auto max-w-5xl px-5 text-center sm:px-6">
-        <TypeIn as="h2" lines={[t.ctaOnlyHeading]} className="display text-[clamp(2.8rem,7.4vw,6rem)] text-ink" />
+        <h2 className="display text-[clamp(2.6rem,6vw,4.8rem)] text-ink">{t.ctaOnlyHeading}</h2>
         <p className="mx-auto mt-6 max-w-xl text-lg text-text-secondary sm:text-xl">{t.ctaOnlySubheading}</p>
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <PillLink
             href={`${prefix}/${kontaktSlug}`}
             size="lg"
+            className="w-full max-w-[320px] sm:w-auto"
             onClick={() => trackEvent("cta_click", { location: "compact_cta" })}
           >
             {t.ctaOnlyButton}
           </PillLink>
-          <PillLink href={`${prefix}/demo`} tone="light" size="lg">
+          <PillLink href={`${prefix}/demo`} tone="light" size="lg" className="w-full max-w-[320px] sm:w-auto">
             {dict.nav.tryDemo}
           </PillLink>
         </div>
@@ -116,12 +116,7 @@ function FullCTA({ dict }: { dict: Dictionary }) {
           className="absolute -left-40 -top-40 -z-10 size-[620px] rounded-full bg-[radial-gradient(closest-side,rgba(53,194,212,0.25),transparent)]"
         />
         <div>
-          <TypeIn
-            as="h2"
-            lines={[t.heading]}
-            ghost="rgba(255,255,255,0.14)"
-            className="display text-[clamp(2.6rem,5.4vw,4.4rem)] text-white"
-          />
+          <h2 className="display text-[clamp(2.6rem,5.4vw,4.4rem)] text-white">{t.heading}</h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-white/70">{t.subheading}</p>
           <div className="mt-10 flex flex-col gap-3 text-[16px]">
             <a
