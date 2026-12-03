@@ -399,5 +399,27 @@
     "privacyLink": "More about cookies",
     "acceptAll": "Accept all",
     "necessaryOnly": "Necessary only"
+  },
+  "passwordReset": {
+    "title": "Change password — ANOTE",
+    "heading": "Change password",
+    "intro": "Enter a new password for your ANOTE app account.",
+    "newPassword": "New password",
+    "confirmPassword": "New password again",
+    "rule": "at least 8 characters",
+    "submit": "Save password",
+    "submitting": "Saving…",
+    "retry": "Try again",
+    "errors": {
+      "tooShort": "The password must be at least 8 characters long.",
+      "mismatch": "The passwords do not match.",
+      "missingToken": "This link is not valid. In the ANOTE app, request a new link via Settings → Change password.",
+      "expiredToken": "This password reset link has expired or has already been used. Request a new one in the app.",
+      "weakPassword": "The password must be at least 8 characters long and must not be the same as your e-mail.",
+      "rateLimited": "Too many attempts, please try again in a moment.",
+      "generic": "The password could not be changed. Check your internet connection and try again."
+    },
+    "successHeading": "Done",
+    "success": "Your password has been changed. Go back to the ANOTE app and sign in with your new password."
   }
 }

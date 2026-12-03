@@ -40,8 +40,20 @@ const LEGACY_HOSTS = new Set([
 // prerendered HTML from its own cache, so rendering cost does not change.
 const PAGE_CACHE_CONTROL = "public, max-age=0, must-revalidate";
 
-function noEdgeCache(response: NextResponse) {
-  response.headers.set("Cache-Control", PAGE_CACHE_CONTROL);
+// The password-reset page (/zmena-hesla) is reached with a one-time token in
+// the query string: never cache it anywhere and never send it on as a Referer.
+// Mirrors the route headers in staticwebapp.config.json.
+function isPasswordResetPath(pathname: string) {
+  return pathname.split("/").includes("zmena-hesla");
+}
+
+function noEdgeCache(response: NextResponse, pathname: string) {
+  if (isPasswordResetPath(pathname)) {
+    response.headers.set("Cache-Control", "no-store");
+    response.headers.set("Referrer-Policy", "no-referrer");
+  } else {
+    response.headers.set("Cache-Control", PAGE_CACHE_CONTROL);
+  }
   return response;
 }
 
@@ -86,16 +98,16 @@ export function proxy(request: NextRequest) {
     if (firstSegment && enSlugMap[firstSegment]) {
       segments[0] = enSlugMap[firstSegment];
       request.nextUrl.pathname = `/en/${segments.join("/")}`;
-      return noEdgeCache(NextResponse.rewrite(request.nextUrl));
+      return noEdgeCache(NextResponse.rewrite(request.nextUrl), pathname);
     }
   }
 
-  if (pathnameHasLocale) return noEdgeCache(NextResponse.next());
+  if (pathnameHasLocale) return noEdgeCache(NextResponse.next(), pathname);
 
   // No locale prefix → rewrite to default locale (cs)
   // so that / stays as / but internally resolves to /cs
   request.nextUrl.pathname = `/${defaultLocale}${pathname}`;
-  return noEdgeCache(NextResponse.rewrite(request.nextUrl));
+  return noEdgeCache(NextResponse.rewrite(request.nextUrl), pathname);
 }
 
 export const config = {
