@@ -212,7 +212,7 @@ export function TranscriptionModes({ dict, headingLevel = "h3" }: { dict: Dictio
             />
           </div>
 
-          <motion.ul layout transition={spring} className="mt-6 space-y-2 text-[14px] leading-relaxed text-text-secondary">
+          <motion.ul layout transition={spring} className="mt-6 space-y-2 text-[15px] leading-relaxed text-text-secondary">
             <li className="flex gap-2.5">
               <span
                 aria-hidden="true"

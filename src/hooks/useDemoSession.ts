@@ -91,12 +91,33 @@ function reducer(state: DemoState, action: DemoAction): DemoState {
 
 // ── API helpers ─────────────────────────────────────────────────────────────
 
+/**
+ * The server picks Whisper's decoder from the file name, so the name must
+ * match the real format: an uploaded .m4a/.mp3 keeps its own name, and a
+ * recorded blob is named from its MIME type (Safari records audio/mp4).
+ */
+function uploadName(blob: Blob): string {
+  if (blob instanceof File && blob.name) return blob.name;
+  const type = blob.type.split(";")[0].trim().toLowerCase();
+  const ext =
+    type.includes("mp4") || type.includes("m4a") || type.includes("aac")
+      ? "m4a"
+      : type.includes("ogg")
+        ? "ogg"
+        : type.includes("wav")
+          ? "wav"
+          : type.includes("mpeg") || type.includes("mp3")
+            ? "mp3"
+            : "webm";
+  return `audio.${ext}`;
+}
+
 async function transcribeAudio(
   blob: Blob,
   signal?: AbortSignal,
 ): Promise<string> {
   const form = new FormData();
-  form.append("file", blob, "audio.webm");
+  form.append("file", blob, uploadName(blob));
   form.append("language", "cs");
 
   const res = await fetch("/api/demo/transcribe", {
