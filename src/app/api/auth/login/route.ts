@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import { SESSION_COOKIE, isSameOrigin, signSessionToken, verifyAccessToken } from "@/lib/auth-core";
+import { signedInHintCookie } from "@/lib/auth-hint";
 import { backendUrl, json, loadUser, publicHost, rateLimited, sessionCookieOptions } from "@/lib/server/auth";
 
 export const runtime = "nodejs";
@@ -78,6 +79,8 @@ export async function POST(request: NextRequest) {
       "Set-Cookie",
       `${SESSION_COOKIE}=${token}; Path=${opts.path}; Max-Age=${opts.maxAge}; HttpOnly; SameSite=Lax${opts.secure ? "; Secure" : ""}`,
     );
+    // Readable twin for the public pages ("Můj přehled" instead of the demo button).
+    response.headers.append("Set-Cookie", signedInHintCookie(opts.maxAge, opts.secure));
     return response;
   } catch (e) {
     console.error("web login failed:", (e as Error)?.message);

@@ -10,7 +10,8 @@ type SafeAnalyticsEvent =
   | "email_click"
   | "phone_click"
   | "social_click"
-  | "video_play";
+  | "video_play"
+  | "app_overview_click";
 
 type SafePayload = Partial<{
   location:
@@ -41,6 +42,7 @@ const safeEvents = new Set<SafeAnalyticsEvent>([
   "phone_click",
   "social_click",
   "video_play",
+  "app_overview_click",
 ]);
 
 const allowedLocations = new Set<NonNullable<SafePayload["location"]>>([

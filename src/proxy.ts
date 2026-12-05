@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth-core";
+import { SIGNED_IN_HINT_COOKIE, clearSignedInHintCookie, signedInHintCookie } from "@/lib/auth-hint";
 
 const locales = ["cs", "en"];
 const defaultLocale = "cs";
@@ -57,7 +59,42 @@ function noEdgeCache(response: NextResponse, pathname: string) {
   return response;
 }
 
-export function proxy(request: NextRequest) {
+/**
+ * Keep the readable "signed in" hint (see lib/auth-hint.ts) in line with the
+ * session cookie: set it for a valid session that lacks it (sessions from
+ * before the hint existed), drop it when the session is missing, expired or
+ * forged. Only the signature and expiry are checked here, no database: the
+ * web app itself still verifies the user on every request.
+ */
+async function syncSignedInHint(request: NextRequest, response: NextResponse): Promise<NextResponse> {
+  const hinted = request.cookies.get(SIGNED_IN_HINT_COOKIE)?.value === "1";
+  const token = request.cookies.get(SESSION_COOKIE)?.value;
+  if (!token && !hinted) return response;
+
+  let secondsLeft = 0;
+  if (token) {
+    try {
+      const claims = await verifySessionToken(token, process.env.WEB_SESSION_SECRET ?? "");
+      secondsLeft = (claims.exp ?? 0) - Math.floor(Date.now() / 1000);
+    } catch {
+      secondsLeft = 0;
+    }
+  }
+
+  const secure = process.env.NODE_ENV === "production";
+  if (secondsLeft > 0 && !hinted) {
+    response.headers.append("Set-Cookie", signedInHintCookie(secondsLeft, secure));
+  } else if (secondsLeft <= 0 && hinted) {
+    response.headers.append("Set-Cookie", clearSignedInHintCookie(secure));
+  } else {
+    return response;
+  }
+  // A response that sets a cookie must never be stored by a shared cache.
+  response.headers.set("Cache-Control", "private, no-store");
+  return response;
+}
+
+export async function proxy(request: NextRequest) {
   const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "")
     .split(":")[0]
     .toLowerCase();
@@ -78,7 +115,7 @@ export function proxy(request: NextRequest) {
     response.headers.set("Cache-Control", "no-store");
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
     response.headers.set("Referrer-Policy", "same-origin");
-    return response;
+    return syncSignedInHint(request, response);
   }
 
   // Skip internal paths, API routes, static files, admin
@@ -108,16 +145,16 @@ export function proxy(request: NextRequest) {
     if (firstSegment && enSlugMap[firstSegment]) {
       segments[0] = enSlugMap[firstSegment];
       request.nextUrl.pathname = `/en/${segments.join("/")}`;
-      return noEdgeCache(NextResponse.rewrite(request.nextUrl), pathname);
+      return syncSignedInHint(request, noEdgeCache(NextResponse.rewrite(request.nextUrl), pathname));
     }
   }
 
-  if (pathnameHasLocale) return noEdgeCache(NextResponse.next(), pathname);
+  if (pathnameHasLocale) return syncSignedInHint(request, noEdgeCache(NextResponse.next(), pathname));
 
   // No locale prefix → rewrite to default locale (cs)
   // so that / stays as / but internally resolves to /cs
   request.nextUrl.pathname = `/${defaultLocale}${pathname}`;
-  return noEdgeCache(NextResponse.rewrite(request.nextUrl), pathname);
+  return syncSignedInHint(request, noEdgeCache(NextResponse.rewrite(request.nextUrl), pathname));
 }
 
 export const config = {

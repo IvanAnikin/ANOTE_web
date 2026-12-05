@@ -3,6 +3,7 @@
 import { useId, useState, type CSSProperties } from "react";
 import { ArrowRight, Copy, Mail, Square } from "lucide-react";
 import { PillLink } from "@/components/ui/Pill";
+import { OverviewPill } from "@/components/ui/OverviewPill";
 import { trackEvent } from "@/lib/analytics";
 import type { Dictionary } from "@/lib/dictionary-types";
 import type { Locale } from "@/lib/i18n";
@@ -121,10 +122,12 @@ export function TimeCalculator({ dict, lang }: { dict: Dictionary; lang: Locale 
               href={`/${lang}/demo`}
               tone="white"
               knob
+              className="signed-out-only"
               onClick={() => trackEvent("cta_click", { location: "calculator" })}
             >
               {c.cta}
             </PillLink>
+            <OverviewPill label={dict.nav.myOverview} location="calculator" tone="white" knob />
             <p className="mt-5 text-[13px] text-white/50">{c.note}</p>
           </div>
         </div>

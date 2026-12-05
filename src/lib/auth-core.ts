@@ -32,6 +32,8 @@ export interface TokenClaims {
   sub: string;
   ver: number;
   edition?: string;
+  /** Expiry (seconds since epoch) of a verified token; ignored when signing. */
+  exp?: number;
 }
 
 function key(secret: string): Uint8Array {
@@ -51,6 +53,7 @@ async function verify(token: string, secret: string, typ: "access" | "web"): Pro
       sub: payload.sub.trim().toLowerCase(),
       ver: Number.isFinite(ver) ? ver : 0,
       edition: typeof payload.edition === "string" ? payload.edition : undefined,
+      exp: typeof payload.exp === "number" ? payload.exp : undefined,
     };
   } catch (e) {
     if (e instanceof TokenError) throw e;

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { hasSignedInHint } from "@/lib/auth-hint";
 import { AlertCircle, CheckCircle2, Eye, EyeOff } from "lucide-react";
 import { Input } from "@/components/ui/Input";
 import { PillButton } from "@/components/ui/Pill";
@@ -20,6 +21,15 @@ export function LoginForm() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [resetSent, setResetSent] = useState(false);
+
+  // This page only renders when the server found no valid session. A leftover
+  // "signed in" hint (e.g. the password was changed on another device) would
+  // keep showing "Můj přehled" on the public pages: end that session for good.
+  useEffect(() => {
+    if (hasSignedInHint(document.cookie)) {
+      fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+    }
+  }, []);
 
   async function login(e: FormEvent) {
     e.preventDefault();

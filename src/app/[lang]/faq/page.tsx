@@ -70,7 +70,7 @@ export default async function FAQPage({
       <CtaBand
         heading={lang === "cs" ? "Máte další otázky?" : "Have more questions?"}
         primary={{ href: `${prefix}/${kontaktSlug}`, label: dict.bottomCta.ctaOnlyButton }}
-        secondary={{ href: `${prefix}/demo`, label: dict.nav.tryDemo }}
+        secondary={{ href: `${prefix}/demo`, label: dict.nav.tryDemo, signedInLabel: dict.nav.myOverview }}
         location="faq_page"
       />
     </main>

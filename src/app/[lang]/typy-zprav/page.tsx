@@ -49,7 +49,7 @@ export default async function TypyZpravPage({
       <VisitTypes dict={dict} />
       <CtaBand
         heading={dict.demoPage.ctaHeading}
-        primary={{ href: `${prefix}/${demoSlug}`, label: dict.nav.tryDemo }}
+        primary={{ href: `${prefix}/${demoSlug}`, label: dict.nav.tryDemo, signedInLabel: dict.nav.myOverview }}
         location="report_types_page"
       />
     </main>

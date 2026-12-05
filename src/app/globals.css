@@ -436,6 +436,15 @@ textarea {
   }
 }
 
+/* Signed-in swap (lib/auth-hint.ts). Both variants of a button are in the
+   prerendered HTML; the head script marks <html data-auth="in"> before first
+   paint and these rules hide the other one. !important so that no display
+   utility on the same element (inline-flex on pills, etc.) can win. */
+html:not([data-auth="in"]) .signed-in-only,
+html[data-auth="in"] .signed-out-only {
+  display: none !important;
+}
+
 .no-scrollbar {
   scrollbar-width: none;
 }

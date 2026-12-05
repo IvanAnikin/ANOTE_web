@@ -46,7 +46,7 @@ export default async function CenikPage({
       <CtaBand
         heading={dict.bottomCta.ctaOnlyHeading}
         primary={{ href: `${prefix}/${kontaktSlug}`, label: dict.bottomCta.ctaOnlyButton }}
-        secondary={{ href: `${prefix}/demo`, label: dict.nav.tryDemo }}
+        secondary={{ href: `${prefix}/demo`, label: dict.nav.tryDemo, signedInLabel: dict.nav.myOverview }}
         location="pricing_page"
       />
     </main>

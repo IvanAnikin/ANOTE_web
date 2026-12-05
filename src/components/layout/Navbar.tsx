@@ -7,6 +7,7 @@ import { UserRound } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/ui/Logo";
 import { PillLink } from "@/components/ui/Pill";
+import { OverviewPill } from "@/components/ui/OverviewPill";
 import { trackEvent } from "@/lib/analytics";
 import type { Dictionary } from "@/lib/dictionary-types";
 import type { Locale } from "@/lib/i18n";
@@ -69,7 +70,7 @@ export function Navbar({
   }, [mobileOpen]);
 
   const otherLocale = lang === "cs" ? "en" : "cs";
-  const signInLabel = lang === "cs" ? "Přihlásit se" : "Sign in";
+  const signInLabel = t.signIn;
   const localePrefix = otherLocale === "cs" ? "/" : "/en";
 
   const isActive = (href: string) =>
@@ -123,19 +124,25 @@ export function Navbar({
           >
             {otherLocale.toUpperCase()}
           </a>
-          {/* Signed-in web app (Czech only, its own root layout: a full page load). */}
+          {/* Signed-in web app (Czech only, its own root layout: a full page load).
+              Signed in, the pill below leads there instead, so the icon goes. */}
           <a
             href="/app"
             aria-label={signInLabel}
             title={signInLabel}
-            className="hidden h-11 items-center gap-2 rounded-full px-3 text-[14.5px] font-medium whitespace-nowrap text-text-secondary transition-colors hover:bg-ink/[0.04] hover:text-ink sm:inline-flex lg:hidden xl:inline-flex"
+            className="signed-out-only hidden h-11 items-center gap-2 rounded-full px-3 text-[14.5px] font-medium whitespace-nowrap text-text-secondary transition-colors hover:bg-ink/[0.04] hover:text-ink sm:inline-flex lg:hidden xl:inline-flex"
           >
             <UserRound className="size-[18px]" aria-hidden="true" />
           </a>
           <span className="hidden sm:block">
-            <PillLink href={demoHref} onClick={() => trackEvent("cta_click", { location: "navbar" })}>
+            <PillLink
+              href={demoHref}
+              className="signed-out-only"
+              onClick={() => trackEvent("cta_click", { location: "navbar" })}
+            >
               {t.tryDemo}
             </PillLink>
+            <OverviewPill label={t.myOverview} location="navbar" />
           </span>
           <button
             type="button"
@@ -196,7 +203,7 @@ export function Navbar({
           <PillLink
             href={demoHref}
             size="lg"
-            className="w-full"
+            className="signed-out-only w-full"
             onClick={() => {
               setMobileOpen(false);
               trackEvent("cta_click", { location: "navbar" });
@@ -204,7 +211,14 @@ export function Navbar({
           >
             {t.tryDemo}
           </PillLink>
-          <PillLink native href="/app" tone="light" size="lg" className="w-full">
+          <OverviewPill
+            label={t.myOverview}
+            location="navbar"
+            size="lg"
+            className="w-full"
+            onClick={() => setMobileOpen(false)}
+          />
+          <PillLink native href="/app" tone="light" size="lg" className="signed-out-only w-full">
             {signInLabel}
           </PillLink>
           <PillLink native href={localePrefix} hrefLang={otherLocale} tone="light" size="lg" className="w-full">

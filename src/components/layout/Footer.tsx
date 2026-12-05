@@ -49,10 +49,12 @@ export function Footer({
       : []),
   ];
 
-  const supportLinks = [
+  // `only` pairs the web-app link with its signed-in twin (lib/auth-hint.ts).
+  const supportLinks: { label: string; href: string; only?: "signed-out-only" | "signed-in-only" }[] = [
     { label: t.supportLinks.faq, href: faqHref },
     { label: t.supportLinks.contact, href: kontaktHref },
-    { label: lang === "cs" ? "Přihlášení do aplikace" : "Sign in to the app", href: "/app" },
+    { label: lang === "cs" ? "Přihlášení do aplikace" : "Sign in to the app", href: "/app", only: "signed-out-only" },
+    { label: dict.nav.myOverview, href: "/app", only: "signed-in-only" },
     { label: "anote-appka@outlook.com", href: "mailto:anote-appka@outlook.com" },
     { label: "+420 735 852 353", href: "tel:+420735852353" },
   ];
@@ -140,6 +142,21 @@ export function Footer({
                         trackEvent(l.href.startsWith("mailto:") ? "email_click" : "phone_click", { location: "footer" })
                       }
                       className={`${linkCls} tabular`}
+                    >
+                      {l.label}
+                    </a>
+                  </li>
+                ) : l.href === "/app" ? (
+                  // The web app has its own root layout: a full page load.
+                  <li key={l.label} className={l.only}>
+                    <a
+                      href={l.href}
+                      onClick={
+                        l.only === "signed-in-only"
+                          ? () => trackEvent("app_overview_click", { location: "footer" })
+                          : undefined
+                      }
+                      className={linkCls}
                     >
                       {l.label}
                     </a>

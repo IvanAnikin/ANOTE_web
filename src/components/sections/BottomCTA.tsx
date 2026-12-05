@@ -7,6 +7,7 @@ import { z } from "zod";
 import { useState } from "react";
 import { Check, Mail, Phone } from "lucide-react";
 import { PillButton, PillLink } from "@/components/ui/Pill";
+import { OverviewPill } from "@/components/ui/OverviewPill";
 import { TypeIn } from "@/components/animations/TypeIn";
 import { trackEvent } from "@/lib/analytics";
 import type { Dictionary } from "@/lib/dictionary-types";
@@ -50,9 +51,21 @@ function CompactCTA({ dict, lang }: { dict: Dictionary; lang?: Locale }) {
           >
             {t.ctaOnlyButton}
           </PillLink>
-          <PillLink href={`${prefix}/demo`} tone="light" size="lg" className="w-full max-w-[320px] sm:w-auto">
+          <PillLink
+            href={`${prefix}/demo`}
+            tone="light"
+            size="lg"
+            className="signed-out-only w-full max-w-[320px] sm:w-auto"
+          >
             {dict.nav.tryDemo}
           </PillLink>
+          <OverviewPill
+            label={dict.nav.myOverview}
+            location="compact_cta"
+            tone="light"
+            size="lg"
+            className="w-full max-w-[320px] sm:w-auto"
+          />
         </div>
       </div>
     </section>

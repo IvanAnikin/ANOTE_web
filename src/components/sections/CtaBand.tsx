@@ -1,11 +1,17 @@
 "use client";
 
 import { PillLink } from "@/components/ui/Pill";
+import { OverviewPill } from "@/components/ui/OverviewPill";
 import { trackEvent } from "@/lib/analytics";
 
-interface CtaAction {
+export interface CtaAction {
   href: string;
   label: string;
+  /**
+   * Label of the "Můj přehled" button (→ /app) that replaces this action for
+   * a signed-in visitor (the demo button). See lib/auth-hint.ts.
+   */
+  signedInLabel?: string;
 }
 
 /** Closing call to action for inner pages: a dark stage with one primary pill. */
@@ -37,14 +43,26 @@ export function CtaBand({
             tone="white"
             knob
             size="lg"
+            className={primary.signedInLabel ? "signed-out-only" : undefined}
             onClick={() => trackEvent("cta_click", { location })}
           >
             {primary.label}
           </PillLink>
+          {primary.signedInLabel && (
+            <OverviewPill label={primary.signedInLabel} location={location} tone="white" knob size="lg" />
+          )}
           {secondary && (
-            <PillLink href={secondary.href} tone="onDark" size="lg">
+            <PillLink
+              href={secondary.href}
+              tone="onDark"
+              size="lg"
+              className={secondary.signedInLabel ? "signed-out-only" : undefined}
+            >
               {secondary.label}
             </PillLink>
+          )}
+          {secondary?.signedInLabel && (
+            <OverviewPill label={secondary.signedInLabel} location={location} tone="onDark" size="lg" />
           )}
         </div>
       </div>

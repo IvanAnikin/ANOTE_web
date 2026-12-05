@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { SiteAnalytics } from "@/components/analytics/SiteAnalytics";
 import { mona } from "@/lib/fonts";
 import { CONSENT_DEFAULT_SCRIPT } from "@/lib/consent";
+import { SIGNED_IN_HINT_SCRIPT } from "@/lib/auth-hint";
 import { siteConfig } from "@/lib/constants";
 import { routeLanguages, routeUrl } from "@/lib/seo";
 import "../globals.css";
@@ -123,6 +124,8 @@ export default async function LangLayout({
       <head>
         {/* Consent Mode v2 defaults (all denied) — must run before GTM loads. */}
         <script dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULT_SCRIPT }} />
+        {/* Signed in? Sets <html data-auth="in"> before first paint (see lib/auth-hint.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: SIGNED_IN_HINT_SCRIPT }} />
       </head>
       <body className="min-h-full flex flex-col font-sans">
       <script

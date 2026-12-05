@@ -45,7 +45,7 @@ export default async function BezpecnostPage({
       <Privacy dict={dict} />
       <CtaBand
         heading={dict.demoPage.ctaHeading}
-        primary={{ href: `${prefix}/${demoSlug}`, label: dict.nav.tryDemo }}
+        primary={{ href: `${prefix}/${demoSlug}`, label: dict.nav.tryDemo, signedInLabel: dict.nav.myOverview }}
         location="security_page"
       />
     </main>
