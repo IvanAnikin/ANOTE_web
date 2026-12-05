@@ -39,7 +39,7 @@ export default async function AccountPage() {
         </div>
       </header>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <section className="rounded-[28px] border border-border bg-white p-6 shadow-[var(--shadow-sm)] sm:p-8">
           <h2 className="display-tight text-[24px] text-ink">Údaje účtu</h2>
           <dl className="mt-5 divide-y divide-border">

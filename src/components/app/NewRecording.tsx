@@ -46,9 +46,9 @@ export function NewRecording({ visitTypes }: { visitTypes: string[] }) {
   }, [rec.transcript]);
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-6">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-6">
       {/* Controls */}
-      <section className="flex flex-col gap-6 rounded-[32px] border border-border bg-white p-6 shadow-[var(--shadow-sm)] sm:p-8">
+      <section className="flex min-w-0 flex-col gap-6 rounded-[32px] border border-border bg-white p-6 shadow-[var(--shadow-sm)] sm:p-8">
         <fieldset disabled={busy} className="min-w-0">
           <legend className="mb-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-text-secondary">Typ zprávy</legend>
           <div role="radiogroup" className="no-scrollbar -mx-6 flex gap-2 overflow-x-auto px-6 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
