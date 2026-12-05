@@ -17,6 +17,10 @@
     {
       "route": "/zmena-hesla*",
       "headers": { "Referrer-Policy": "no-referrer", "Cache-Control": "no-store" }
+    },
+    {
+      "route": "/app*",
+      "headers": { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" }
     }
   ],
   "mimeTypes": {

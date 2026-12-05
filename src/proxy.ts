@@ -71,6 +71,16 @@ export function proxy(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
 
+  // Signed-in web app (Czech only, outside the locale tree): personal data,
+  // so nothing may cache or index it.
+  if (pathname === "/app" || pathname.startsWith("/app/")) {
+    const response = NextResponse.next();
+    response.headers.set("Cache-Control", "no-store");
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    response.headers.set("Referrer-Policy", "same-origin");
+    return response;
+  }
+
   // Skip internal paths, API routes, static files, admin
   if (
     pathname.startsWith("/_next") ||
