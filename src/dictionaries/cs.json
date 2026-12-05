@@ -328,6 +328,8 @@
     "reportPlaceholder": "Zpráva se zobrazí po zpracování přepisu...",
 
     "transcribing": "Přepisujeme...",
+    "recognizingSpeakers": "Rozlišujeme mluvčí...",
+    "swapSpeakers": "Prohodit lékaře a pacienta",
     "generating": "Generujeme zprávu...",
     "processing": "Zpracováváme nahrávku...",
     "complete": "Hotovo",

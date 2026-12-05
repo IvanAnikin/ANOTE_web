@@ -1,8 +1,12 @@
 const store = new Map<string, { count: number; resetAt: number }>();
 
 const LIMITS: Record<string, { max: number; windowMs: number }> = {
-  transcribe: { max: 20, windowMs: 60 * 60 * 1000 },
+  // One 10-minute demo uploads ~32 live segments (3 s, 4 s, then every 20 s);
+  // the old limit of 20 cut a single long demo off after about 6 minutes.
+  transcribe: { max: 80, windowMs: 60 * 60 * 1000 },
   report: { max: 30, windowMs: 60 * 60 * 1000 },
+  // Whole recordings sent once at the end to tell the speakers apart.
+  diarize: { max: 10, windowMs: 60 * 60 * 1000 },
 };
 
 /**
@@ -10,7 +14,7 @@ const LIMITS: Record<string, { max: number; windowMs: number }> = {
  */
 export function isRateLimited(
   ip: string,
-  endpoint: "transcribe" | "report",
+  endpoint: "transcribe" | "report" | "diarize",
 ): boolean {
   const { max, windowMs } = LIMITS[endpoint];
   const key = `${endpoint}:${ip}`;

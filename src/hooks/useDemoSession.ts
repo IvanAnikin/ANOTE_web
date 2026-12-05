@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useReducer, useRef } from "react";
+import { swapRoles } from "@/lib/speakers";
 import { useMediaRecorder } from "./useMediaRecorder";
 
 // ── Types ───────────────────────────────────────────────────────────────────
@@ -29,6 +30,8 @@ export interface DemoState {
   visitType: VisitType;
   error: string | null;
   isTranscribing: boolean;
+  /** The whole recording is being transcribed with the speakers told apart. */
+  isRecognizingSpeakers: boolean;
   isGenerating: boolean;
 }
 
@@ -43,6 +46,7 @@ type DemoAction =
   | { type: "APPEND_REPORT"; token: string }
   | { type: "SET_VISIT_TYPE"; visitType: VisitType }
   | { type: "SET_TRANSCRIBING"; value: boolean }
+  | { type: "SET_RECOGNIZING"; value: boolean }
   | { type: "SET_GENERATING"; value: boolean }
   | { type: "SET_STATUS"; status: DemoStatus }
   | { type: "SET_ERROR"; error: string }
@@ -55,6 +59,7 @@ const initialState: DemoState = {
   visitType: "default",
   error: null,
   isTranscribing: false,
+  isRecognizingSpeakers: false,
   isGenerating: false,
 };
 
@@ -76,6 +81,8 @@ function reducer(state: DemoState, action: DemoAction): DemoState {
       return { ...state, visitType: action.visitType };
     case "SET_TRANSCRIBING":
       return { ...state, isTranscribing: action.value };
+    case "SET_RECOGNIZING":
+      return { ...state, isRecognizingSpeakers: action.value };
     case "SET_GENERATING":
       return { ...state, isGenerating: action.value };
     case "SET_STATUS":
@@ -133,6 +140,25 @@ async function transcribeAudio(
 
   const data = await res.json();
   return data.transcript as string;
+}
+
+/**
+ * The whole recording with the speakers told apart ("Lékař: …"). Null when
+ * that is not available (not configured, failed, limit, aborted): the caller
+ * keeps the transcript it has. Never rejects, so it can run in parallel.
+ */
+async function recognizeSpeakers(blob: Blob, signal?: AbortSignal): Promise<string | null> {
+  if (blob.size < MIN_SEGMENT_BYTES) return null;
+  try {
+    const form = new FormData();
+    form.append("file", blob, uploadName(blob));
+    const res = await fetch("/api/demo/diarize", { method: "POST", body: form, signal });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { transcript?: string };
+    return data.transcript?.trim() || null;
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -388,7 +414,7 @@ export function useDemoSession() {
   // ── Final processing after recording stops ────────────────────────────
 
   const handleRecordingStop = useCallback(
-    async (lastSegmentBlob: Blob) => {
+    async (lastSegmentBlob: Blob, fullRecording?: Blob) => {
       // Abort any in-flight chunk request before starting final processing
       abortRef.current?.abort();
       reportAbortRef.current?.abort();
@@ -414,6 +440,13 @@ export function useDemoSession() {
 
       try {
         dispatch({ type: "SET_TRANSCRIBING", value: true });
+        // The whole recording goes out at once to tell the speakers apart,
+        // while the last live segments finish as before.
+        let speakers: Promise<string | null> = Promise.resolve(null);
+        if (fullRecording) {
+          dispatch({ type: "SET_RECOGNIZING", value: true });
+          speakers = recognizeSpeakers(fullRecording, controller.signal);
+        }
         const settled = await Promise.allSettled(
           toProcess.map((seg) => transcribeAudio(seg, controller.signal)),
         );
@@ -428,6 +461,14 @@ export function useDemoSession() {
         }
         dispatch({ type: "SET_TRANSCRIPT", transcript: fullTranscriptRef.current });
         dispatch({ type: "SET_TRANSCRIBING", value: false });
+
+        const labelled = await speakers;
+        dispatch({ type: "SET_RECOGNIZING", value: false });
+        if (controller.signal.aborted) return;
+        if (labelled) {
+          fullTranscriptRef.current = labelled;
+          dispatch({ type: "SET_TRANSCRIPT", transcript: labelled });
+        }
 
         // Final report always runs regardless of debounce threshold.
         lastReportTranscriptLenRef.current = fullTranscriptRef.current.length;
@@ -448,6 +489,7 @@ export function useDemoSession() {
 
         dispatch({ type: "SET_STATUS", status: "complete" });
       } catch (err) {
+        dispatch({ type: "SET_RECOGNIZING", value: false });
         if ((err as Error).name !== "AbortError") {
           dispatch({ type: "SET_ERROR", error: (err as Error).message });
         }
@@ -465,6 +507,7 @@ export function useDemoSession() {
     initialTimeslices: INITIAL_TRANSCRIPTION_INTERVALS,
     onChunk: handleChunk,
     onStop: handleRecordingStop,
+    keepFullRecording: true,
   });
 
   // ── Auto-stop at max duration ─────────────────────────────────────────
@@ -511,7 +554,12 @@ export function useDemoSession() {
 
       try {
         dispatch({ type: "SET_TRANSCRIBING", value: true });
-        const transcript = await transcribeAudio(file, controller.signal);
+        dispatch({ type: "SET_RECOGNIZING", value: true });
+        const labelled = await recognizeSpeakers(file, controller.signal);
+        dispatch({ type: "SET_RECOGNIZING", value: false });
+        if (controller.signal.aborted) return;
+        const transcript = labelled ?? (await transcribeAudio(file, controller.signal));
+        fullTranscriptRef.current = transcript;
         dispatch({ type: "SET_TRANSCRIPT", transcript });
         dispatch({ type: "SET_TRANSCRIBING", value: false });
 
@@ -530,6 +578,7 @@ export function useDemoSession() {
 
         dispatch({ type: "SET_STATUS", status: "complete" });
       } catch (err) {
+        dispatch({ type: "SET_RECOGNIZING", value: false });
         if ((err as Error).name !== "AbortError") {
           dispatch({ type: "SET_ERROR", error: (err as Error).message });
         }
@@ -537,6 +586,39 @@ export function useDemoSession() {
     },
     [],
   );
+
+  /**
+   * The speakers were told apart but the roles came out the wrong way round:
+   * swap "Lékař" and "Pacient" and write the report again.
+   */
+  const swapSpeakers = useCallback(async () => {
+    const swapped = swapRoles(fullTranscriptRef.current);
+    if (swapped === fullTranscriptRef.current) return;
+    fullTranscriptRef.current = swapped;
+    dispatch({ type: "SET_TRANSCRIPT", transcript: swapped });
+
+    reportAbortRef.current?.abort();
+    const controller = new AbortController();
+    reportAbortRef.current = controller;
+    dispatch({ type: "SET_GENERATING", value: true });
+    dispatch({ type: "SET_REPORT", report: "" });
+    try {
+      await streamReport(
+        swapped,
+        visitTypeRef.current,
+        (token) => dispatch({ type: "APPEND_REPORT", token }),
+        controller.signal,
+        ENABLE_SSE_REPORT,
+        (text) => dispatch({ type: "SET_REPORT", report: text }),
+      );
+      dispatch({ type: "SET_GENERATING", value: false });
+    } catch (err) {
+      dispatch({ type: "SET_GENERATING", value: false });
+      if ((err as Error).name !== "AbortError") {
+        dispatch({ type: "SET_ERROR", error: (err as Error).message });
+      }
+    }
+  }, []);
 
   const setVisitType = useCallback((vt: VisitType) => {
     dispatch({ type: "SET_VISIT_TYPE", visitType: vt });
@@ -563,6 +645,7 @@ export function useDemoSession() {
     startRecording,
     stopRecording,
     uploadFile,
+    swapSpeakers,
     setVisitType,
     reset,
   };

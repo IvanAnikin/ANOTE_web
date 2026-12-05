@@ -3,14 +3,23 @@
 import { useCallback, useRef, useState } from "react";
 import { AudioLines, Check, Copy, Loader2 } from "lucide-react";
 import { PillButton } from "@/components/ui/Pill";
+import { SwapRolesButton, TranscriptText } from "@/components/ui/Transcript";
+import { canSwapRoles } from "@/lib/speakers";
 
 interface TranscriptPanelProps {
   transcript: string;
   isTranscribing: boolean;
+  /** The whole recording is being transcribed with the speakers told apart. */
+  isRecognizingSpeakers?: boolean;
+  /** Swap "Lékař" and "Pacient" (the report is written again). */
+  onSwapSpeakers?: () => void;
+  swapDisabled?: boolean;
   dict: {
     transcriptLabel: string;
     transcriptPlaceholder: string;
     transcribing: string;
+    recognizingSpeakers: string;
+    swapSpeakers: string;
     copyButton: string;
     copied: string;
   };
@@ -19,6 +28,9 @@ interface TranscriptPanelProps {
 export function TranscriptPanel({
   transcript,
   isTranscribing,
+  isRecognizingSpeakers = false,
+  onSwapSpeakers,
+  swapDisabled = false,
   dict,
 }: TranscriptPanelProps) {
   const [copied, setCopied] = useState(false);
@@ -43,13 +55,13 @@ export function TranscriptPanel({
         <h3 className="display-tight text-[22px] text-ink" id="transcript-heading">
           {dict.transcriptLabel}
         </h3>
-        {isTranscribing && (
+        {(isTranscribing || isRecognizingSpeakers) && (
           <span
             className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1.5 text-[13px] font-semibold text-primary-dark"
             role="status"
           >
             <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
-            {dict.transcribing}
+            {isRecognizingSpeakers ? dict.recognizingSpeakers : dict.transcribing}
           </span>
         )}
       </div>
@@ -62,7 +74,7 @@ export function TranscriptPanel({
         aria-atomic="false"
       >
         {transcript ? (
-          <p className="whitespace-pre-wrap break-words animate-fade-in">{transcript}</p>
+          <TranscriptText text={transcript} className="animate-fade-in" />
         ) : isTranscribing ? (
           <div className="space-y-3 pt-1" aria-hidden="true">
             <div className="skeleton h-4 w-full" />
@@ -84,7 +96,15 @@ export function TranscriptPanel({
       </div>
 
       {transcript && (
-        <div className="flex justify-end border-t border-border px-4 py-3 sm:px-5">
+        <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border px-4 py-3 sm:px-5">
+          {onSwapSpeakers && canSwapRoles(transcript) && (
+            <SwapRolesButton
+              onClick={onSwapSpeakers}
+              label={dict.swapSpeakers}
+              disabled={swapDisabled}
+              className="mr-auto"
+            />
+          )}
           <PillButton
             tone="light"
             onClick={handleCopy}

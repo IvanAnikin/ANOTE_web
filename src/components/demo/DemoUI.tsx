@@ -102,6 +102,9 @@ export function DemoUI({ dict }: DemoUIProps) {
           <TranscriptPanel
             transcript={session.transcript}
             isTranscribing={session.isTranscribing}
+            isRecognizingSpeakers={session.isRecognizingSpeakers}
+            onSwapSpeakers={session.status === "complete" ? session.swapSpeakers : undefined}
+            swapDisabled={session.isGenerating}
             dict={t}
           />
 
@@ -181,6 +184,9 @@ export function DemoUI({ dict }: DemoUIProps) {
             <TranscriptPanel
               transcript={session.transcript}
               isTranscribing={session.isTranscribing}
+              isRecognizingSpeakers={session.isRecognizingSpeakers}
+              onSwapSpeakers={session.status === "complete" ? session.swapSpeakers : undefined}
+              swapDisabled={session.isGenerating}
               dict={t}
             />
           ) : (

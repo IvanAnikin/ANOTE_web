@@ -6,12 +6,20 @@ import { createSpeechVad, type SpeechVad } from "@/lib/speech-vad";
 export interface UseMediaRecorderOptions {
   /** Called after each standalone audio segment is recorded */
   onChunk?: (segmentBlob: Blob) => void;
-  /** Called when recording stops with the final segment */
-  onStop?: (lastSegmentBlob: Blob) => void;
+  /**
+   * Called when recording stops with the final segment and, with
+   * `keepFullRecording`, the whole recording as one file.
+   */
+  onStop?: (lastSegmentBlob: Blob, fullRecording?: Blob) => void;
   /** Repeating segment duration after any `initialTimeslices` (default 20000) */
   timeslice?: number;
   /** Initial segment durations, in ms, before the repeating `timeslice` */
   initialTimeslices?: readonly number[];
+  /**
+   * Also record the whole session as one file (a second recorder on the same
+   * stream), for the final pass that tells the speakers apart.
+   */
+  keepFullRecording?: boolean;
 }
 
 export interface UseMediaRecorderReturn {
@@ -27,6 +35,7 @@ export function useMediaRecorder({
   onStop,
   timeslice = 20_000,
   initialTimeslices = [],
+  keepFullRecording = false,
 }: UseMediaRecorderOptions = {}): UseMediaRecorderReturn {
   const [isRecording, setIsRecording] = useState(false);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
@@ -50,6 +59,9 @@ export function useMediaRecorder({
   const mimeTypeRef = useRef("audio/webm");
   const stoppingRef = useRef(false);
   const vadRef = useRef<SpeechVad | null>(null);
+  // The whole session as one file (only with keepFullRecording).
+  const fullRecorderRef = useRef<MediaRecorder | null>(null);
+  const fullStoppedRef = useRef<Promise<Blob | undefined>>(Promise.resolve(undefined));
 
   // Keep latest callbacks in refs to avoid stale closures
   const onChunkRef = useRef(onChunk);
@@ -74,6 +86,29 @@ export function useMediaRecorder({
     streamRef.current?.getTracks().forEach((t) => t.stop());
     streamRef.current = null;
     mediaRecorderRef.current = null;
+    fullRecorderRef.current = null;
+  }, []);
+
+  /** Start the whole-session recorder; its file arrives through fullStoppedRef. */
+  const startFullRecording = useCallback((stream: MediaStream, mimeType: string) => {
+    const chunks: Blob[] = [];
+    let recorder: MediaRecorder;
+    try {
+      recorder = new MediaRecorder(stream, { mimeType });
+    } catch {
+      fullStoppedRef.current = Promise.resolve(undefined);
+      return;
+    }
+    fullRecorderRef.current = recorder;
+    fullStoppedRef.current = new Promise((resolve) => {
+      recorder.ondataavailable = (e) => {
+        if (e.data.size > 0) chunks.push(e.data);
+      };
+      recorder.onstop = () => resolve(chunks.length ? new Blob(chunks, { type: mimeType }) : undefined);
+      recorder.onerror = () => resolve(undefined);
+    });
+    // Collect in pieces so a long session never waits on one huge buffer.
+    recorder.start(5_000);
   }, []);
 
   const scheduleSegmentRotation = useCallback(() => {
@@ -109,10 +144,16 @@ export function useMediaRecorder({
     recorder.onstop = () => {
       const segmentBlob = new Blob(currentChunksRef.current, { type: mimeType });
       if (stoppingRef.current) {
-        // User requested final stop — always signal (consumer filters tiny blobs)
-        onStopRef.current?.(segmentBlob);
+        // User requested final stop — always signal (consumer filters tiny blobs),
+        // together with the whole recording once its recorder has flushed.
+        // A recorder that never reports back must not hold up the result.
+        const full = Promise.race([
+          fullStoppedRef.current,
+          new Promise<undefined>((resolve) => setTimeout(() => resolve(undefined), 5_000)),
+        ]);
         cleanup();
         setIsRecording(false);
+        void full.then((fullBlob) => onStopRef.current?.(segmentBlob, fullBlob));
       } else {
         // Periodic segment rotation — skip tiny/empty segments and, when VAD
         // is enabled, segments where no speech frame was detected.
@@ -159,6 +200,8 @@ export function useMediaRecorder({
     // then never started and the timer ran on). Until VAD is ready, segments
     // upload unfiltered, the same fallback as when it fails to load.
     segmentRotationIndexRef.current = 0;
+    fullStoppedRef.current = Promise.resolve(undefined);
+    if (keepFullRecording) startFullRecording(stream, mimeType);
     startSegment();
     setIsRecording(true);
 
@@ -174,7 +217,7 @@ export function useMediaRecorder({
     elapsedTimerRef.current = setInterval(() => {
       setElapsedSeconds((s) => s + 1);
     }, 1000);
-  }, [cleanup, startSegment]);
+  }, [cleanup, startSegment, keepFullRecording, startFullRecording]);
 
   const stop = useCallback(() => {
     // Clear segment rotation first to prevent races
@@ -183,6 +226,8 @@ export function useMediaRecorder({
       segmentTimerRef.current = null;
     }
     stoppingRef.current = true;
+    const full = fullRecorderRef.current;
+    if (full && full.state !== "inactive") full.stop();
     const recorder = mediaRecorderRef.current;
     if (recorder && recorder.state !== "inactive") {
       recorder.stop();

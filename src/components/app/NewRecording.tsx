@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AlertCircle, Check, FileAudio, Mic, Square } from "lucide-react";
+import { TranscriptText } from "@/components/ui/Transcript";
 import { useAppRecording, type RecordingPhase } from "@/hooks/useAppRecording";
 import { visitTypeLabel } from "@/lib/notes-core";
 import { cn } from "@/lib/utils";
@@ -216,11 +217,21 @@ export function NewRecording({ visitTypes }: { visitTypes: string[] }) {
       >
         <div className="flex items-center justify-between gap-3 border-b border-border px-6 py-4 sm:px-8">
           <h2 className="text-[13px] font-semibold uppercase tracking-[0.12em] text-text-secondary">Přepis</h2>
-          {(recording || rec.pendingSegments > 0) && (
-            <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-[13px] font-semibold text-primary-dark">
-              <span className="animate-pulse-dot size-1.5 rounded-full bg-primary" aria-hidden="true" />
-              Živě
+          {rec.recognizing ? (
+            <span
+              role="status"
+              className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-[13px] font-semibold text-primary-dark"
+            >
+              <span className="size-3 animate-spin rounded-full border-2 border-current border-r-transparent" aria-hidden="true" />
+              Rozlišuji lékaře a pacienta
             </span>
+          ) : (
+            (recording || rec.pendingSegments > 0) && (
+              <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-[13px] font-semibold text-primary-dark">
+                <span className="animate-pulse-dot size-1.5 rounded-full bg-primary" aria-hidden="true" />
+                Živě
+              </span>
+            )
           )}
         </div>
         <div
@@ -229,7 +240,7 @@ export function NewRecording({ visitTypes }: { visitTypes: string[] }) {
           className="max-h-[60vh] flex-1 overflow-y-auto px-6 py-5 sm:px-8 sm:py-6 lg:max-h-[34rem]"
         >
           {rec.transcript ? (
-            <p className="animate-fade-in whitespace-pre-wrap text-[16px] leading-[1.75] text-ink">{rec.transcript}</p>
+            <TranscriptText text={rec.transcript} className="animate-fade-in text-[16px] leading-[1.75] text-ink" />
           ) : (
             <p className="text-[15px] leading-relaxed text-text-tertiary">
               {recording

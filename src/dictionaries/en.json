@@ -328,6 +328,8 @@
     "reportPlaceholder": "Report will appear after the transcript is processed...",
 
     "transcribing": "Transcribing...",
+    "recognizingSpeakers": "Telling speakers apart...",
+    "swapSpeakers": "Swap doctor and patient",
     "generating": "Generating report...",
     "processing": "Processing recording...",
     "complete": "Done",

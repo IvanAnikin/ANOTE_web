@@ -14,6 +14,7 @@ import {
   type SyncNote,
 } from "@/lib/notes-core";
 import { isNotFound, notesTable } from "@/lib/server/tables";
+import { swapRoles } from "@/lib/speakers";
 
 function nowIso(): string {
   return new Date().toISOString();
@@ -87,6 +88,22 @@ export async function updateReport(email: string, id: string, report: string): P
   if (!current) return null;
   const now = nowIso();
   const note: SyncNote = { ...current, report, updated_at: now };
+  await write(email, note, "web", now);
+  return note;
+}
+
+/**
+ * Swap the "Lékař" and "Pacient" labels of the transcript (the words stay as
+ * recorded). Returns null when the note does not exist, and the note
+ * unchanged when its transcript has no labels to swap.
+ */
+export async function swapTranscriptRoles(email: string, id: string): Promise<SyncNote | null> {
+  const current = await getNote(email, id);
+  if (!current) return null;
+  const transcript = swapRoles(current.transcript);
+  if (transcript === current.transcript) return current;
+  const now = nowIso();
+  const note: SyncNote = { ...current, transcript, updated_at: now };
   await write(email, note, "web", now);
   return note;
 }

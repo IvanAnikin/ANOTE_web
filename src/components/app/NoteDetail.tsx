@@ -4,8 +4,10 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Check, Copy, Download, Globe, Printer, RotateCcw, Smartphone, Sparkles, Trash2 } from "lucide-react";
 import { PillButton } from "@/components/ui/Pill";
+import { SwapRolesButton, TranscriptText } from "@/components/ui/Transcript";
 import { dayKey, formatDateTime, formatDuration, formatTime, plural } from "@/lib/app-format";
 import { noteTitle, type SyncNote } from "@/lib/notes-core";
+import { canSwapRoles } from "@/lib/speakers";
 import { cn } from "@/lib/utils";
 
 type Tab = "report" | "transcript";
@@ -17,6 +19,9 @@ export function NoteDetail({ note }: { note: SyncNote & { source: string } }) {
   const [text, setText] = useState(note.report);
   const [saving, setSaving] = useState(false);
   const [regenerating, setRegenerating] = useState(false);
+  // The transcript changes here only when the speaker roles are swapped.
+  const [transcript, setTranscript] = useState(note.transcript);
+  const [swapping, setSwapping] = useState(false);
   const [copied, setCopied] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -83,7 +88,7 @@ export function NoteDetail({ note }: { note: SyncNote & { source: string } }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [save]);
 
-  const visibleText = tab === "report" ? text : note.transcript;
+  const visibleText = tab === "report" ? text : transcript;
 
   async function copy() {
     try {
@@ -109,8 +114,37 @@ export function NoteDetail({ note }: { note: SyncNote & { source: string } }) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  /** Swap "Lékař" and "Pacient" in the saved transcript (the words stay as recorded). */
+  async function swapSpeakers() {
+    if (swapping) return;
+    setSwapping(true);
+    try {
+      const res = await fetch(`/api/notes/${note.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ swap_speakers: true }),
+      });
+      if (res.status === 401) {
+        window.location.assign("/app/prihlaseni");
+        return;
+      }
+      const data = (await res.json().catch(() => ({}))) as { note?: { transcript?: string } };
+      if (!res.ok || typeof data.note?.transcript !== "string") throw new Error(String(res.status));
+      setTranscript(data.note.transcript);
+      setMessage({
+        tone: "ok",
+        text: "Lékař a pacient jsou prohození. Zpráva vznikla z původního přepisu, můžete ji vygenerovat znovu.",
+      });
+      router.refresh();
+    } catch {
+      setMessage({ tone: "error", text: "Prohození se nepovedlo. Zkuste to prosím znovu." });
+    } finally {
+      setSwapping(false);
+    }
+  }
+
   async function regenerate() {
-    if (!note.transcript.trim() || regenerating) return;
+    if (!transcript.trim() || regenerating) return;
     if (dirty && !window.confirm("Neuložené úpravy zprávy se přepíšou novou verzí. Pokračovat?")) return;
     setRegenerating(true);
     setTab("report");
@@ -118,7 +152,7 @@ export function NoteDetail({ note }: { note: SyncNote & { source: string } }) {
       const res = await fetch("/api/app/report", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ transcript: note.transcript, visit_type: note.visit_type }),
+        body: JSON.stringify({ transcript, visit_type: note.visit_type }),
       });
       if (res.status === 401) {
         window.location.assign("/app/prihlaseni");
@@ -264,7 +298,7 @@ export function NoteDetail({ note }: { note: SyncNote & { source: string } }) {
             // outline is unlayered CSS, so only an inline style can switch it off here.
             style={{ outline: "none" }}
             placeholder={
-              note.transcript.trim()
+              transcript.trim()
                 ? "Zpráva je prázdná. Můžete ji napsat sem, nebo nechat vygenerovat z přepisu."
                 : "Zpráva je prázdná."
             }
@@ -279,17 +313,32 @@ export function NoteDetail({ note }: { note: SyncNote & { source: string } }) {
           aria-labelledby="tab-transcript"
           className="rounded-[28px] border border-border bg-white px-5 py-5 shadow-[var(--shadow-sm)] sm:px-8 sm:py-7 print:rounded-none print:border-0 print:p-0 print:shadow-none"
         >
-          {note.transcript.trim() ? (
-            <p className="whitespace-pre-wrap text-[16px] leading-[1.75] text-ink print:text-[12pt] print:text-black">
-              {note.transcript}
-            </p>
+          {transcript.trim() ? (
+            <TranscriptText
+              text={transcript}
+              className="text-[16px] leading-[1.75] text-ink print:text-[12pt] print:text-black"
+            />
           ) : (
             <p className="text-[15px] text-text-secondary">Tahle zpráva nemá uložený přepis.</p>
           )}
         </section>
       )}
 
-      {tab === "report" && note.transcript.trim() && (
+      {tab === "transcript" && canSwapRoles(transcript) && (
+        <div className="flex flex-col gap-1 print:hidden">
+          <SwapRolesButton
+            onClick={swapSpeakers}
+            disabled={swapping}
+            label={swapping ? "Prohazuji…" : "Prohodit lékaře a pacienta"}
+            className="w-fit"
+          />
+          <p className="px-3 text-[13.5px] text-text-tertiary">
+            Kdo mluví, pozná ANOTE podle hlasu. Když role zamění, prohoďte je tady.
+          </p>
+        </div>
+      )}
+
+      {tab === "report" && transcript.trim() && (
         <div className="print:hidden">
           <button
             type="button"

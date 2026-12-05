@@ -45,6 +45,27 @@ async function transcribe(blob: Blob): Promise<string> {
   return (data.transcript ?? "").trim();
 }
 
+/**
+ * The whole recording with the speakers told apart ("Lékař: …"), or null
+ * when that is not available (not configured, failed): the caller keeps the
+ * transcript it has. Only an expired session is thrown.
+ */
+async function recognizeSpeakers(blob: Blob): Promise<string | null> {
+  if (blob.size < MIN_SEGMENT_BYTES) return null;
+  let res: Response;
+  try {
+    const form = new FormData();
+    form.append("file", blob, uploadName(blob));
+    res = await fetch("/api/app/diarize", { method: "POST", body: form });
+  } catch {
+    return null;
+  }
+  if (res.status === 401) throw new SessionExpired();
+  if (!res.ok) return null;
+  const data = (await res.json().catch(() => ({}))) as { transcript?: string };
+  return data.transcript?.trim() || null;
+}
+
 async function generateReport(transcript: string, visitType: string): Promise<string> {
   const res = await fetch("/api/app/report", {
     method: "POST",
@@ -86,6 +107,8 @@ export function useAppRecording({ visitType, onSaved }: { visitType: string; onS
   const [error, setError] = useState<string | null>(null);
   const [pendingSegments, setPendingSegments] = useState(0);
   const [reportFailed, setReportFailed] = useState(false);
+  /** The whole recording is being transcribed with the speakers told apart. */
+  const [recognizing, setRecognizing] = useState(false);
 
   const transcriptRef = useRef("");
   const chainRef = useRef<Promise<void>>(Promise.resolve());
@@ -166,12 +189,25 @@ export function useAppRecording({ visitType, onSaved }: { visitType: string; onS
   );
 
   const handleStop = useCallback(
-    async (lastBlob: Blob) => {
+    async (lastBlob: Blob, fullRecording?: Blob) => {
       setPhase("finishing");
+      // The whole recording goes out at once to tell the speakers apart,
+      // while the last live segments finish.
+      const speakers = fullRecording ? recognizeSpeakers(fullRecording) : Promise.resolve(null);
+      speakers.catch(() => {}); // awaited below; this only marks it handled
+      setRecognizing(!!fullRecording);
+      let labelled: string | null = null;
       try {
         await enqueue(lastBlob);
+        labelled = await speakers;
       } catch (e) {
+        setRecognizing(false);
         return fail(e, "");
+      }
+      setRecognizing(false);
+      if (labelled) {
+        transcriptRef.current = labelled;
+        setTranscript(labelled);
       }
       if (!transcriptRef.current.trim() && failedSegmentsRef.current > 0) {
         setError("Přepis se nepodařil. Zkontrolujte připojení k internetu a zkuste to znovu.");
@@ -186,11 +222,12 @@ export function useAppRecording({ visitType, onSaved }: { visitType: string; onS
   const recorder = useMediaRecorder({
     timeslice: 10_000,
     initialTimeslices: [3_000, 4_000, 6_000],
+    keepFullRecording: true,
     onChunk: (blob) => {
       enqueue(blob).catch((e) => fail(e, ""));
     },
-    onStop: (blob) => {
-      void handleStop(blob);
+    onStop: (blob, full) => {
+      void handleStop(blob, full);
     },
   });
   elapsedRef.current = recorder.elapsedSeconds;
@@ -241,8 +278,12 @@ export function useAppRecording({ visitType, onSaved }: { visitType: string; onS
       setPhase("finishing");
       let text = "";
       try {
-        text = await transcribe(file);
+        setRecognizing(true);
+        const labelled = await recognizeSpeakers(file);
+        setRecognizing(false);
+        text = labelled ?? (await transcribe(file));
       } catch (e) {
+        setRecognizing(false);
         return fail(e, "Soubor se nepodařilo přepsat. Podporované formáty jsou MP3, M4A, WAV, WEBM a OGG.");
       }
       transcriptRef.current = text;
@@ -276,6 +317,7 @@ export function useAppRecording({ visitType, onSaved }: { visitType: string; onS
     error,
     reportFailed,
     pendingSegments,
+    recognizing,
     elapsedSeconds: recorder.elapsedSeconds,
     isSupported: recorder.isSupported,
     start,
