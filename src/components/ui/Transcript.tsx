@@ -23,12 +23,13 @@ export function TranscriptText({ text, className }: { text: string; className?: 
         <p key={i} className="break-words">
           <span
             className={cn(
-              "mr-2 inline-flex translate-y-[-1px] items-center rounded-full px-2.5 py-0.5 align-middle text-[12.5px] font-semibold leading-5 print:bg-transparent print:px-0 print:text-black",
+              "mr-2 inline-block translate-y-[-1px] rounded-full px-2.5 py-0.5 align-middle text-[12.5px] font-semibold leading-5 print:bg-transparent print:px-0 print:text-black",
               CHIP[line.role],
             )}
           >
             {line.label}
-            <span className="sr-only print:not-sr-only">:</span>
+            {/* Invisible but read aloud and copied: "Lékař: …" */}
+            <span className="text-[0px] print:text-[12pt]">:</span>
           </span>
           {line.text}
         </p>

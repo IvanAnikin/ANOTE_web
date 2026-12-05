@@ -9,8 +9,9 @@
  *   Pacient: Tři dny mě bolí v krku.
  *
  * The labels match the transcripts the report backend is evaluated on
- * (backend/eval_dataset in ANOTE_mobile). The mobile app has a Dart port of
- * this file (lib/services/speaker_roles.dart): keep the cue lists in sync.
+ * (backend/eval_dataset in ANOTE_mobile). Roles are decided here, on the
+ * server, for the web and the phone alike; the mobile app only reads and
+ * swaps the labels (lib/services/speaker_roles.dart, keep the format in sync).
  */
 
 export type Role = "doctor" | "patient" | "other";
