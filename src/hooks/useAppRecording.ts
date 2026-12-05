@@ -12,6 +12,7 @@ export type RecordingPhase =
   | "error";
 
 const MIN_SEGMENT_BYTES = 1000;
+const MIN_WORDS = 4;
 const MAX_DURATION_SECONDS = 60 * 60;
 const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
 
@@ -127,9 +128,15 @@ export function useAppRecording({ visitType, onSaved }: { visitType: string; onS
   }, []);
 
   const finish = useCallback(
-    async (text: string, durationSeconds: number) => {
+    async (text: string, durationSeconds: number, force = false) => {
       if (!text.trim()) {
         setError("V nahrávce jsme nezachytili žádnou řeč. Zkontrolujte mikrofon a zkuste to znovu.");
+        setPhase("error");
+        return;
+      }
+      // A word or two is usually noise that Whisper turned into text, not a consultation.
+      if (!force && text.trim().split(/\s+/).length < MIN_WORDS) {
+        setError("Nahrávka je moc krátká nebo v ní skoro nic nezaznělo. Můžete nahrávat znovu, nebo zprávu přesto vytvořit.");
         setPhase("error");
         return;
       }
@@ -245,11 +252,11 @@ export function useAppRecording({ visitType, onSaved }: { visitType: string; onS
     [fail, finish],
   );
 
-  /** Retry after an error: if we already have text, just generate + save again. */
+  /** Retry after an error: if we already have text, just generate + save again (even if short). */
   const retry = useCallback(async () => {
     if (transcriptRef.current.trim()) {
       setError(null);
-      await finish(transcriptRef.current, elapsedRef.current);
+      await finish(transcriptRef.current, elapsedRef.current, true);
     } else {
       setError(null);
       setPhase("idle");

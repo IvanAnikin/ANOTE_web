@@ -52,6 +52,11 @@ export function visitTypeLabel(visitType: string): string {
   return VISIT_TYPE_LABELS[visitType] ?? "Zpráva";
 }
 
+/** Title of a saved note: "Automatická detekce" names the choice, not the result. */
+export function noteTitle(visitType: string): string {
+  return visitType === "default" || !VISIT_TYPE_LABELS[visitType] ? "Lékařská zpráva" : VISIT_TYPE_LABELS[visitType];
+}
+
 export function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
 }

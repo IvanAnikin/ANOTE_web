@@ -128,10 +128,9 @@ export function Navbar({
             href="/app"
             aria-label={signInLabel}
             title={signInLabel}
-            className="hidden h-11 items-center gap-2 rounded-full px-3 text-[14.5px] font-medium whitespace-nowrap text-text-secondary transition-colors hover:bg-ink/[0.04] hover:text-ink sm:inline-flex lg:hidden xl:inline-flex 2xl:px-3.5"
+            className="hidden h-11 items-center gap-2 rounded-full px-3 text-[14.5px] font-medium whitespace-nowrap text-text-secondary transition-colors hover:bg-ink/[0.04] hover:text-ink sm:inline-flex lg:hidden xl:inline-flex"
           >
             <UserRound className="size-[18px]" aria-hidden="true" />
-            <span className="hidden 2xl:inline">{signInLabel}</span>
           </a>
           <span className="hidden sm:block">
             <PillLink href={demoHref} onClick={() => trackEvent("cta_click", { location: "navbar" })}>

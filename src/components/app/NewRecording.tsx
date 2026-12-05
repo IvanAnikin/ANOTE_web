@@ -51,7 +51,7 @@ export function NewRecording({ visitTypes }: { visitTypes: string[] }) {
       <section className="flex flex-col gap-6 rounded-[32px] border border-border bg-white p-6 shadow-[var(--shadow-sm)] sm:p-8">
         <fieldset disabled={busy} className="min-w-0">
           <legend className="mb-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-text-secondary">Typ zprávy</legend>
-          <div role="radiogroup" className="flex flex-wrap gap-2">
+          <div role="radiogroup" className="no-scrollbar -mx-6 flex gap-2 overflow-x-auto px-6 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             {visitTypes.map((vt) => (
               <button
                 key={vt}
@@ -60,7 +60,7 @@ export function NewRecording({ visitTypes }: { visitTypes: string[] }) {
                 aria-checked={visitType === vt}
                 onClick={() => setVisitType(vt)}
                 className={cn(
-                  "min-h-10 cursor-pointer rounded-full px-4 text-[14px] font-semibold transition-colors duration-300 disabled:cursor-not-allowed",
+                  "min-h-10 shrink-0 cursor-pointer rounded-full px-4 text-[14px] font-semibold whitespace-nowrap transition-colors duration-300 disabled:cursor-not-allowed",
                   visitType === vt
                     ? "bg-ink text-white shadow-[0_8px_18px_-10px_rgba(10,18,20,0.6)]"
                     : "bg-mist text-text-secondary hover:bg-[#e8eeee] hover:text-ink",
@@ -73,7 +73,7 @@ export function NewRecording({ visitTypes }: { visitTypes: string[] }) {
           </div>
         </fieldset>
 
-        <div className="flex flex-col items-center gap-5 rounded-[28px] bg-mist/60 px-4 py-8 sm:py-10">
+        <div className="flex flex-col items-center gap-4 rounded-[28px] bg-mist/60 px-4 py-6 sm:gap-5 sm:py-10">
           <p className="display tabular text-[52px] leading-none text-ink" aria-live="off">
             {clock(rec.elapsedSeconds)}
           </p>
@@ -170,7 +170,7 @@ export function NewRecording({ visitTypes }: { visitTypes: string[] }) {
                   onClick={rec.retry}
                   className="h-10 cursor-pointer rounded-full bg-ink px-4 text-[14px] font-semibold text-white hover:bg-ink-3"
                 >
-                  Zkusit znovu
+                  Vytvořit zprávu z přepisu
                 </button>
               )}
               <button
@@ -178,7 +178,7 @@ export function NewRecording({ visitTypes }: { visitTypes: string[] }) {
                 onClick={rec.reset}
                 className="h-10 cursor-pointer rounded-full border border-[#b91c1c]/30 bg-white px-4 text-[14px] font-semibold text-ink hover:border-ink/25"
               >
-                Začít znovu
+                Nahrát znovu
               </button>
             </div>
           </div>

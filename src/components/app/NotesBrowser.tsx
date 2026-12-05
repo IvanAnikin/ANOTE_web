@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { ChevronRight, Globe, History, Mic, RefreshCw, Search, Smartphone, X } from "lucide-react";
 import { PillLink } from "@/components/ui/Pill";
 import { dayKey, formatDayHeading, formatDuration, formatTime, plural } from "@/lib/app-format";
-import { visitTypeLabel, type NoteSummary } from "@/lib/notes-core";
+import { noteTitle, type NoteSummary } from "@/lib/notes-core";
 import { cn } from "@/lib/utils";
 
 function normalize(s: string): string {
@@ -28,7 +28,7 @@ export function NotesBrowser({ notes, nowIso }: { notes: NoteSummary[]; nowIso: 
     return notes.filter(
       (n) =>
         (!type || n.visit_type === type) &&
-        (!q || normalize(n.preview).includes(q) || normalize(visitTypeLabel(n.visit_type)).includes(q)),
+        (!q || normalize(n.preview).includes(q) || normalize(noteTitle(n.visit_type)).includes(q)),
     );
   }, [notes, query, type]);
 
@@ -77,7 +77,7 @@ export function NotesBrowser({ notes, nowIso }: { notes: NoteSummary[]; nowIso: 
             </TypeChip>
             {types.map((t) => (
               <TypeChip key={t} active={type === t} onClick={() => setType(type === t ? "" : t)}>
-                {visitTypeLabel(t)}
+                {noteTitle(t)}
               </TypeChip>
             ))}
           </div>
@@ -156,7 +156,7 @@ function NoteRow({ note }: { note: NoteSummary }) {
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <span className="rounded-full bg-ink/[0.05] px-2.5 py-0.5 text-[13px] font-medium text-text-secondary">
-            {visitTypeLabel(note.visit_type)}
+            {noteTitle(note.visit_type)}
           </span>
           <span className="inline-flex items-center gap-1 text-[13px] text-text-tertiary">
             <SourceIcon className="size-3.5" aria-hidden="true" />

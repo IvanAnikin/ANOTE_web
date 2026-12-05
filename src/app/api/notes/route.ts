@@ -1,5 +1,5 @@
 import type { NextRequest } from "next/server";
-import { MAX_NOTE_CHARS, visitTypeLabel } from "@/lib/notes-core";
+import { MAX_NOTE_CHARS, noteTitle } from "@/lib/notes-core";
 import { authenticate, json } from "@/lib/server/auth";
 import { createNote, listNotes } from "@/lib/server/notes-store";
 
@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
     if (type) notes = notes.filter((n) => n.visit_type === type);
     if (q) {
       notes = notes.filter(
-        (n) => n.preview.toLowerCase().includes(q) || visitTypeLabel(n.visit_type).toLowerCase().includes(q),
+        (n) => n.preview.toLowerCase().includes(q) || noteTitle(n.visit_type).toLowerCase().includes(q),
       );
     }
     return json({ notes });

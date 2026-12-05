@@ -5,7 +5,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { Check, Copy, Download, Globe, Printer, RotateCcw, Smartphone, Sparkles, Trash2 } from "lucide-react";
 import { PillButton } from "@/components/ui/Pill";
 import { dayKey, formatDateTime, formatDuration, formatTime, plural } from "@/lib/app-format";
-import { visitTypeLabel, type SyncNote } from "@/lib/notes-core";
+import { noteTitle, type SyncNote } from "@/lib/notes-core";
 import { cn } from "@/lib/utils";
 
 type Tab = "report" | "transcript";
@@ -153,7 +153,7 @@ export function NoteDetail({ note }: { note: SyncNote & { source: string } }) {
   return (
     <article className={cn("flex flex-col gap-6", dirty && "pb-24")}>
       <header className="flex flex-col gap-3">
-        <h1 className="display-tight text-[clamp(2rem,5.5vw,3.2rem)] text-ink">{visitTypeLabel(note.visit_type)}</h1>
+        <h1 className="display-tight text-[clamp(2rem,5.5vw,3.2rem)] text-ink">{noteTitle(note.visit_type)}</h1>
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-text-secondary">
           <span className="tabular">{formatDateTime(note.created_at)}</span>
           {note.duration_seconds > 0 && (
