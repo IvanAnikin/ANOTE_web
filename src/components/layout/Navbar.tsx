@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { UserRound } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/ui/Logo";
 import { PillLink } from "@/components/ui/Pill";
@@ -68,6 +69,7 @@ export function Navbar({
   }, [mobileOpen]);
 
   const otherLocale = lang === "cs" ? "en" : "cs";
+  const signInLabel = lang === "cs" ? "Přihlásit se" : "Sign in";
   const localePrefix = otherLocale === "cs" ? "/" : "/en";
 
   const isActive = (href: string) =>
@@ -120,6 +122,16 @@ export function Navbar({
             className="hidden h-11 items-center rounded-full px-3.5 text-[13px] font-semibold tracking-[0.06em] text-text-secondary transition-colors hover:bg-ink/[0.04] hover:text-ink sm:inline-flex"
           >
             {otherLocale.toUpperCase()}
+          </a>
+          {/* Signed-in web app (Czech only, its own root layout: a full page load). */}
+          <a
+            href="/app"
+            aria-label={signInLabel}
+            title={signInLabel}
+            className="hidden h-11 items-center gap-2 rounded-full px-3 text-[14.5px] font-medium whitespace-nowrap text-text-secondary transition-colors hover:bg-ink/[0.04] hover:text-ink sm:inline-flex lg:hidden xl:inline-flex 2xl:px-3.5"
+          >
+            <UserRound className="size-[18px]" aria-hidden="true" />
+            <span className="hidden 2xl:inline">{signInLabel}</span>
           </a>
           <span className="hidden sm:block">
             <PillLink href={demoHref} onClick={() => trackEvent("cta_click", { location: "navbar" })}>
@@ -192,6 +204,9 @@ export function Navbar({
             }}
           >
             {t.tryDemo}
+          </PillLink>
+          <PillLink native href="/app" tone="light" size="lg" className="w-full">
+            {signInLabel}
           </PillLink>
           <PillLink native href={localePrefix} hrefLang={otherLocale} tone="light" size="lg" className="w-full">
             {otherLocale === "en" ? "English" : "Čeština"}

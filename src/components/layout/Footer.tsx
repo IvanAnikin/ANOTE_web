@@ -52,6 +52,7 @@ export function Footer({
   const supportLinks = [
     { label: t.supportLinks.faq, href: faqHref },
     { label: t.supportLinks.contact, href: kontaktHref },
+    { label: lang === "cs" ? "Přihlášení do aplikace" : "Sign in to the app", href: "/app" },
     { label: "anote-appka@outlook.com", href: "mailto:anote-appka@outlook.com" },
     { label: "+420 735 852 353", href: "tel:+420735852353" },
   ];
