@@ -48,7 +48,12 @@
         "title": "Generate Report",
         "description": "AI creates a structured medical report with 13 sections following Czech standards. Done in seconds."
       }
-    ]
+    ],
+    "chips": {
+      "recording": "Recording",
+      "transcript": "Live transcript",
+      "report": "Medical report"
+    }
   },
   "features": {
     "heading": "Features That Transform Your Practice",
@@ -56,17 +61,17 @@
       {
         "title": "Two Transcription Modes",
         "body": "Local transcription (Whisper) runs on the phone — audio never leaves the device and works offline. Cloud transcription (gpt-4o-transcribe) is faster and more accurate, audio is sent for processing. Report generation always requires an internet connection.",
-        "badge": "🔒 Local · ☁️ Cloud"
+        "badge": "Local · Cloud"
       },
       {
         "title": "Right Template for Every Examination",
         "body": "Outpatient exam, follow-up, gastroscopy, colonoscopy, ultrasound — each exam type has its own report structure. Or let AI detect the type automatically.",
-        "badge": "🤖 Automatic type detection"
+        "badge": "Automatic type detection"
       },
       {
         "title": "One Tap. No Retyping.",
         "body": "Tap record, talk to the patient, tap stop. Copy the report to clipboard or send via email — directly to your EHR system.",
-        "badge": "📧 Email · 📋 Copy to clipboard"
+        "badge": "Email · Copy to clipboard"
       }
     ],
     "workflow": {
@@ -74,7 +79,33 @@
       "stop": "Stop",
       "sendEmail": "Send via Email",
       "copy": "Copy"
+    },
+    "modes": {
+      "switchLabel": "Transcription mode",
+      "local": "On-device",
+      "cloud": "Cloud",
+      "phone": "Phone",
+      "audio": "audio",
+      "text": "text",
+      "localTranscribe": "Whisper on the phone",
+      "cloudTranscribe": "gpt-4o-transcribe",
+      "reportNode": "Report · Azure West Europe",
+      "localNote": "Audio stays on the phone. Transcription works offline.",
+      "cloudNote": "The recording is sent for processing and then deleted.",
+      "reportNote": "Reports are always generated online."
     }
+  },
+  "calculator": {
+    "heading": "How much time do reports take you now?",
+    "patients": "Patients per day",
+    "minutes": "Minutes writing each report",
+    "days": "Clinic days per month",
+    "resultLabel": "Each month you spend writing reports",
+    "hours": "h",
+    "perYear": "per year",
+    "anote": "ANOTE usually drafts the report in 8–23 seconds, depending on the recording length. You just review it.",
+    "note": "Calculated from your numbers, not a promise.",
+    "cta": "Try the demo"
   },
   "demoVideo": {
     "heading": "See How ANOTE Works",
@@ -163,7 +194,7 @@
     "comparisonHeading": "Comparison with Alternatives",
     "comparisonHeaders": ["ANOTE", "Manual typing", "Other solutions*"],
     "comparisonRows": [
-      { "label": "Time per report", "values": ["~15 seconds", "15–30 minutes", "2–5 minutes"] },
+      { "label": "Time per report", "values": ["8–23 seconds", "Depends on the doctor", "Varies by product"] },
       { "label": "Data in EU", "values": ["✅", "N/A", "❌ Often US"] },
       { "label": "Local transcription", "values": ["✅ Optional", "N/A", "❌ Usually not"] },
       { "label": "Czech terminology", "values": ["✅", "Depends on doctor", "❌ Generic"] }
@@ -203,7 +234,7 @@
       { "q": "How much does it cost?", "a": "7-day free trial. Then a monthly subscription. Price to be announced." },
       { "q": "Which devices does ANOTE run on?", "a": "iOS (iPhone) and Android. The app is optimized for modern smartphones with at least 2 GB RAM." },
       { "q": "Does ANOTE meet GDPR requirements?", "a": "Yes. In local mode, audio stays on device. In cloud mode, audio is sent for processing and then deleted. Text data is processed exclusively in Azure West Europe. No data is stored or used to train models." },
-      { "q": "How long does report generation take?", "a": "Usually 5–15 seconds after recording ends. During recording, a live report preview updates every 15 seconds." }
+      { "q": "How long does report generation take?", "a": "Usually 8–23 seconds after recording ends, depending on the recording length. During recording, a draft preview of the report refreshes about every half minute." }
     ]
   },
   "bottomCta": {
@@ -273,6 +304,7 @@
     "heading": "Try ANOTE",
     "subtitle": "Record a conversation or upload an audio file — ANOTE will transcribe it and create a structured medical report.",
     "phoneDemoHint": "Try the app right here",
+    "sampleLabel": "Sample",
 
     "recordButton": "Record",
     "stopButton": "Stop",

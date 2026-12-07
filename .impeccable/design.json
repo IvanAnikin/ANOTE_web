@@ -1,0 +1,632 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T12:33:36+00:00",
+  "title": "Design System: ANOTE",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Ring Teal",
+        "canonical": "oklch(61.9% 0.104 194.8)",
+        "tonalRamp": [
+          "#030e0e",
+          "#032a2a",
+          "#024a4a",
+          "#036c6c",
+          "#0c9393",
+          "#6ab3b3",
+          "#acd4d3",
+          "#e1f3f2"
+        ]
+      },
+      "primary-dark": {
+        "role": "primary",
+        "displayName": "Deep Ring Teal",
+        "canonical": "oklch(50.4% 0.085 194.8)",
+        "tonalRamp": [
+          "#040d0d",
+          "#0d2929",
+          "#0e4949",
+          "#066b6b",
+          "#359090",
+          "#78b1b0",
+          "#b2d2d1",
+          "#e4f2f1"
+        ]
+      },
+      "aqua": {
+        "role": "secondary",
+        "displayName": "Signal Aqua",
+        "canonical": "oklch(74.9% 0.117 207.8)",
+        "tonalRamp": [
+          "#020e10",
+          "#002a2f",
+          "#014951",
+          "#056a75",
+          "#0091a0",
+          "#61b3bf",
+          "#a8d4da",
+          "#dff3f6"
+        ]
+      },
+      "periwinkle": {
+        "role": "secondary",
+        "displayName": "Periwinkle",
+        "canonical": "oklch(72.2% 0.146 276.5)",
+        "tonalRamp": [
+          "#080a16",
+          "#1d2140",
+          "#333973",
+          "#4b52aa",
+          "#6b75d5",
+          "#949fe4",
+          "#c0c8f1",
+          "#eaeefe"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Clinic Air",
+        "canonical": "oklch(99.0% 0.001 197.1)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#3f4040",
+          "#5d5e5e",
+          "#7f8080",
+          "#a4a5a5",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Chart White",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Teal Mist",
+        "canonical": "oklch(97.0% 0.004 197.1)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#232424",
+          "#3e4040",
+          "#5b5e5e",
+          "#7d8181",
+          "#a2a5a5",
+          "#c9cbcb",
+          "#eeeeee"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(93.2% 0.007 197.0)",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#222424",
+          "#3d4141",
+          "#595f5f",
+          "#7b8282",
+          "#a1a6a6",
+          "#c8cbcb",
+          "#edefef"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "oklch(17.5% 0.013 214.9)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#212526",
+          "#3b4143",
+          "#565f62",
+          "#788285",
+          "#9fa6a8",
+          "#c7cbcc",
+          "#edefef"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Lifted Ink",
+        "canonical": "oklch(26.6% 0.019 213.5)",
+        "tonalRamp": [
+          "#0a0c0c",
+          "#202526",
+          "#384244",
+          "#536064",
+          "#748387",
+          "#9ca7a9",
+          "#c5cccd",
+          "#eceff0"
+        ]
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "oklch(45.6% 0.019 206.4)",
+        "tonalRamp": [
+          "#0a0c0c",
+          "#202526",
+          "#384243",
+          "#526163",
+          "#748486",
+          "#9ca7a9",
+          "#c5cccd",
+          "#ecefef"
+        ]
+      },
+      "text-tertiary": {
+        "role": "neutral",
+        "displayName": "Faded Slate",
+        "canonical": "oklch(56.8% 0.018 206.4)",
+        "tonalRamp": [
+          "#0a0c0c",
+          "#202526",
+          "#394243",
+          "#536162",
+          "#748386",
+          "#9ca7a8",
+          "#c5cccd",
+          "#ecefef"
+        ]
+      },
+      "record": {
+        "role": "status",
+        "displayName": "Record Red",
+        "canonical": "oklch(63.9% 0.208 28.0)",
+        "tonalRamp": [
+          "#180504",
+          "#440e0b",
+          "#790e0c",
+          "#b2010b",
+          "#e2372f",
+          "#f27d70",
+          "#fcb6ac",
+          "#fee9e6"
+        ]
+      },
+      "app-record": {
+        "role": "status",
+        "displayName": "App Record Green",
+        "canonical": "oklch(61.4% 0.089 181.5)",
+        "tonalRamp": [
+          "#040d0c",
+          "#0d2a25",
+          "#0e4a42",
+          "#066d61",
+          "#359284",
+          "#78b2a7",
+          "#b2d3cc",
+          "#e4f2ef"
+        ]
+      },
+      "success": {
+        "role": "status",
+        "displayName": "Success",
+        "canonical": "oklch(62.7% 0.170 149.2)",
+        "tonalRamp": [
+          "#030f05",
+          "#042d10",
+          "#024e1e",
+          "#037130",
+          "#029a43",
+          "#6bb97b",
+          "#acd8b3",
+          "#e1f5e4"
+        ]
+      },
+      "error": {
+        "role": "status",
+        "displayName": "Error",
+        "canonical": "oklch(57.7% 0.215 27.3)",
+        "tonalRamp": [
+          "#190504",
+          "#450c0a",
+          "#7b070b",
+          "#b10310",
+          "#e4312e",
+          "#f47b6f",
+          "#feb5ac",
+          "#ffe9e6"
+        ]
+      },
+      "mint-tint": {
+        "role": "neutral",
+        "displayName": "Mint Wash",
+        "canonical": "oklch(95.8% 0.020 185.5)",
+        "tonalRamp": [
+          "#090c0b",
+          "#202524",
+          "#384241",
+          "#52615f",
+          "#738482",
+          "#9ba8a6",
+          "#c5cccb",
+          "#ecefef"
+        ]
+      },
+      "lilac-tint": {
+        "role": "neutral",
+        "displayName": "Lilac Wash",
+        "canonical": "oklch(94.4% 0.027 281.3)",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#232329",
+          "#3e3f49",
+          "#5b5c6c",
+          "#7d7f90",
+          "#a2a3b1",
+          "#c9cad2",
+          "#eeeef2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero h1 and page-header h1s; big result numbers. Class .display."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2s, story-card h3s, closing CTA headings, hub and article h1s. Class .display."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Sub-section heads, comparison heading, content and legal h2s. Class .display-tight."
+      },
+      "title-sm": {
+        "displayName": "Title small",
+        "purpose": "Card and panel titles, footer tagline, mobile menu links (22-28px). Class .display-tight."
+      },
+      "body-lead": {
+        "displayName": "Lead",
+        "purpose": "The one line under a display heading; 17-18px on phones, 20px from 640px."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Read-page prose, max 68ch."
+      },
+      "body-sm": {
+        "displayName": "Body small",
+        "purpose": "Text inside cards, chips and panels (15-16px)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Pills and controls; 16px in large pills, 13-14px on chips and tags."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Uppercase container name (panel, footer column, phone boundary). Never above a heading."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "ANOTE logo, giant footer wordmark, report codes NO/RA/OA. Class .wide."
+      }
+    },
+    "shadows": [
+      {
+        "name": "rest",
+        "value": "0 1px 2px rgba(10, 18, 20, 0.06)",
+        "purpose": "Pills and panels resting on the ground (--shadow-sm)."
+      },
+      {
+        "name": "lift",
+        "value": "0 8px 24px -12px rgba(10, 18, 20, 0.18), 0 2px 6px rgba(10, 18, 20, 0.04)",
+        "purpose": "Open accordion item, timer pill, tooltip, related-link hover (--shadow-md)."
+      },
+      {
+        "name": "raise",
+        "value": "0 24px 48px -24px rgba(10, 18, 20, 0.28), 0 4px 10px rgba(10, 18, 20, 0.05)",
+        "purpose": "Card hover, calculator shell (--shadow-lg)."
+      },
+      {
+        "name": "float",
+        "value": "0 40px 80px -32px rgba(10, 18, 20, 0.35), 0 8px 18px rgba(10, 18, 20, 0.06)",
+        "purpose": "Story cards, dark report panel, pricing plan, mobile sheet, cookie bar (--shadow-xl)."
+      },
+      {
+        "name": "chip",
+        "value": "0 22px 44px -22px rgba(10, 18, 20, 0.32), 0 2px 6px rgba(10, 18, 20, 0.05)",
+        "purpose": "Floating tilted chips (--shadow-chip)."
+      },
+      {
+        "name": "pill-ink",
+        "value": "0 14px 30px -14px rgba(10, 18, 20, 0.7)",
+        "purpose": "Ink primary pill."
+      },
+      {
+        "name": "pill-white",
+        "value": "0 14px 30px -16px rgba(0, 0, 0, 0.6)",
+        "purpose": "White primary pill on dark stages."
+      },
+      {
+        "name": "phone",
+        "value": "0 50px 90px -40px rgba(10, 18, 20, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.06)",
+        "purpose": "Phone frame."
+      },
+      {
+        "name": "video-glow",
+        "value": "0 60px 120px -40px rgba(53, 194, 212, 0.35)",
+        "purpose": "Demo video frame on its dark stage."
+      },
+      {
+        "name": "focus",
+        "value": "outline: 2px solid #089999; outline-offset: 3px",
+        "purpose": "Global :focus-visible ring. Inputs use a 4px rgba(8, 153, 153, 0.15) ring instead."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Default easing: lifts, knobs, accordion, route redraws, hero rise."
+      },
+      {
+        "name": "duration-state",
+        "value": "300ms",
+        "purpose": "Colour, border and background changes."
+      },
+      {
+        "name": "duration-lift",
+        "value": "500ms",
+        "purpose": "Card lift, knob slide and arrow turn, accordion rows."
+      },
+      {
+        "name": "type-in-char",
+        "value": "1100ms cubic-bezier(0.2, 0.7, 0.2, 1), stagger 32ms (hero 42ms)",
+        "purpose": "Per-character colour run: ghost -> periwinkle -> aqua -> teal -> ink."
+      },
+      {
+        "name": "type-in-caret",
+        "value": "900ms steps(1) x3",
+        "purpose": "Teal caret blink after the last character."
+      },
+      {
+        "name": "ribbon-spring",
+        "value": "spring(stiffness 140, damping 32, mass 0.4); scroll offset start 80% -> end 65%",
+        "purpose": "Scroll-drawn ribbon pathLength."
+      },
+      {
+        "name": "mode-spring",
+        "value": "spring(stiffness 260, damping 30)",
+        "purpose": "Segmented control pill and mode-diagram layout moves."
+      },
+      {
+        "name": "route-redraw",
+        "value": "600ms ease-out-expo, scaleY 0 -> 1",
+        "purpose": "Route segments redraw when the mode flips."
+      },
+      {
+        "name": "hero-rise",
+        "value": "1.3s ease-out-expo, y 140px -> 0, delays 0.1-0.36s",
+        "purpose": "Phone arc rising from the fold."
+      },
+      {
+        "name": "marquee",
+        "value": "70s / 55s linear infinite, opposite directions",
+        "purpose": "Template and report-section rows; pause on hover."
+      },
+      {
+        "name": "live-loops",
+        "value": "wave 1.1s, pulse-dot 1.5s, skeleton 1.5s",
+        "purpose": "Recording waveform, recording dot, loading skeleton."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "duration 0; typed characters set to ink; loops stopped; ribbon fully drawn",
+        "purpose": "prefers-reduced-motion: reduce. Framer Motion props stay declared."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "ribbon-weave",
+        "value": "960px (row box width)"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Pill (ink, with knob)",
+      "kind": "button",
+      "refersTo": "pill-ink-lg",
+      "description": "The primary action on the light ground. Only the primary in a group carries the spectrum knob.",
+      "html": "<a class=\"ds-pill-ink\" href=\"#\"><span>Vyzkoušet zdarma</span><span class=\"ds-pill-ink-knob\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></span></a>",
+      "css": ".ds-pill-ink { display: inline-flex; align-items: center; gap: 16px; height: 56px; padding: 0 8px 0 24px; border-radius: 9999px; background: #0a1214; color: #ffffff; font-family: 'Mona Sans', system-ui, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; box-shadow: 0 14px 30px -14px rgba(10, 18, 20, 0.7); transition: background-color 0.3s, transform 0.3s; cursor: pointer; } .ds-pill-ink:hover { background: #1b282b; } .ds-pill-ink:active { transform: scale(0.98); } .ds-pill-ink:focus-visible { outline: 2px solid #089999; outline-offset: 3px; } .ds-pill-ink-knob { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 9999px; background: linear-gradient(100deg, #089999 0%, #35c2d4 52%, #8e9bff 100%); color: #0a1214; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); } .ds-pill-ink-knob svg { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); } .ds-pill-ink:hover .ds-pill-ink-knob { transform: translateX(2px); } .ds-pill-ink:hover .ds-pill-ink-knob svg { transform: rotate(-45deg); }"
+    },
+    {
+      "name": "Light Pill (secondary)",
+      "kind": "button",
+      "refersTo": "pill-light",
+      "description": "Secondary action on the light ground: frosted white, hairline, no knob, optional leading icon.",
+      "html": "<button class=\"ds-pill-light\" type=\"button\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"currentColor\" aria-hidden=\"true\"><polygon points=\"6 3 20 12 6 21 6 3\"/></svg><span>Podívejte se, jak to funguje</span></button>",
+      "css": ".ds-pill-light { display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 24px; border-radius: 9999px; border: 1px solid #e3eaea; background: rgba(255, 255, 255, 0.8); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #0a1214; font-family: 'Mona Sans', system-ui, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; transition: background-color 0.3s, border-color 0.3s, transform 0.3s; cursor: pointer; } .ds-pill-light:hover { background: #ffffff; border-color: rgba(10, 18, 20, 0.25); } .ds-pill-light:active { transform: scale(0.98); } .ds-pill-light:focus-visible { outline: 2px solid #089999; outline-offset: 3px; }"
+    },
+    {
+      "name": "Stage CTA (white + on-dark pills)",
+      "kind": "card",
+      "refersTo": "stage",
+      "description": "The dark stage that closes inner pages (CtaBand): centred display heading, white knob pill, plain on-dark partner, aqua glow from below.",
+      "html": "<section class=\"ds-stage\"><div class=\"ds-stage-glow\" aria-hidden=\"true\"></div><h2 class=\"ds-stage-title\">Vyzkoušejte ANOTE v prohlížeči</h2><p class=\"ds-stage-text\">Nahrajte ukázkový rozhovor a podívejte se na návrh zprávy.</p><div class=\"ds-stage-actions\"><a class=\"ds-stage-white\" href=\"#\"><span>Vyzkoušet demo</span><span class=\"ds-stage-knob\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></span></a><a class=\"ds-stage-ondark\" href=\"#\">Domluvit ukázku</a></div></section>",
+      "css": ".ds-stage { position: relative; isolation: isolate; overflow: hidden; border-radius: 48px; background: #0a1214; color: #ffffff; padding: 112px 24px; text-align: center; font-family: 'Mona Sans', system-ui, sans-serif; } .ds-stage-glow { position: absolute; left: 50%; top: 100%; z-index: -1; width: min(1000px, 120%); height: 520px; transform: translate(-50%, -50%); border-radius: 9999px; background: radial-gradient(closest-side, rgba(53, 194, 212, 0.4), rgba(142, 155, 255, 0.2) 55%, transparent); filter: blur(24px); } .ds-stage-title { margin: 0 auto; max-width: 56rem; font-size: clamp(2.4rem, 5.6vw, 4.5rem); font-weight: 560; font-variation-settings: 'wdth' 112; letter-spacing: -0.035em; line-height: 0.98; text-wrap: balance; } .ds-stage-text { margin: 24px auto 0; max-width: 36rem; font-size: 18px; line-height: 1.625; color: rgba(255, 255, 255, 0.7); } .ds-stage-actions { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; } .ds-stage-white { display: inline-flex; align-items: center; gap: 16px; height: 56px; padding: 0 8px 0 24px; border-radius: 9999px; background: #ffffff; color: #0a1214; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.6); transition: background-color 0.3s, transform 0.3s; } .ds-stage-white:hover { background: rgba(255, 255, 255, 0.9); } .ds-stage-white:active { transform: scale(0.98); } .ds-stage-knob { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 9999px; background: linear-gradient(100deg, #089999 0%, #35c2d4 52%, #8e9bff 100%); color: #0a1214; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); } .ds-stage-knob svg { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); } .ds-stage-white:hover .ds-stage-knob { transform: translateX(2px); } .ds-stage-white:hover .ds-stage-knob svg { transform: rotate(-45deg); } .ds-stage-ondark { display: inline-flex; align-items: center; height: 56px; padding: 0 24px; border-radius: 9999px; border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.07); color: #ffffff; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; transition: background-color 0.3s, border-color 0.3s; } .ds-stage-ondark:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.3); } .ds-stage-white:focus-visible, .ds-stage-ondark:focus-visible { outline: 2px solid #089999; outline-offset: 3px; }"
+    },
+    {
+      "name": "Floating Nav",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Fixed glass pill: ring logo, centred links, language toggle, ink demo pill with knob.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Hlavní navigace\"><a class=\"ds-nav-logo\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.6\" fill=\"none\" stroke=\"#089999\" stroke-width=\"6.4\"/></svg>ANOTE</a><ul class=\"ds-nav-links\"><li><a href=\"#\">Jak to funguje</a></li><li><a href=\"#\" aria-current=\"page\">Typy zpráv</a></li><li><a href=\"#\">Cena</a></li><li><a href=\"#\">FAQ</a></li></ul><div class=\"ds-nav-end\"><a class=\"ds-nav-lang\" href=\"#\">EN</a><a class=\"ds-nav-cta\" href=\"#\"><span>Vyzkoušet demo</span><span class=\"ds-nav-knob\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></span></a></div></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; max-width: 1180px; padding: 0 8px 0 20px; border-radius: 9999px; border: 1px solid rgba(255, 255, 255, 0.7); background: rgba(255, 255, 255, 0.75); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); box-shadow: 0 18px 40px -24px rgba(10, 18, 20, 0.35); font-family: 'Mona Sans', system-ui, sans-serif; } .ds-nav-logo { display: inline-flex; align-items: center; gap: 8px; color: #0a1214; font-size: 19px; font-weight: 600; letter-spacing: 0.02em; font-variation-settings: 'wdth' 118; text-decoration: none; } .ds-nav-links { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; } .ds-nav-links a { display: block; padding: 8px 14px; border-radius: 9999px; color: #4b5a5c; font-size: 14.5px; font-weight: 500; text-decoration: none; transition: background-color 0.3s, color 0.3s; } .ds-nav-links a:hover { background: rgba(10, 18, 20, 0.04); color: #0a1214; } .ds-nav-links a[aria-current='page'] { background: rgba(10, 18, 20, 0.06); color: #0a1214; } .ds-nav-end { display: flex; align-items: center; gap: 6px; } .ds-nav-lang { display: inline-flex; align-items: center; height: 44px; padding: 0 14px; border-radius: 9999px; color: #4b5a5c; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-decoration: none; } .ds-nav-lang:hover { background: rgba(10, 18, 20, 0.04); color: #0a1214; } .ds-nav-cta { display: inline-flex; align-items: center; gap: 12px; height: 44px; padding: 0 6px 0 20px; border-radius: 9999px; background: #0a1214; color: #ffffff; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; box-shadow: 0 14px 30px -14px rgba(10, 18, 20, 0.7); transition: background-color 0.3s; } .ds-nav-cta:hover { background: #1b282b; } .ds-nav-knob { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9999px; background: linear-gradient(100deg, #089999 0%, #35c2d4 52%, #8e9bff 100%); color: #0a1214; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav-cta:hover .ds-nav-knob { transform: translateX(2px); } .ds-nav a:focus-visible { outline: 2px solid #089999; outline-offset: 3px; }"
+    },
+    {
+      "name": "Segmented Control (Lokálně / Cloud)",
+      "kind": "custom",
+      "refersTo": "segmented-control",
+      "description": "White pill track; the active segment is ink for local and indigo for cloud.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\" aria-label=\"Režim přepisu\"><button class=\"ds-seg-btn\" role=\"radio\" aria-checked=\"true\" type=\"button\">Lokálně</button><button class=\"ds-seg-btn\" role=\"radio\" aria-checked=\"false\" type=\"button\">Cloud</button></div>",
+      "css": ".ds-seg { display: inline-flex; padding: 6px; border-radius: 9999px; border: 1px solid #e3eaea; background: #ffffff; box-shadow: 0 1px 2px rgba(10, 18, 20, 0.06); font-family: 'Mona Sans', system-ui, sans-serif; } .ds-seg-btn { height: 44px; padding: 0 24px; border: 0; border-radius: 9999px; background: transparent; color: #4b5a5c; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: color 0.3s, background-color 0.3s; } .ds-seg-btn:hover { color: #0a1214; } .ds-seg-btn[aria-checked='true'] { background: #0a1214; color: #ffffff; } .ds-seg-btn:focus-visible { outline: 2px solid #089999; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Mist field with a hairline; turns white with a teal border and soft teal ring on focus.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">E-mail</span><input class=\"ds-field-input\" type=\"email\" placeholder=\"jan.novak@ordinace.cz\"></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; max-width: 360px; font-family: 'Mona Sans', system-ui, sans-serif; } .ds-field-label { color: #0a1214; font-size: 14px; font-weight: 600; } .ds-field-input { width: 100%; padding: 14px 16px; border-radius: 16px; border: 1px solid #e3eaea; background: rgba(242, 246, 246, 0.6); color: #0a1214; font: inherit; font-size: 16px; caret-color: #089999; transition: border-color 0.3s, background-color 0.3s, box-shadow 0.3s; } .ds-field-input::placeholder { color: #5c6b6d; } .ds-field-input:hover { border-color: rgba(10, 18, 20, 0.2); } .ds-field-input:focus, .ds-field-input:focus-visible { outline: none; background: #ffffff; border-color: #089999; box-shadow: 0 0 0 4px rgba(8, 153, 153, 0.15); }"
+    },
+    {
+      "name": "Story Row (dark card + tilted chip)",
+      "kind": "card",
+      "refersTo": "story-card",
+      "description": "Signature pairing: a dark story card (display h3 types in, body pinned to the bottom, aqua corner glow) beside a tilted white chip showing app UI.",
+      "html": "<div class=\"ds-story-row\"><article class=\"ds-story\"><div class=\"ds-story-glow\" aria-hidden=\"true\"></div><h3 class=\"ds-story-title\">Nahrávejte</h3><p class=\"ds-story-text\">Zapněte nahrávání během vyšetření. ANOTE zachytí konverzaci přímo na vašem telefonu.</p></article><div class=\"ds-chip\"><div class=\"ds-chip-head\"><span class=\"ds-chip-dot\" aria-hidden=\"true\"></span>Nahrávání</div><p class=\"ds-chip-time\">02:14</p><div class=\"ds-chip-wave\" aria-hidden=\"true\"><span style=\"height:40%\"></span><span style=\"height:70%\"></span><span style=\"height:100%\"></span><span style=\"height:55%\"></span><span style=\"height:85%\"></span><span style=\"height:45%\"></span><span style=\"height:90%\"></span><span style=\"height:60%\"></span><span style=\"height:75%\"></span><span style=\"height:35%\"></span></div></div></div>",
+      "css": ".ds-story-row { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; font-family: 'Mona Sans', system-ui, sans-serif; } .ds-story { position: relative; display: flex; flex-direction: column; min-height: 340px; width: 100%; max-width: 480px; overflow: hidden; padding: 44px; border-radius: 32px; background: #0a1214; color: #ffffff; box-shadow: 0 40px 80px -32px rgba(10, 18, 20, 0.35), 0 8px 18px rgba(10, 18, 20, 0.06); } .ds-story-glow { position: absolute; right: -96px; top: -96px; width: 288px; height: 288px; border-radius: 9999px; background: radial-gradient(closest-side, rgba(53, 194, 212, 0.28), transparent); } .ds-story-title { position: relative; margin: 0; font-size: clamp(2.4rem, 4.4vw, 3.6rem); font-weight: 560; font-variation-settings: 'wdth' 112; letter-spacing: -0.035em; line-height: 0.98; } .ds-story-text { position: relative; margin: auto 0 0; padding-top: 48px; max-width: 30rem; font-size: 17px; line-height: 1.625; color: rgba(255, 255, 255, 0.7); } .ds-chip { width: 300px; padding: 20px; border-radius: 20px; border: 1px solid #e8eeee; background: #ffffff; transform: rotate(-2deg); box-shadow: 0 22px 44px -22px rgba(10, 18, 20, 0.32), 0 2px 6px rgba(10, 18, 20, 0.05); } .ds-chip-head { display: inline-flex; align-items: center; gap: 8px; color: #0a1214; font-size: 13px; font-weight: 600; } .ds-chip-dot { width: 8px; height: 8px; border-radius: 9999px; background: #d9352b; } .ds-chip-time { margin: 16px 0 0; color: #0a1214; font-size: 52px; font-weight: 560; font-variation-settings: 'wdth' 112; letter-spacing: -0.035em; line-height: 0.98; font-variant-numeric: tabular-nums; } .ds-chip-wave { display: flex; align-items: center; gap: 4px; height: 48px; margin-top: 16px; } .ds-chip-wave span { flex: 1; border-radius: 9999px; background: linear-gradient(to top, #089999, #35c2d4); }"
+    },
+    {
+      "name": "Accordion Item",
+      "kind": "custom",
+      "refersTo": "accordion-item",
+      "description": "Closed rows are mist; the open row turns white with a lift shadow and its toggle disc turns spectrum.",
+      "html": "<div class=\"ds-acc\"><div class=\"ds-acc-item\"><button class=\"ds-acc-btn\" type=\"button\" aria-expanded=\"false\"><span>Kde se zpracovává nahrávka?</span><span class=\"ds-acc-disc\" aria-hidden=\"true\">+</span></button></div><div class=\"ds-acc-item ds-acc-open\"><button class=\"ds-acc-btn\" type=\"button\" aria-expanded=\"true\"><span>Musím zprávu kontrolovat?</span><span class=\"ds-acc-disc\" aria-hidden=\"true\">&minus;</span></button><div class=\"ds-acc-body\">Ano. Výstup je vždy návrh, který lékař zkontroluje a upraví.</div></div></div>",
+      "css": ".ds-acc { display: grid; gap: 12px; max-width: 640px; font-family: 'Mona Sans', system-ui, sans-serif; } .ds-acc-item { border-radius: 24px; border: 1px solid transparent; background: #f2f6f6; transition: background-color 0.3s; } .ds-acc-item:hover { background: #ebf1f1; } .ds-acc-open, .ds-acc-open:hover { background: #ffffff; border-color: #e3eaea; box-shadow: 0 8px 24px -12px rgba(10, 18, 20, 0.18), 0 2px 6px rgba(10, 18, 20, 0.04); } .ds-acc-btn { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 24px; border: 0; border-radius: 24px; background: transparent; color: #0a1214; font: inherit; font-size: 17px; font-weight: 600; text-align: left; cursor: pointer; } .ds-acc-btn:focus-visible { outline: 2px solid #089999; outline-offset: 3px; } .ds-acc-disc { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; border-radius: 9999px; background: #0a1214; color: #ffffff; font-size: 20px; font-weight: 600; line-height: 1; } .ds-acc-open .ds-acc-disc { background: linear-gradient(100deg, #089999 0%, #35c2d4 52%, #8e9bff 100%); color: #0a1214; } .ds-acc-body { max-width: 68ch; padding: 0 24px 24px; color: #4b5a5c; font-size: 16px; line-height: 1.625; }"
+    },
+    {
+      "name": "Icon Pill (trust point)",
+      "kind": "chip",
+      "refersTo": "icon-pill",
+      "description": "White pill with a mist icon disc; used for trust points, contact links and report-section pills.",
+      "html": "<span class=\"ds-icon-pill\"><span class=\"ds-icon-pill-disc\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg></span>Šifrování end-to-end</span>",
+      "css": ".ds-icon-pill { display: inline-flex; align-items: center; gap: 12px; padding: 10px 24px 10px 10px; border-radius: 9999px; border: 1px solid #e3eaea; background: #ffffff; color: #0a1214; font-size: 17px; font-weight: 600; box-shadow: 0 1px 2px rgba(10, 18, 20, 0.06); font-family: 'Mona Sans', system-ui, sans-serif; } .ds-icon-pill-disc { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 9999px; background: #f2f6f6; color: #067373; }"
+    },
+    {
+      "name": "Content Card (hover lift)",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White 28px card with a hairline; rises 4px with the Raise shadow on hover. Arrow disc turns ink and points up-right.",
+      "html": "<a class=\"ds-card\" href=\"#\"><h3 class=\"ds-card-title\">Gastroenterologie</h3><p class=\"ds-card-text\">Gastroskopie a kolonoskopie se strukturou zprávy podle českých zvyklostí.</p><span class=\"ds-card-foot\">Číst dál<span class=\"ds-card-disc\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></span></span></a>",
+      "css": ".ds-card { display: flex; flex-direction: column; max-width: 360px; padding: 28px; border-radius: 28px; border: 1px solid #e3eaea; background: #ffffff; color: #0a1214; text-decoration: none; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.5s cubic-bezier(0.16, 1, 0.3, 1); font-family: 'Mona Sans', system-ui, sans-serif; } .ds-card:hover { transform: translateY(-4px); border-color: rgba(10, 18, 20, 0.1); box-shadow: 0 24px 48px -24px rgba(10, 18, 20, 0.28), 0 4px 10px rgba(10, 18, 20, 0.05); } .ds-card:focus-visible { outline: 2px solid #089999; outline-offset: 3px; } .ds-card-title { margin: 0; font-size: 1.55rem; font-weight: 560; font-variation-settings: 'wdth' 108; letter-spacing: -0.03em; line-height: 1.04; } .ds-card-text { margin: 12px 0 0; color: #4b5a5c; font-size: 15px; line-height: 1.625; } .ds-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 28px; font-size: 15px; font-weight: 600; } .ds-card-disc { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 9999px; background: #f2f6f6; transition: background-color 0.3s, color 0.3s; } .ds-card-disc svg { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); } .ds-card:hover .ds-card-disc { background: #0a1214; color: #ffffff; } .ds-card:hover .ds-card-disc svg { transform: rotate(-45deg); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Live Route",
+    "overview": "The site performs the product. Headlines write themselves in like live speech-to-text, and one teal ribbon, drawn by the scroll, leads the visitor from the spoken conversation to the finished report. Everything else stays quiet so those two moves read: an airy near-white ground with soft aurora fields of mint, aqua and lilac, near-black ink for type, and the teal of the app icon's ring as the one brand voice.\n\nThe world has two materials. The light one is white cards and floating white UI chips, tilted a degree or two, with long soft shadows on the aurora ground. The dark one is ink: rounded story cards and full-width ink stages that frame proof (the demo video), close a page (the CTA band) or end the site (the footer with its giant ANOTE wordmark). Controls are pills. The primary pill is black, and a round spectrum knob carries its arrow. Persuade pages (home, pricing, report types, security, demo) run at low density: one statement per band of the viewport, set in big semi-expanded display type. Read pages (/obory, /clanky, FAQ, legal) use the same type and colour in one quiet left-aligned column.\n\nThe direction contract explicitly refuses the category's usual landing page: a split hero with a badge row, three equal icon cards and a zig-zag feature list. Proof is the working product (the live demo phone, real app screenshots, the sample report), never decoration.",
+    "keyCharacteristics": [
+      "One family, Mona Sans. Display type runs semi-expanded at weight 560. Text stays at normal width.",
+      "Headings type in by animating colour only, so every character paints on the first frame.",
+      "One scroll-drawn ribbon in the teal → aqua → periwinkle spectrum. The spectrum stays rare everywhere else.",
+      "Black pills with a round spectrum knob. White pills on dark stages.",
+      "Dark ink story cards paired with tilted white chips that show the app's UI.",
+      "Long, soft, ink-tinted shadows on light surfaces. Radial aqua glows on dark ones.",
+      "Everything is round: pills, 20–48px containers, circles for icons and knobs."
+    ],
+    "rules": [
+      {
+        "name": "The Three Forms Rule",
+        "body": "The spectrum (`linear-gradient(100deg, #089999 0%, #35c2d4 52%, #8e9bff 100%)`) takes three forms only. It is a **line** (the ribbon, its route segments in the mode switch, the connectors in the report showcase, the waveform bars). It is **letters in motion** (each typed character passes through it, then settles in ink). It is a **disc** (the arrow knob and the round icon discs that share its shape, 24–64px, always with an ink glyph). It never fills a surface, a border, static text, a card, a button body or a slider, and sliders fill solid teal.",
+        "section": "colors"
+      },
+      {
+        "name": "The Small Teal Rule",
+        "body": "Ring Teal is 3.48:1 on white. Any teal text under 24px (or under 18.66px bold) is Deep Ring Teal.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tinted Ink Rule",
+        "body": "Dark means #0a1214, a near-black that leans toward the teal, and every neutral leans the same way. No surface is pure black. The phone's dynamic island is hardware, not a surface.",
+        "section": "colors"
+      },
+      {
+        "name": "The Typed Heading Rule",
+        "body": "Type-in (`TypeIn`) belongs to the hero h1, page-header h1s (`PageHeader`, the contact page, the /obory and /clanky hubs) and the three \"how it works\" story-card h3s. Nothing else types in: section h2s, closing CTA headings, article h1s and card titles are static. Type-in animates `color` only. Every character is painted from the first frame, so the h1 stays the LCP element and search engines and screen readers read the finished heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Mona Sans only. The display voice comes from width (112 or 108) and weight 560, never from a second family or a system display face.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Eyebrow Rule",
+        "body": "No small label sits above a display heading. The uppercase caption names a container. It never introduces a section heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Stage Inset Rule",
+        "body": "Dark stages (demo video, CTA band, contact form, footer) never touch the viewport edge. They float 12px in (20px from 640px) with 36px corners (48px from 640px).",
+        "section": "layout"
+      },
+      {
+        "name": "The Long Shadow Rule",
+        "body": "A shadow drops downward, its negative spread is at least half its blur, and its colour is ink at low alpha. It reads as lift, never as an outline.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Glow on Ink Rule",
+        "body": "Inside dark surfaces, depth is a radial aqua or periwinkle glow (20–40% alpha) bleeding in from a corner or from below. Never put a drop shadow inside a dark panel.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Knob Rule",
+        "body": "In a group of actions only the primary carries the knob, and its partner is plain. A lone action may carry it in any tone.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "**Do** keep the spectrum to its three forms: the ribbon and its route lines, letters while they type, and round discs (the arrow knob and its sibling icon discs) with an ink glyph.",
+      "**Do** fill sliders, progress and other UI in solid Ring Teal (#089999).",
+      "**Do** use Deep Ring Teal (#067373) for any teal text under 24px. Ring Teal is only 3.48:1 on white.",
+      "**Do** reserve type-in for the hero h1, page-header h1s and the three story-card h3s, and animate colour only, so the h1 paints on the first frame and stays the LCP element.",
+      "**Do** use `.display` for the one big statement of a section and `.display-tight` for everything subordinate in the display voice.",
+      "**Do** close every inner page with `PageHeader` at the top and `CtaBand` at the bottom.",
+      "**Do** pair every dark story card with tilted white chips (−3° to +3°, Chip shadow) that show real app UI.",
+      "**Do** give only the primary action in a group the knob.",
+      "**Do** use lucide line icons (stroke 2, 14–20px). Inline SVG only for brand marks lucide lacks (Facebook, Instagram).",
+      "**Do** always declare Framer Motion `initial`/`animate`, and switch to `transition: { duration: 0 }` for reduced motion. The server renders the initial state, so dropping the props leaves elements invisible.",
+      "**Do** keep `html { position: relative }` in globals.css. Scroll-linked animations (`useScroll`) measure against the root and break without it.",
+      "**Do** set every number that counts or aligns in `.tabular`."
+    ],
+    "donts": [
+      "**Don't** put the spectrum on a surface, a border, a card, a button body, static text or a slider.",
+      "**Don't** type in section h2s, closing CTA headings, article h1s or card titles, and never animate a heading's opacity or position.",
+      "**Don't** put an eyebrow or kicker label above a heading. The uppercase caption only names a container.",
+      "**Don't** use emoji as icons. Dictionary ✅ / ❌ marks render as drawn lucide ticks and crosses.",
+      "**Don't** pass a component a class that conflicts with its own base classes. `cn()` is plain `clsx` without tailwind-merge, so both classes ship and the winner depends on stylesheet order.",
+      "**Don't** use Faded Slate (#5c6b6d) for body copy. It passes for captions and scale labels (about 5.6:1 on white), but running text takes Slate (#4b5a5c).",
+      "**Don't** set white text on ink below 50% opacity for anything people need to read.",
+      "**Don't** use pure black (#000) for surfaces or text. Dark is Night Ink (#0a1214).",
+      "**Don't** use grey or hard-edged drop shadows, or drop shadows inside dark panels.",
+      "**Don't** let a dark stage touch the viewport edge.",
+      "**Don't** add a second typeface or a system display face.",
+      "**Don't** build a split hero with a badge row, three equal icon cards or a zig-zag feature list."
+    ]
+  }
+}

@@ -1,6 +1,5 @@
 "use client";
 
-import { FadeInOnScroll } from "@/components/animations/FadeInOnScroll";
 import { Accordion } from "@/components/ui/Accordion";
 import type { Dictionary } from "@/lib/dictionary-types";
 
@@ -13,19 +12,10 @@ export function FAQ({ dict }: { dict: Dictionary }) {
   }));
 
   return (
-    <section id="faq" className="py-24 sm:py-32 bg-background">
-      <div className="mx-auto max-w-3xl px-6 lg:px-8">
-        <FadeInOnScroll>
-          <div className="text-center mb-14">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-text-primary">
-              {t.heading}
-            </h2>
-          </div>
-        </FadeInOnScroll>
-
-        <FadeInOnScroll>
-          <Accordion items={faqItems} />
-        </FadeInOnScroll>
+    <section id="faq" className="pb-24 sm:pb-32">
+      <div className="mx-auto max-w-3xl px-5 sm:px-6">
+        <h2 className="sr-only">{t.heading}</h2>
+        <Accordion items={faqItems} />
       </div>
     </section>
   );

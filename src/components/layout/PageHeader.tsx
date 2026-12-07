@@ -1,6 +1,6 @@
 "use client";
 
-import { FadeInOnScroll } from "@/components/animations/FadeInOnScroll";
+import { TypeIn } from "@/components/animations/TypeIn";
 
 interface PageHeaderProps {
   title: string;
@@ -9,26 +9,18 @@ interface PageHeaderProps {
 
 export function PageHeader({ title, subtitle }: PageHeaderProps) {
   return (
-    <section className="pt-32 pb-16 relative overflow-hidden">
-      {/* Subtle gradient background matching hero style */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-primary/5" />
-        <div className="absolute top-0 right-0 w-[40%] h-[60%] rounded-full bg-primary/[0.03] blur-[80px]" />
-      </div>
-
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <FadeInOnScroll>
-          <div className="text-center max-w-3xl mx-auto">
-            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-text-primary">
-              {title}
-            </h1>
-            {subtitle && (
-              <h2 className="mt-4 text-lg sm:text-xl text-text-secondary leading-relaxed">
-                {subtitle}
-              </h2>
-            )}
-          </div>
-        </FadeInOnScroll>
+    <section className="relative isolate overflow-hidden pb-16 pt-36 sm:pb-20 sm:pt-44">
+      <div className="aurora" aria-hidden="true" />
+      <div className="mx-auto max-w-5xl px-5 text-center sm:px-6">
+        <TypeIn
+          as="h1"
+          trigger="load"
+          lines={[title]}
+          className="display mx-auto text-[clamp(2.8rem,7.4vw,5.6rem)] text-ink"
+        />
+        {subtitle && (
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-text-secondary sm:text-xl">{subtitle}</p>
+        )}
       </div>
     </section>
   );

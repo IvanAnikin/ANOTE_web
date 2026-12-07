@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { CheckCircle2 } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { Input } from "@/components/ui/Input";
+import { PillButton } from "@/components/ui/Pill";
 import { anoteApiBase } from "@/lib/constants";
 import type { Dictionary } from "@/lib/dictionary-types";
 import {
@@ -80,18 +80,22 @@ export function PasswordResetForm({ t }: { t: Texts }) {
 
   if (phase === "success") {
     return (
-      <div role="status" className="mt-6 rounded-2xl border border-border bg-surface p-6">
-        <CheckCircle2 className="h-8 w-8 text-success mb-3" aria-hidden />
-        <p className="font-semibold text-text-primary mb-1">{t.successHeading}</p>
-        <p className="text-text-secondary">{t.success}</p>
+      <div role="status" className="mt-6 rounded-[24px] bg-success/[0.07] p-5 sm:p-6">
+        <CheckCircle2 className="mb-3 size-8 text-success" aria-hidden />
+        <p className="mb-1 text-[17px] font-semibold text-ink">{t.successHeading}</p>
+        <p className="leading-relaxed text-text-secondary">{t.success}</p>
       </div>
     );
   }
 
   if (phase === "missing_token" || phase === "expired_token") {
     return (
-      <div role="alert" className="mt-6 rounded-2xl border border-error/40 bg-error/5 p-6 text-text-primary">
-        {phase === "missing_token" ? t.errors.missingToken : t.errors.expiredToken}
+      <div
+        role="alert"
+        className="mt-6 flex gap-3 rounded-[24px] border border-error/25 bg-error/[0.05] p-5 leading-relaxed text-ink sm:p-6"
+      >
+        <AlertCircle className="mt-0.5 size-5 shrink-0 text-error" aria-hidden />
+        <p>{phase === "missing_token" ? t.errors.missingToken : t.errors.expiredToken}</p>
       </div>
     );
   }
@@ -110,7 +114,7 @@ export function PasswordResetForm({ t }: { t: Texts }) {
 
   return (
     <>
-      <p className="text-text-secondary mb-8">{t.intro}</p>
+      <p className="mb-8 leading-relaxed text-text-secondary">{t.intro}</p>
       <form onSubmit={submit} noValidate className="flex flex-col gap-5">
         <div>
           <Input
@@ -145,13 +149,16 @@ export function PasswordResetForm({ t }: { t: Texts }) {
         />
 
         {apiMessage && (
-          <div role="alert" className="rounded-xl border border-error/40 bg-error/5 px-4 py-3 text-sm text-text-primary">
+          <div
+            role="alert"
+            className="rounded-[20px] border border-error/25 bg-error/[0.05] px-4 py-3.5 text-sm leading-relaxed text-ink"
+          >
             <p>{apiMessage}</p>
             {apiError === "error" && (
               <button
                 type="button"
                 onClick={() => submit()}
-                className="mt-2 font-semibold text-primary hover:underline cursor-pointer"
+                className="mt-2 cursor-pointer font-semibold text-primary-dark underline decoration-primary-dark/30 underline-offset-4 hover:decoration-primary-dark"
               >
                 {t.retry}
               </button>
@@ -159,9 +166,16 @@ export function PasswordResetForm({ t }: { t: Texts }) {
           </div>
         )}
 
-        <Button type="submit" loading={submitting} disabled={phase !== "form"} className="w-full">
+        <PillButton
+          type="submit"
+          size="lg"
+          knob={false}
+          loading={submitting}
+          disabled={phase !== "form"}
+          className="mt-1 w-full"
+        >
           {submitting ? t.submitting : t.submit}
-        </Button>
+        </PillButton>
       </form>
     </>
   );

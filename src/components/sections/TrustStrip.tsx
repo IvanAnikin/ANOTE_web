@@ -1,10 +1,11 @@
 "use client";
 
-import Link from "next/link";
-import { Shield } from "lucide-react";
-import { FadeInOnScroll } from "@/components/animations/FadeInOnScroll";
+import { Ban, Globe2, Lock, Smartphone } from "lucide-react";
+import { PillLink } from "@/components/ui/Pill";
 import type { Dictionary } from "@/lib/dictionary-types";
 import type { Locale } from "@/lib/i18n";
+
+const icons = [Lock, Smartphone, Globe2, Ban];
 
 export function TrustStrip({
   lang,
@@ -18,38 +19,30 @@ export function TrustStrip({
   const securitySlug = lang === "cs" ? "bezpecnost" : "security";
 
   return (
-    <section className="py-16 sm:py-20 bg-dark-bg text-white relative overflow-hidden">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <FadeInOnScroll>
-          <div className="flex flex-col items-center gap-8">
-            {/* Heading with shield */}
-            <div className="flex items-center gap-3">
-              <Shield className="w-8 h-8 text-primary" strokeWidth={1.5} />
-              <h2 className="text-xl sm:text-2xl font-bold">{t.heading}</h2>
-            </div>
-
-            {/* Trust points — horizontal desktop, 2×2 grid mobile */}
-            <div className="grid grid-cols-2 md:flex md:flex-row md:items-center gap-4 md:gap-8">
-              {t.points.map((point, i) => (
-                <div
-                  key={i}
-                  className="flex items-center gap-2 text-sm sm:text-base text-white/80"
-                >
-                  <span className="text-primary">✓</span>
-                  <span>{point}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* Link to dedicated security page */}
-            <Link
-              href={`${prefix}/${securitySlug}`}
-              className="text-sm text-primary hover:text-primary/80 transition-colors font-medium"
-            >
-              {t.link} →
-            </Link>
-          </div>
-        </FadeInOnScroll>
+    <section className="py-28 sm:py-36">
+      <div className="mx-auto max-w-[1180px] px-5 text-center sm:px-6">
+        <h2 className="display mx-auto max-w-4xl text-[clamp(2.4rem,6vw,4.8rem)] text-ink">{t.heading}</h2>
+        <ul className="mx-auto mt-12 grid max-w-sm gap-3 sm:flex sm:max-w-4xl sm:flex-wrap sm:justify-center">
+          {t.points.map((point, i) => {
+            const Icon = icons[i] ?? Lock;
+            return (
+              <li
+                key={point}
+                className="flex items-center gap-3 rounded-full border border-border bg-white py-2.5 pl-2.5 pr-6 text-left text-[16px] font-semibold text-ink shadow-[var(--shadow-sm)] sm:inline-flex sm:text-[17px]"
+              >
+                <span className="grid size-10 place-items-center rounded-full bg-mist text-primary-dark">
+                  <Icon className="size-[18px]" aria-hidden="true" />
+                </span>
+                {point}
+              </li>
+            );
+          })}
+        </ul>
+        <div className="mt-10 flex justify-center">
+          <PillLink href={`${prefix}/${securitySlug}`} tone="light" knob>
+            {t.link}
+          </PillLink>
+        </div>
       </div>
     </section>
   );

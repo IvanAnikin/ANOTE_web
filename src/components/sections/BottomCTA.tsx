@@ -1,13 +1,13 @@
 "use client";
 
-import { FadeInOnScroll } from "@/components/animations/FadeInOnScroll";
-import { Button } from "@/components/ui/Button";
 import { Input, Textarea, Checkbox } from "@/components/ui/Input";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState } from "react";
-import { Check } from "lucide-react";
+import { Check, Mail, Phone } from "lucide-react";
+import { PillButton, PillLink } from "@/components/ui/Pill";
+import { TypeIn } from "@/components/animations/TypeIn";
 import { trackEvent } from "@/lib/analytics";
 import type { Dictionary } from "@/lib/dictionary-types";
 import type { Locale } from "@/lib/i18n";
@@ -33,28 +33,27 @@ function CompactCTA({ dict, lang }: { dict: Dictionary; lang?: Locale }) {
   const kontaktSlug = lang === "cs" ? "kontakt" : "contact";
 
   return (
-    <section className="py-16 sm:py-20 bg-gradient-to-br from-primary to-primary-dark relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-64 h-64 bg-white/[0.04] rounded-full -translate-y-1/2 translate-x-1/2" />
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-        <FadeInOnScroll>
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
-              {t.ctaOnlyHeading}
-            </h2>
-            <p className="mt-4 text-lg text-white/70">
-              {t.ctaOnlySubheading}
-            </p>
-            <div className="mt-8">
-              <a
-                href={`${prefix}/${kontaktSlug}`}
-                onClick={() => trackEvent("cta_click", { location: "compact_cta" })}
-                className="inline-flex items-center justify-center rounded-xl bg-white px-8 py-3.5 text-base font-semibold text-primary shadow-lg hover:bg-white/90 transition-colors"
-              >
-                {t.ctaOnlyButton}
-              </a>
-            </div>
-          </div>
-        </FadeInOnScroll>
+    <section className="relative isolate overflow-hidden pb-32 pt-10 sm:pb-40">
+      <div
+        aria-hidden="true"
+        className="absolute left-1/2 top-1/2 -z-10 h-[620px] w-[min(1300px,120vw)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(104,226,200,0.34),rgba(170,160,255,0.2)_45%,transparent_72%)] blur-3xl"
+      />
+      <div className="mx-auto max-w-5xl px-5 text-center sm:px-6">
+        <TypeIn as="h2" lines={[t.ctaOnlyHeading]} className="display text-[clamp(2.6rem,6vw,4.8rem)] text-ink" />
+        <p className="mx-auto mt-6 max-w-xl text-lg text-text-secondary sm:text-xl">{t.ctaOnlySubheading}</p>
+        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <PillLink
+            href={`${prefix}/${kontaktSlug}`}
+            size="lg"
+            className="w-full max-w-[320px] sm:w-auto"
+            onClick={() => trackEvent("cta_click", { location: "compact_cta" })}
+          >
+            {t.ctaOnlyButton}
+          </PillLink>
+          <PillLink href={`${prefix}/demo`} tone="light" size="lg" className="w-full max-w-[320px] sm:w-auto">
+            {dict.nav.tryDemo}
+          </PillLink>
+        </div>
       </div>
     </section>
   );
@@ -106,118 +105,102 @@ function FullCTA({ dict }: { dict: Dictionary }) {
       setSubmitted(true);
       trackEvent("contact_form_submit");
     } catch (err) {
-      setServerError(
-        err instanceof Error ? err.message : t.serverError,
-      );
+      setServerError(err instanceof Error ? err.message : t.serverError);
     }
   };
 
   return (
-    <section
-      id="cta-bottom"
-      className="py-24 sm:py-32 bg-gradient-to-br from-primary to-primary-dark relative overflow-hidden"
-    >
-      {/* Subtle decorative circles */}
-      <div className="absolute top-0 right-0 w-64 h-64 bg-white/[0.04] rounded-full -translate-y-1/2 translate-x-1/2" />
-      <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/[0.04] rounded-full translate-y-1/2 -translate-x-1/2" />
-
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-        <FadeInOnScroll>
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
-              {t.heading}
-            </h2>
-            <p className="mt-4 text-lg text-white/70">
-              {t.subheading}
-            </p>
+    <section id="cta-bottom" className="px-3 pb-24 sm:px-5 sm:pb-32">
+      <div className="relative isolate mx-auto grid max-w-[1400px] gap-12 overflow-hidden rounded-[36px] bg-ink px-5 py-16 text-white sm:rounded-[48px] sm:px-10 sm:py-24 lg:grid-cols-[1fr_1.05fr] lg:gap-20 lg:px-20">
+        <div
+          aria-hidden="true"
+          className="absolute -left-40 -top-40 -z-10 size-[620px] rounded-full bg-[radial-gradient(closest-side,rgba(53,194,212,0.25),transparent)]"
+        />
+        <div>
+          <h2 className="display text-[clamp(2.6rem,5.4vw,4.4rem)] text-white">{t.heading}</h2>
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-white/70">{t.subheading}</p>
+          <div className="mt-10 flex flex-col gap-3 text-[16px]">
+            <a
+              href="mailto:anote-appka@outlook.com"
+              onClick={() => trackEvent("email_click", { location: "bottom_cta" })}
+              className="inline-flex w-fit items-center gap-3 rounded-full border border-white/15 py-2 pl-2 pr-5 text-white/85 transition-colors hover:border-white/35 hover:text-white"
+            >
+              <span className="grid size-9 place-items-center rounded-full bg-white/10">
+                <Mail className="size-4" aria-hidden="true" />
+              </span>
+              anote-appka@outlook.com
+            </a>
+            <a
+              href="tel:+420735852353"
+              onClick={() => trackEvent("phone_click", { location: "bottom_cta" })}
+              className="tabular inline-flex w-fit items-center gap-3 rounded-full border border-white/15 py-2 pl-2 pr-5 text-white/85 transition-colors hover:border-white/35 hover:text-white"
+            >
+              <span className="grid size-9 place-items-center rounded-full bg-white/10">
+                <Phone className="size-4" aria-hidden="true" />
+              </span>
+              {t.phone}
+            </a>
           </div>
-        </FadeInOnScroll>
+        </div>
 
-        <FadeInOnScroll>
-          <div className="max-w-lg mx-auto">
-            {submitted ? (
-              <div className="rounded-2xl bg-white p-10 text-center shadow-xl">
-                <div className="mx-auto mb-4 w-14 h-14 rounded-full bg-success/10 flex items-center justify-center">
-                  <Check className="w-7 h-7 text-success" />
-                </div>
-                <h3 className="text-xl font-bold text-text-primary mb-2">
-                  {t.successTitle}
-                </h3>
-                <p className="text-text-secondary">
-                  {t.successMessage}
-                </p>
+        <div>
+          {submitted ? (
+            <div className="flex h-full min-h-[420px] flex-col items-center justify-center rounded-[28px] bg-white p-10 text-center text-ink" role="status">
+              <div className="mb-5 grid size-16 place-items-center rounded-full bg-spectrum">
+                <Check className="size-7 text-ink" aria-hidden="true" />
               </div>
-            ) : (
-              <form
-                onSubmit={handleSubmit(onSubmit)}
-                className="rounded-2xl bg-white p-8 sm:p-10 shadow-xl space-y-5"
-                noValidate
-              >
+              <h3 className="display-tight text-3xl">{t.successTitle}</h3>
+              <p className="mt-3 text-text-secondary">{t.successMessage}</p>
+            </div>
+          ) : (
+            <form
+              onSubmit={handleSubmit(onSubmit)}
+              className="space-y-5 rounded-[28px] bg-white p-6 text-ink sm:p-9"
+              noValidate
+            >
+              <div className="grid gap-5 sm:grid-cols-2">
                 <Input
                   label={t.labels.name}
                   placeholder={t.placeholders.name}
+                  autoComplete="name"
                   error={errors.name?.message}
                   {...register("name")}
                 />
                 <Input
                   label={t.labels.email}
                   type="email"
+                  autoComplete="email"
                   placeholder={t.placeholders.email}
                   error={errors.email?.message}
                   {...register("email")}
                 />
-                <Input
-                  label={t.labels.phone}
-                  type="tel"
-                  placeholder={t.placeholders.phone}
-                  error={errors.phone?.message}
-                  {...register("phone")}
-                />
-                <Textarea
-                  label={t.labels.message}
-                  placeholder={t.placeholders.message}
-                  error={errors.message?.message}
-                  {...register("message")}
-                />
-                <Checkbox
-                  label={t.labels.gdpr}
-                  error={errors.gdpr?.message}
-                  {...register("gdpr")}
-                />
-                {serverError && (
-                  <p className="text-sm text-error text-center">{serverError}</p>
-                )}
-                <Button
-                  type="submit"
-                  size="lg"
-                  className="w-full"
-                  loading={isSubmitting}
-                >
-                  {t.submit}
-                </Button>
-              </form>
-            )}
-
-            {/* Alternative contact */}
-            <div className="flex flex-wrap items-center justify-center gap-6 mt-8 text-sm text-white/70">
-              <a
-                href="mailto:anote-appka@outlook.com"
-                onClick={() => trackEvent("email_click", { location: "bottom_cta" })}
-                className="hover:text-white transition-colors"
-              >
-                📧 anote-appka@outlook.com
-              </a>
-              <span className="hidden sm:inline text-white/30">·</span>
-              <a
-                href="tel:+420735852353"
-                onClick={() => trackEvent("phone_click", { location: "bottom_cta" })}
-                className="hover:text-white transition-colors"
-              >
-                📞 {t.phone}
-              </a>
-            </div>
-          </div>
-        </FadeInOnScroll>
+              </div>
+              <Input
+                label={t.labels.phone}
+                type="tel"
+                autoComplete="tel"
+                placeholder={t.placeholders.phone}
+                error={errors.phone?.message}
+                {...register("phone")}
+              />
+              <Textarea
+                label={t.labels.message}
+                placeholder={t.placeholders.message}
+                error={errors.message?.message}
+                {...register("message")}
+              />
+              <Checkbox label={t.labels.gdpr} error={errors.gdpr?.message} {...register("gdpr")} />
+              {serverError && (
+                <p className="text-center text-sm text-error" role="alert">
+                  {serverError}
+                </p>
+              )}
+              <PillButton type="submit" size="lg" className="w-full" loading={isSubmitting}>
+                {t.submit}
+              </PillButton>
+            </form>
+          )}
+        </div>
       </div>
     </section>
   );
