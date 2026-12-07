@@ -194,7 +194,7 @@
     "comparisonHeading": "Srovnání s alternativami",
     "comparisonHeaders": ["ANOTE", "Ruční přepis", "Jiná řešení*"],
     "comparisonRows": [
-      { "label": "Čas na zprávu", "values": ["~15 sekund", "15–30 minut", "2–5 minut"] },
+      { "label": "Čas na zprávu", "values": ["8–23 sekund", "Závisí na lékaři", "Liší se podle řešení"] },
       { "label": "Data v EU", "values": ["✅", "N/A", "❌ Často US"] },
       { "label": "Lokální přepis", "values": ["✅ Volitelně", "N/A", "❌ Většinou ne"] },
       { "label": "Česká terminologie", "values": ["✅", "Závisí na lékaři", "❌ Obecná"] }

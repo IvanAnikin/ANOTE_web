@@ -194,7 +194,7 @@
     "comparisonHeading": "Comparison with Alternatives",
     "comparisonHeaders": ["ANOTE", "Manual typing", "Other solutions*"],
     "comparisonRows": [
-      { "label": "Time per report", "values": ["~15 seconds", "15–30 minutes", "2–5 minutes"] },
+      { "label": "Time per report", "values": ["8–23 seconds", "Depends on the doctor", "Varies by product"] },
       { "label": "Data in EU", "values": ["✅", "N/A", "❌ Often US"] },
       { "label": "Local transcription", "values": ["✅ Optional", "N/A", "❌ Usually not"] },
       { "label": "Czech terminology", "values": ["✅", "Depends on doctor", "❌ Generic"] }
