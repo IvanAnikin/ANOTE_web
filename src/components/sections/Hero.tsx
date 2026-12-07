@@ -8,6 +8,7 @@ import { PhoneScreenshot } from "@/components/ui/Phone";
 import { TypeIn } from "@/components/animations/TypeIn";
 import { trackEvent } from "@/lib/analytics";
 import { HeroPhoneDemo } from "@/components/sections/HeroPhoneDemo";
+import { PLAY_DEMO_VIDEO_EVENT } from "@/components/sections/DemoVideo";
 import { cn } from "@/lib/utils";
 import type { Dictionary } from "@/lib/dictionary-types";
 
@@ -100,7 +101,11 @@ export function Hero({ dict }: { dict: Dictionary }) {
             size="lg"
             icon={<Play className="size-4 fill-current" />}
             className="w-full max-w-[320px] sm:w-auto"
-            onClick={() => document.getElementById("demo-video")?.scrollIntoView({ behavior: "smooth" })}
+            onClick={() => {
+              // Start the clip inside the tap (iOS allows it even in Low Power Mode), then scroll to it.
+              window.dispatchEvent(new Event(PLAY_DEMO_VIDEO_EVENT));
+              document.getElementById("demo-video")?.scrollIntoView({ behavior: "smooth" });
+            }}
           >
             {t.ctaSecondary}
           </PillButton>
