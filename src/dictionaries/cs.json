@@ -234,7 +234,7 @@
       { "q": "Kolik to stojí?", "a": "7 dní zdarma. Poté měsíční předplatné. Cena bude oznámena." },
       { "q": "Na jakých zařízeních ANOTE běží?", "a": "iOS (iPhone) a Android. Aplikace je optimalizována pro moderní smartphony s alespoň 2 GB RAM." },
       { "q": "Splňuje ANOTE požadavky GDPR?", "a": "Ano. V lokálním režimu audio zůstává na zařízení. V cloudovém režimu je nahrávka odeslána ke zpracování a poté smazána. Textová data jsou zpracovávána výhradně v Azure West Europe. Data se neukládají a nepoužívají k trénování modelů." },
-      { "q": "Jak dlouho trvá vygenerování zprávy?", "a": "Většinou 5–15 sekund po ukončení nahrávání. Během nahrávání se zobrazuje živý náhled zprávy aktualizovaný každých 15 sekund." }
+      { "q": "Jak dlouho trvá vygenerování zprávy?", "a": "Obvykle 8–23 sekund po ukončení nahrávání, podle délky nahrávky. Během nahrávání se zobrazuje průběžný náhled zprávy, který se obnovuje zhruba každou půlminutu." }
     ]
   },
   "bottomCta": {
