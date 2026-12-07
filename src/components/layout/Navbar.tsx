@@ -88,10 +88,12 @@ export function Navbar({
           <Logo />
         </Link>
 
-        <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 lg:flex">
+        {/* Tighter links below 1280 px: at 1024 px the centred list ran into
+            "EN" + "Vyzkoušet demo" on the right. */}
+        <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-0.5 lg:flex xl:gap-1">
           {navLinks.map((link) => {
             const cls = cn(
-              "rounded-full px-3.5 py-2 text-[14.5px] font-medium transition-colors whitespace-nowrap",
+              "rounded-full px-2.5 py-2 text-[14.5px] font-medium transition-colors whitespace-nowrap xl:px-3.5",
               isActive(link.href)
                 ? "bg-ink/[0.06] text-ink"
                 : "text-text-secondary hover:bg-ink/[0.04] hover:text-ink",

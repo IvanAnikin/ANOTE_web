@@ -9,18 +9,21 @@ export function Ring({ className, strokeClass = "stroke-primary" }: { className?
   );
 }
 
-/** Ring + ANOTE wordmark. */
+/** ANOTE wordmark: "AN", the teal ring standing in for the "O", "TE" — the same
+ *  construction as the large footer wordmark and the anote.cz brand. */
 export function Logo({ className, tone = "ink" }: { className?: string; tone?: "ink" | "white" }) {
   return (
     <span
       className={cn(
-        "wide inline-flex items-center gap-2 text-[19px] font-semibold tracking-[0.02em]",
+        "wide inline-flex items-center gap-[0.04em] text-[21px] font-semibold leading-none tracking-[-0.01em]",
         tone === "white" ? "text-white" : "text-ink",
         className,
       )}
     >
-      <Ring className="size-[22px]" />
-      ANOTE
+      <span aria-hidden="true">AN</span>
+      <Ring className="size-[0.74em] translate-y-[0.01em]" />
+      <span aria-hidden="true">TE</span>
+      <span className="sr-only">ANOTE</span>
     </span>
   );
 }
