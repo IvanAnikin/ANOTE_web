@@ -442,14 +442,22 @@
     "submit": "Uložit heslo",
     "submitting": "Ukládám…",
     "retry": "Zkusit znovu",
+    "requestIntro": "Pro změnu hesla vám pošleme odkaz e-mailem. Zadejte e-mail, kterým se přihlašujete do aplikace ANOTE.",
+    "email": "E-mail",
+    "requestSubmit": "Poslat odkaz",
+    "requestSubmitting": "Odesílám…",
+    "requestSentHeading": "Zkontrolujte e-mail",
+    "requestSent": "Pokud k tomuto e-mailu existuje účet ANOTE, poslali jsme na něj odkaz pro změnu hesla. Odkaz platí 60 minut. Nevidíte ho? Podívejte se i do spamu.",
     "errors": {
       "tooShort": "Heslo musí mít alespoň 8 znaků.",
       "mismatch": "Hesla se neshodují.",
-      "missingToken": "Odkaz není platný. V aplikaci ANOTE požádejte o nový odkaz přes Nastavení → Změnit heslo.",
-      "expiredToken": "Odkaz pro změnu hesla vypršel nebo už byl použit. V aplikaci požádejte o nový.",
+      "missingToken": "Tento odkaz není platný.",
+      "expiredToken": "Odkaz pro změnu hesla vypršel nebo už byl použit. Níže si můžete nechat poslat nový.",
       "weakPassword": "Heslo musí mít alespoň 8 znaků a nesmí být shodné s e-mailem.",
       "rateLimited": "Příliš mnoho pokusů, zkuste to za chvíli.",
-      "generic": "Heslo se nepodařilo změnit. Zkontrolujte připojení k internetu a zkuste to znovu."
+      "generic": "Heslo se nepodařilo změnit. Zkontrolujte připojení k internetu a zkuste to znovu.",
+      "invalidEmail": "Zadejte platný e-mail.",
+      "requestGeneric": "Odkaz se nepodařilo odeslat. Zkontrolujte připojení k internetu a zkuste to znovu."
     },
     "successHeading": "Hotovo",
     "success": "Heslo bylo změněno. Vraťte se do aplikace ANOTE a přihlaste se novým heslem."

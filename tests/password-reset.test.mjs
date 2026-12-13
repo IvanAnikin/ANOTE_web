@@ -46,3 +46,17 @@ test("analytics are skipped on the reset route only", () => {
   assert.ok(!isPasswordResetPath("/cs/clanky/zmena-heslaxyz"));
   assert.ok(!isPasswordResetPath(null));
 });
+
+test("reset-link request: e-mail check and API outcome", async () => {
+  const { isPlausibleEmail, requestOutcome } = await import("../src/lib/password-reset.ts");
+  assert.ok(isPlausibleEmail("olga@example.com"));
+  assert.ok(isPlausibleEmail("  olga@example.com "));
+  assert.ok(!isPlausibleEmail("olga"));
+  assert.ok(!isPlausibleEmail("olga@example"));
+  assert.ok(!isPlausibleEmail(""));
+  assert.equal(requestOutcome(202), "sent");
+  assert.equal(requestOutcome(200), "sent");
+  assert.equal(requestOutcome(429), "rate_limited");
+  assert.equal(requestOutcome(500), "error");
+  assert.equal(requestOutcome(422), "error");
+});

@@ -65,3 +65,21 @@ export function isPasswordResetPath(pathname: string | null | undefined): boolea
   if (!pathname) return false;
   return pathname.split("/").includes(PASSWORD_RESET_SEGMENT);
 }
+
+/** Loose e-mail check before asking the API to send a reset link. */
+export function isPlausibleEmail(value: string): boolean {
+  return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value.trim());
+}
+
+export type RequestOutcome = "sent" | "rate_limited" | "error";
+
+/**
+ * Maps the POST /auth/password-reset/request response to a UI state.
+ * The API answers 202 whether or not the account exists, so "sent" never
+ * says that it does.
+ */
+export function requestOutcome(status: number): RequestOutcome {
+  if (status === 202 || status === 200) return "sent";
+  if (status === 429) return "rate_limited";
+  return "error";
+}

@@ -1,25 +1,31 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { AlertCircle, CheckCircle2 } from "lucide-react";
+import { AlertCircle, CheckCircle2, MailCheck } from "lucide-react";
 import { Input } from "@/components/ui/Input";
 import { PillButton } from "@/components/ui/Pill";
 import { anoteApiBase } from "@/lib/constants";
 import type { Dictionary } from "@/lib/dictionary-types";
 import {
   MIN_PASSWORD_LENGTH,
+  isPlausibleEmail,
   readResetToken,
+  requestOutcome,
   resetOutcome,
   searchWithoutToken,
   validateNewPassword,
   type PasswordInputError,
+  type RequestOutcome,
   type ResetOutcome,
 } from "@/lib/password-reset";
 
 type Texts = Dictionary["passwordReset"];
 
 // "loading" until the token has been read from the URL on the client.
+// Without a valid token (page opened directly, or the link expired) the page
+// offers to e-mail a new link, so nobody has to go back to the app for it.
 type Phase = "loading" | "missing_token" | "form" | "submitting" | "success" | "expired_token";
+type RequestPhase = "idle" | "sending" | "sent";
 
 export function PasswordResetForm({ t }: { t: Texts }) {
   const [phase, setPhase] = useState<Phase>("loading");
@@ -28,6 +34,10 @@ export function PasswordResetForm({ t }: { t: Texts }) {
   const [confirmation, setConfirmation] = useState("");
   const [inputError, setInputError] = useState<PasswordInputError | null>(null);
   const [apiError, setApiError] = useState<Exclude<ResetOutcome, "success" | "expired_token"> | null>(null);
+  const [email, setEmail] = useState("");
+  const [emailError, setEmailError] = useState(false);
+  const [requestPhase, setRequestPhase] = useState<RequestPhase>("idle");
+  const [requestError, setRequestError] = useState<Exclude<RequestOutcome, "sent"> | null>(null);
 
   useEffect(() => {
     const found = readResetToken(window.location.search);
@@ -78,6 +88,38 @@ export function PasswordResetForm({ t }: { t: Texts }) {
     setPhase("form");
   }
 
+  async function requestLink(e?: FormEvent) {
+    e?.preventDefault();
+    if (requestPhase === "sending") return;
+    const value = email.trim();
+    const invalid = !isPlausibleEmail(value);
+    setEmailError(invalid);
+    if (invalid) return;
+
+    setRequestError(null);
+    setRequestPhase("sending");
+    let outcome: RequestOutcome = "error";
+    try {
+      const res = await fetch(`${anoteApiBase}/auth/password-reset/request`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: value }),
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        cache: "no-store",
+      });
+      outcome = requestOutcome(res.status);
+    } catch {
+      outcome = "error";
+    }
+    if (outcome === "sent") {
+      setRequestPhase("sent");
+      return;
+    }
+    setRequestError(outcome);
+    setRequestPhase("idle");
+  }
+
   if (phase === "success") {
     return (
       <div role="status" className="mt-6 rounded-[24px] bg-success/[0.07] p-5 sm:p-6">
@@ -89,14 +131,70 @@ export function PasswordResetForm({ t }: { t: Texts }) {
   }
 
   if (phase === "missing_token" || phase === "expired_token") {
+    if (requestPhase === "sent") {
+      return (
+        <div role="status" className="mt-6 rounded-[24px] bg-success/[0.07] p-5 sm:p-6">
+          <MailCheck className="mb-3 size-8 text-success" aria-hidden />
+          <p className="mb-1 text-[17px] font-semibold text-ink">{t.requestSentHeading}</p>
+          <p className="leading-relaxed text-text-secondary">{t.requestSent}</p>
+        </div>
+      );
+    }
+    const sending = requestPhase === "sending";
+    const requestMessage =
+      requestError === "rate_limited"
+        ? t.errors.rateLimited
+        : requestError === "error"
+          ? t.errors.requestGeneric
+          : null;
     return (
-      <div
-        role="alert"
-        className="mt-6 flex gap-3 rounded-[24px] border border-error/25 bg-error/[0.05] p-5 leading-relaxed text-ink sm:p-6"
-      >
-        <AlertCircle className="mt-0.5 size-5 shrink-0 text-error" aria-hidden />
-        <p>{phase === "missing_token" ? t.errors.missingToken : t.errors.expiredToken}</p>
-      </div>
+      <>
+        {phase === "expired_token" && (
+          <div
+            role="alert"
+            className="mb-6 flex gap-3 rounded-[24px] border border-error/25 bg-error/[0.05] p-5 leading-relaxed text-ink sm:p-6"
+          >
+            <AlertCircle className="mt-0.5 size-5 shrink-0 text-error" aria-hidden />
+            <p>{t.errors.expiredToken}</p>
+          </div>
+        )}
+        <p className="mb-8 leading-relaxed text-text-secondary">{t.requestIntro}</p>
+        <form onSubmit={requestLink} noValidate className="flex flex-col gap-5">
+          <Input
+            id="reset-email"
+            name="email"
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            autoCapitalize="none"
+            spellCheck={false}
+            label={t.email}
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            error={emailError ? t.errors.invalidEmail : undefined}
+            disabled={sending}
+          />
+          {requestMessage && (
+            <div
+              role="alert"
+              className="rounded-[20px] border border-error/25 bg-error/[0.05] px-4 py-3.5 text-sm leading-relaxed text-ink"
+            >
+              <p>{requestMessage}</p>
+            </div>
+          )}
+          <PillButton
+            type="submit"
+            size="lg"
+            knob={false}
+            loading={sending}
+            disabled={sending}
+            className="mt-1 w-full"
+          >
+            {sending ? t.requestSubmitting : t.requestSubmit}
+          </PillButton>
+        </form>
+      </>
     );
   }
 

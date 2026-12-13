@@ -442,14 +442,22 @@
     "submit": "Save password",
     "submitting": "Saving…",
     "retry": "Try again",
+    "requestIntro": "We will e-mail you a link to change your password. Enter the e-mail you use to sign in to the ANOTE app.",
+    "email": "E-mail",
+    "requestSubmit": "Send link",
+    "requestSubmitting": "Sending…",
+    "requestSentHeading": "Check your e-mail",
+    "requestSent": "If an ANOTE account exists for this e-mail, we have sent it a link to change the password. The link is valid for 60 minutes. Can't see it? Check your spam folder too.",
     "errors": {
       "tooShort": "The password must be at least 8 characters long.",
       "mismatch": "The passwords do not match.",
-      "missingToken": "This link is not valid. In the ANOTE app, request a new link via Settings → Change password.",
-      "expiredToken": "This password reset link has expired or has already been used. Request a new one in the app.",
+      "missingToken": "This link is not valid.",
+      "expiredToken": "This password reset link has expired or has already been used. You can request a new one below.",
       "weakPassword": "The password must be at least 8 characters long and must not be the same as your e-mail.",
       "rateLimited": "Too many attempts, please try again in a moment.",
-      "generic": "The password could not be changed. Check your internet connection and try again."
+      "generic": "The password could not be changed. Check your internet connection and try again.",
+      "invalidEmail": "Enter a valid e-mail address.",
+      "requestGeneric": "The link could not be sent. Check your internet connection and try again."
     },
     "successHeading": "Done",
     "success": "Your password has been changed. Go back to the ANOTE app and sign in with your new password."
